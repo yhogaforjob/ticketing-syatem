@@ -776,6 +776,20 @@ body.rszing,body.rszing *{cursor:col-resize!important;user-select:none!important
 .aitake{margin-left:auto;background:#111;color:#fff;border:0;border-radius:10px;padding:7px 13px;font-weight:700;font-size:12.5px;white-space:nowrap;cursor:pointer}.aitake:disabled{opacity:.6}
 .aistrip span{flex:1}
 #reply:disabled{background:#F1F2EF;cursor:not-allowed}
+/* Kartu menunggu balasan: tampilan bersih (putih, merah hanya titik kecil) */
+.card.wait,.list .card.wait,.app.desk .card.wait,.app.wide .card.wait,.app.desk .list.compact .card.wait{background:#fff;color:#1F2A1A;border:0;box-shadow:inset 0 0 0 1px #E6E8E3}
+.app.desk .card.wait:hover{background:#FAFAF7}
+.card.wait .snip{font-weight:500}
+.card.wait .meta,.card.wait .timer small{color:#6B756E}
+.card.wait .r1 .cnt{background:#111;color:#fff;font-weight:600;font-size:11px;min-width:18px;height:18px;padding:0 5px;margin-right:6px}
+.sec .cnt{background:#111;color:#fff;font-weight:600}
+.ribbon,.ribbon.crit{background:transparent;color:#6B756E;font-weight:500;font-size:12.5px;border-top:1px solid #EDEFEA;margin-top:10px}
+.ribbon .v{font-weight:500;font-size:13px;color:#6B756E}
+.ribbon.crit .v{color:#B4443A}
+.ribbon span.l svg{display:none}
+.ribbon span.l::before{content:"";width:6px;height:6px;border-radius:50%;background:#E0574B;display:inline-block;flex:none}
+.trow.wait{background:#fff;color:#1F2A1A}
+.kc.wait{border-color:#E6E8E3;box-shadow:none}
 </style>
 </head>
 <body>
