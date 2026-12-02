@@ -773,6 +773,9 @@ body.rszing,body.rszing *{cursor:col-resize!important;user-select:none!important
 .fc.fa[aria-pressed=true]{background:#5B3FD6;border-color:#5B3FD6;color:#fff}.fc.fa[aria-pressed=true] .cn{background:#EEEDFE;color:#3C3489}
 .fc.fa img{width:16px;height:16px;border-radius:50%}
 .srcrow{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 4px}
+.aitake{margin-left:auto;background:#111;color:#fff;border:0;border-radius:10px;padding:7px 13px;font-weight:700;font-size:12.5px;white-space:nowrap;cursor:pointer}.aitake:disabled{opacity:.6}
+.aistrip span{flex:1}
+#reply:disabled{background:#F1F2EF;cursor:not-allowed}
 </style>
 </head>
 <body>
@@ -1111,14 +1114,14 @@ function fromRow(r) {
   return { id: r.ticket_id, app: r.source_app, cust: r.customer_name || r.business_name || r.contact || 'Customer',
     status: ['open', 'progress', 'resolved'].includes(r.status) ? r.status : 'open', cat, tags: [cat], manual: r.category_manual === 'TRUE',
     createdAt: ts(r.created_at) || Date.now(), inProgressAt: ts(r.in_progress_at), resolvedAt: ts(r.resolved_at),
-    msgs: [], snip: aiClean(r.last_text), lastAi: r.last_sender !== 'customer' && aiMark(r.last_text), lastAt: ts(r.last_message_at), lastFrom: r.last_sender ? (r.last_sender === 'customer' ? 'c' : 'a') : '', contact: r.contact, biz: r.business_name, plan: r.plan, ver: r.app_version, os: r.os };
+    assigned: r.assigned_to || '', msgs: [], snip: aiClean(r.last_text), lastAi: r.last_sender !== 'customer' && aiMark(r.last_text), lastAt: ts(r.last_message_at), lastFrom: r.last_sender ? (r.last_sender === 'customer' ? 'c' : 'a') : '', contact: r.contact, biz: r.business_name, plan: r.plan, ver: r.app_version, os: r.os };
 }
 function lastInfo(t) {
   const m = t.msgs[t.msgs.length - 1];
   if (m && (!t.lastAt || m.at >= t.lastAt)) return { from: m.f, at: m.at };
   return { from: t.lastFrom || '', at: t.lastAt || 0 };
 }
-function waiting(t) { return t.status === 'progress' && lastInfo(t).from === 'c'; }
+function waiting(t) { return t.status === 'progress' && lastInfo(t).from === 'c' && !aiOwned(t); }
 function pend(t) {
   const m = t.msgs;
   if (m.length && lastInfo(t).from === 'c' && m[m.length - 1].f === 'c') {
@@ -1133,6 +1136,7 @@ const anyWait = () => S.tickets.some(waiting);
 function applyRow(t, r) {
   t.status = r.status; t.cat = r.category || t.cat; t.tags = [t.cat]; t.manual = r.category_manual === 'TRUE';
   t.inProgressAt = ts(r.in_progress_at); t.resolvedAt = ts(r.resolved_at);
+  if (r.assigned_to !== undefined) t.assigned = r.assigned_to || '';
 }
 function applyMeta(m) {
   const hex = v => /^#[0-9a-fA-F]{3,8}$/.test(v) ? v : null;
@@ -1336,11 +1340,34 @@ function aiFmt(t) {
 }
 function msgHtml(m) { return `<div class="msg ${m.f}${m.ai ? ' ai' : ''}">${m.ai ? `<div class="aib">${AI_LOGO}Dibalas Nebula AI · otomatis</div>` : ''}${esc(m.t)}<time>${hhmm(m.at)}${m.pending ? ' · mengirim…' : ''}</time></div>`; }
 const isAiLast = t => { const m = t.msgs[t.msgs.length - 1]; return m ? !!m.ai : !!t.lastAi; };
+/* Tiket yang masih ditangani Nebula AI (assigned_to = Duta Agent di n8n): manusia hanya melihat sampai menekan Ambil alih */
+const aiOwned = t => ['nv', 'web'].includes(t.app) && t.status !== 'resolved' && t.assigned === 'Duta Agent';
+const isAiT = t => aiOwned(t) || isAiLast(t);
 function aiStripHtml(t) {
-  const la = t.msgs.slice().reverse().find(m => m.f === 'a');
-  return la && la.ai ? `<div class="aistrip" role="status">${AI_LOGO}<span>Chat ini sedang dijawab Nebula AI. Balas hanya jika perlu mengambil alih.</span></div>` : '';
+  return aiOwned(t) ? `<div class="aistrip" role="status">${AI_LOGO}<span>Ditangani Nebula AI. Kamu hanya melihat.</span><button class="aitake" type="button" data-act="takeover">Ambil alih</button></div>` : '';
+}
+function syncLock(t) {
+  const lock = aiOwned(t), as = $('#aistrip'), rp = $('#reply'), sd = $('[data-act="send"]');
+  if (as) as.innerHTML = aiStripHtml(t);
+  if (rp) { rp.disabled = lock; rp.placeholder = lock ? 'Ambil alih untuk membalas…' : `Tulis balasan ke ${t.cust.split(' ')[0]}…`; }
+  if (sd) sd.disabled = lock;
+}
+async function takeoverLive(t) {
+  const b = $('[data-act="takeover"]'); if (b) { b.disabled = true; b.textContent = 'Mengambil alih…'; }
+  busy.add(t.id);
+  try {
+    const j = await api('takeover', { ticket: t.id });
+    if (!j.ok) throw new Error(j.code);
+    applyRow(t, j.ticket); syncLock(t); renderListKeep();
+    toast('Kamu mengambil alih chat ini. Nebula AI berhenti membalas');
+    const rp = $('#reply'); if (rp) rp.focus();
+  } catch (e) {
+    toast(e && e.message === 'action' ? 'Server belum mendukung Ambil alih, perbarui flow n8n dulu' : 'Gagal mengambil alih, periksa koneksi');
+    syncLock(t);
+  } finally { busy.delete(t.id); }
 }
 function updNebula() {
+  const ct = current && find(current); if (ct && $('#reply')) syncLock(ct);
   const f = $('#nfab'); if (!f || MODE !== 'live') return;
   const live = S.tickets.some(t => t.status !== 'resolved' && (t.msgs.some(m => m.ai && Date.now() - m.at < 6 * 3600e3) || (t.lastAi && Date.now() - (t.lastAt || 0) < 6 * 3600e3)));
   if (f.classList.contains('live') === live) return;
@@ -1355,7 +1382,7 @@ function drawThread(force) {
   const t = find(current), th = $('#thread'); if (!t || !th) return;
   const near = th.scrollHeight - th.scrollTop - th.clientHeight < 80;
   th.innerHTML = t.msgs.map(msgHtml).join('');
-  const as = $('#aistrip'); if (as) as.innerHTML = aiStripHtml(t);
+  syncLock(t);
   updNebula();
   if (near || force) th.scrollTop = th.scrollHeight;
 }
@@ -1523,7 +1550,7 @@ function card(t) {
   const w = waiting(t), pd = w ? pend(t) : null, un = w && unread(t);
   const ribbon = w ? `<div class="ribbon" data-w="${t.id}"><span class="l"><svg class="i" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Menunggu balasan Anda</span><span class="v" data-t="${t.id}:wait">${fmt(Date.now() - pd.since)}</span></div>` : '';
   return `<button class="card${w ? ' wait' : ''}${isWide() && view !== 'dash' && t.id === current ? ' sel' : ''}" data-open="${t.id}" aria-label="Tiket ${t.id} dari ${esc(t.cust)}, sumber ${esc(appOf(t.app).name)}, ${STATUS[t.status]}${w ? ', customer membalas' + (un ? ', ' + pd.n + ' pesan baru' : '') : ''}">
-    <div class="r1">${srcPill(t.app)}<span style="display:flex;align-items:center">${isAiLast(t) ? `<span class="aichip">${AI_LOGO}Nebula AI</span>` : ''}${un ? `<span class="cnt">${pd.n > 99 ? '99+' : pd.n}</span>` : ''}${badge(t.status)}</span></div>
+    <div class="r1">${srcPill(t.app)}<span style="display:flex;align-items:center">${isAiT(t) ? `<span class="aichip">${AI_LOGO}Nebula AI</span>` : ''}${un ? `<span class="cnt">${pd.n > 99 ? '99+' : pd.n}</span>` : ''}${badge(t.status)}</span></div>
     <div class="name">${esc(t.cust)}</div><div class="meta">${t.id} · masuk ${when(t.createdAt)}</div>
     <p class="snip">${esc(last ? last.t : (t.snip || ''))}</p>
     <div class="r3">${flags(t)}<span class="timer" data-t="${t.id}:${kind}" data-sla="${t.status === 'open' ? t.id : ''}"><small>${lbl}</small><span class="v">${fmt(d[kind])}</span></span></div>${ribbon}
@@ -1535,7 +1562,7 @@ function renderList() {
   updNebula();
   const pool = S.tickets.filter(t => src === 'all' || t.app === src);
   const cnt = k => pool.filter(t => t.status === k).length;
-  let items = pool.filter(t => t.status === tab && (!LATE || slaInfo(t).cls === 'bad') && (!AIF || isAiLast(t)));
+  let items = pool.filter(t => t.status === tab && (!LATE || slaInfo(t).cls === 'bad') && (!AIF || isAiT(t)));
   items.sort((a, b) => tab === 'resolved' ? b.resolvedAt - a.resolvedAt : (tab === 'progress' ? (lastInfo(b).at || 0) - (lastInfo(a).at || 0) : a.createdAt - b.createdAt));
   const total = items.length; if (tab === 'resolved') items = items.slice(0, 25);
   let listHtml;
@@ -1564,7 +1591,7 @@ function renderDetail() {
   const d = durs(t, Date.now());
   let foot = '';
   if (t.status === 'progress') {
-    foot = `<div class="composer cp"><div id="aistrip">${aiStripHtml(t)}</div><div class="cin"><input id="reply" type="text" placeholder="Tulis balasan ke ${esc(t.cust.split(' ')[0])}…" autocomplete="off" enterkeyhint="send" aria-label="Balasan"><button class="send" type="button" data-act="send" aria-label="Kirim balasan"><svg class="i" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></button></div>
+    foot = `<div class="composer cp"><div id="aistrip">${aiStripHtml(t)}</div><div class="cin"><input id="reply" type="text" placeholder="${aiOwned(t) ? 'Ambil alih untuk membalas…' : `Tulis balasan ke ${esc(t.cust.split(' ')[0])}…`}"${aiOwned(t) ? ' disabled' : ''} autocomplete="off" enterkeyhint="send" aria-label="Balasan"><button class="send" type="button" data-act="send"${aiOwned(t) ? ' disabled' : ''} aria-label="Kirim balasan"><svg class="i" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></button></div>
       <button class="solve" data-act="solve"><svg class="i" viewBox="0 0 24 24" style="stroke-width:2.6"><path d="M20 6 9 17l-5-5"/></svg>Tandai Solved</button></div>`;
   } else if (t.status === 'resolved') {
     foot = `<div class="composer"><div class="cin"><input type="text" disabled placeholder="Tiket sudah Resolved" aria-label="Balasan dikunci"><button class="send" type="button" disabled aria-label="Kirim balasan"><svg class="i" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></button></div><div class="note"><b>Selesai dalam ${fmtLong(d.total)}.</b> Open ${fmtLong(d.open)} + In Progress ${fmtLong(d.prog)}. Kalau customer chat lagi, sistem membuat tiket baru.</div>
@@ -1596,7 +1623,7 @@ function srcChips() {
   const n = k => S.tickets.filter(t => t.status === tab && (k === 'all' || t.app === k)).length;
   const keys = Object.keys(APPS).filter(k => n(k) > 0 || k === src);
   const base = S.tickets.filter(t => t.status === tab && (src === 'all' || t.app === src));
-  const late = base.filter(t => slaInfo(t).cls === 'bad').length, ai = base.filter(isAiLast).length;
+  const late = base.filter(t => slaInfo(t).cls === 'bad').length, ai = base.filter(isAiT).length;
   const cur = src === 'all' ? 'Semua' : appOf(src).name;
   const menu = `<button class="fc fm" data-srcmenu="1" aria-expanded="${SRC_OPEN}" aria-pressed="${src !== 'all' && !LATE && !AIF}">Sumber: ${esc(cur)} <span class="cn">${n(src)}</span><span class="chev" aria-hidden="true">${SRC_OPEN ? '▲' : '▼'}</span></button>`;
   const list = SRC_OPEN ? `<div class="srcrow" role="group" aria-label="Pilih sumber"><button class="fc" data-src="all" aria-pressed="${src === 'all'}">Semua <span class="cn">${n('all')}</span></button>${keys.map(k => `<button class="fc" data-src="${k}" aria-pressed="${src === k}">${esc(appOf(k).name)} <span class="cn">${n(k)}</span></button>`).join('')}</div>` : '';
@@ -1649,7 +1676,7 @@ function trow(t) {
 function renderGrid() {
   const pool = S.tickets.filter(t => src === 'all' || t.app === src);
   const cnt = k => pool.filter(t => t.status === k).length;
-  let items = pool.filter(t => t.status === tab && (!LATE || slaInfo(t).cls === 'bad') && (!AIF || isAiLast(t)));
+  let items = pool.filter(t => t.status === tab && (!LATE || slaInfo(t).cls === 'bad') && (!AIF || isAiT(t)));
   items.sort((x, y) => tab === 'resolved' ? y.resolvedAt - x.resolvedAt : (tab === 'progress' ? (lastInfo(y).at || 0) - (lastInfo(x).at || 0) : x.createdAt - y.createdAt));
   const total = items.length; if (tab === 'resolved') items = items.slice(0, 30);
   const now = Date.now(), opens = S.tickets.filter(t => t.status === 'open').sort((x, y) => x.createdAt - y.createdAt), oldest = opens[0];
@@ -1920,6 +1947,7 @@ document.addEventListener('click', e => {
   const a = b.dataset.act;
   if (a === 'g-in') gIn(); else if (a === 'sim-new') simNew(); else if (a === 'sim-again') simAgain(); else if (a === 'solve') solve();
   else if (a === 'send') reply($('#reply').value);
+  else if (a === 'takeover') { const tk = find(current); if (tk && !busy.has(tk.id)) takeoverLive(tk); }
   else if (a === 'rs-open') rsOpen(); else if (a === 'rs-go') rsGo(); else if (a === 'rs-copy') rsCopy(); else if (a === 'rs-send') rsSend();
   else if (a === 'cust-retry') { const t = find(current); if (t) { CUST[t.id] = { loading: true }; const el = $('#cust'); if (el) el.outerHTML = custHtml(t); delete CUST[t.id]; loadCust(t, true); } }
   else if (a === 'soon') toast((b.dataset.what || 'Fitur ini') + ' segera hadir'); else if (a === 'conn') toast(bridgeTxt().replace(/<[^>]+>/g, '').replace(/^ · /, '') || 'Status penghubung Shopee belum tersedia'); else if (a === 'menu') openMenu(); else if (a === 'all') { current = null; go('list'); } else if (a === 'nebula') toast('Nebula AI segera hadir: membalas chat otomatis'); else if (a === 'bell') openSheet(); else if (a === 'upd-close') closeSheet(); else if (a === 'upd-install') installUpdate(); else if (a === 'login') login(); else if (a === 'lg-mode') { LG_MODE = LG_MODE === 'up' ? 'in' : 'up'; LG_ERR = ''; renderLogin(); } else if (a === 'demo-start') startDemo(); else if (a === 'logout') logout(); else if (a === 'retry') bootLive();
