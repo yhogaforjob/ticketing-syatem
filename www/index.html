@@ -766,6 +766,13 @@ body.rszing,body.rszing *{cursor:col-resize!important;user-select:none!important
 .nfab.live .nr1,.nfab.live .nr2{background:#22C55E}
 .nfab.live .nimg{box-shadow:0 8px 24px rgba(34,197,94,.45)}
 .nfab.live .nbub i{background:#22C55E;color:#fff}
+/* Comet: teks balasan rapi dan filter sumber satu baris */
+.msg{white-space:pre-wrap}.msg time,.msg .aib{white-space:normal}
+.chips{flex-wrap:wrap;overflow-x:visible;gap:8px}
+.fc.fm{padding-right:10px}.fc .chev{font-size:10px;opacity:.7;margin-left:2px}
+.fc.fa[aria-pressed=true]{background:#5B3FD6;border-color:#5B3FD6;color:#fff}.fc.fa[aria-pressed=true] .cn{background:#EEEDFE;color:#3C3489}
+.fc.fa img{width:16px;height:16px;border-radius:50%}
+.srcrow{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 4px}
 </style>
 </head>
 <body>
@@ -1314,6 +1321,19 @@ const AI_END = /(?:\r?\n[ \t]*)+\.{3}\s*$/;
 const aiMark = s => AI_END.test(String(s || ''));
 const aiClean = s => String(s || '').replace(AI_END, '').replace(/\s+$/, '');
 const AI_LOGO = '<img src="nebula.png" alt="">';
+/* Daftar bernomor yang tergabung satu baris dipecah per langkah (hanya untuk balasan AI) */
+function aiFmt(t) {
+  if (/\n\s*2\.\s/.test(t) || !/(?:^|\s)1\.\s/.test(t) || !/\s2\.\s/.test(t)) return t;
+  let out = t, pos = 0;
+  for (let k = 1; k <= 20; k++) {
+    const re = new RegExp('(^|\\s)' + k + '\\.\\s', 'g'); re.lastIndex = pos;
+    const m = re.exec(out); if (!m) break;
+    const at = m.index + m[1].length;
+    out = out.slice(0, m.index).replace(/[ \t]+$/, '') + (m.index === 0 ? '' : '\n') + out.slice(at);
+    pos = m.index + (m.index === 0 ? 0 : 1) + String(k).length + 2;
+  }
+  return out;
+}
 function msgHtml(m) { return `<div class="msg ${m.f}${m.ai ? ' ai' : ''}">${m.ai ? `<div class="aib">${AI_LOGO}Dibalas Nebula AI · otomatis</div>` : ''}${esc(m.t)}<time>${hhmm(m.at)}${m.pending ? ' · mengirim…' : ''}</time></div>`; }
 const isAiLast = t => { const m = t.msgs[t.msgs.length - 1]; return m ? !!m.ai : !!t.lastAi; };
 function aiStripHtml(t) {
@@ -1386,7 +1406,7 @@ async function pollDetail() {
     const j = await api('get', { ticket: t.id, v: t.mv });
     if (!j.ok || j.same) return;
     t.mv = j.v;
-    const server = j.messages.map(m => { const ai = m.sender === 'agent' && aiMark(m.text); return { id: m.id, f: m.sender === 'agent' ? 'a' : 'c', t: ai ? aiClean(m.text) : m.text, ai, at: ts(m.at) || Date.now() }; });
+    const server = j.messages.map(m => { const ai = m.sender === 'agent' && aiMark(m.text); return { id: m.id, f: m.sender === 'agent' ? 'a' : 'c', t: ai ? aiFmt(aiClean(m.text)) : m.text, ai, at: ts(m.at) || Date.now() }; });
     t.msgs = server.concat(t.msgs.filter(m => m.pending));
     if (detailVisible() && current === t.id) { markRead(t); drawThread(); if (isWide()) renderListKeep(); }
   } catch (e) { /* ditangani setConn */ } finally { detBusy = false; }
@@ -1515,7 +1535,7 @@ function renderList() {
   updNebula();
   const pool = S.tickets.filter(t => src === 'all' || t.app === src);
   const cnt = k => pool.filter(t => t.status === k).length;
-  let items = pool.filter(t => t.status === tab && (!LATE || slaInfo(t).cls === 'bad'));
+  let items = pool.filter(t => t.status === tab && (!LATE || slaInfo(t).cls === 'bad') && (!AIF || isAiLast(t)));
   items.sort((a, b) => tab === 'resolved' ? b.resolvedAt - a.resolvedAt : (tab === 'progress' ? (lastInfo(b).at || 0) - (lastInfo(a).at || 0) : a.createdAt - b.createdAt));
   const total = items.length; if (tab === 'resolved') items = items.slice(0, 25);
   let listHtml;
@@ -1571,12 +1591,18 @@ function renderDetail() {
 const greet = () => { const h = new Date().getHours(); return h < 11 ? 'Selamat pagi' : h < 15 ? 'Selamat siang' : h < 18 ? 'Selamat sore' : 'Selamat malam'; };
 const isDesk = () => $('#app').classList.contains('desk');
 let LATE = false;
+let AIF = false, SRC_OPEN = false;
 function srcChips() {
   const n = k => S.tickets.filter(t => t.status === tab && (k === 'all' || t.app === k)).length;
   const keys = Object.keys(APPS).filter(k => n(k) > 0 || k === src);
-  const late = S.tickets.filter(t => t.status === tab && (src === 'all' || t.app === src) && slaInfo(t).cls === 'bad').length;
-  return `<button class="fc" data-src="all" aria-pressed="${src === 'all' && !LATE}">Semua <span class="cn">${n('all')}</span></button>` + keys.map(k => `<button class="fc" data-src="${k}" aria-pressed="${src === k && !LATE}">${esc(appOf(k).name)} <span class="cn">${n(k)}</span></button>`).join('')
-    + (tab !== 'resolved' ? `<button class="fc fl" data-late="1" aria-pressed="${LATE}">Lewat SLA <span class="cn">${late}</span></button>` : '');
+  const base = S.tickets.filter(t => t.status === tab && (src === 'all' || t.app === src));
+  const late = base.filter(t => slaInfo(t).cls === 'bad').length, ai = base.filter(isAiLast).length;
+  const cur = src === 'all' ? 'Semua' : appOf(src).name;
+  const menu = `<button class="fc fm" data-srcmenu="1" aria-expanded="${SRC_OPEN}" aria-pressed="${src !== 'all' && !LATE && !AIF}">Sumber: ${esc(cur)} <span class="cn">${n(src)}</span><span class="chev" aria-hidden="true">${SRC_OPEN ? '▲' : '▼'}</span></button>`;
+  const list = SRC_OPEN ? `<div class="srcrow" role="group" aria-label="Pilih sumber"><button class="fc" data-src="all" aria-pressed="${src === 'all'}">Semua <span class="cn">${n('all')}</span></button>${keys.map(k => `<button class="fc" data-src="${k}" aria-pressed="${src === k}">${esc(appOf(k).name)} <span class="cn">${n(k)}</span></button>`).join('')}</div>` : '';
+  return menu
+    + (tab !== 'resolved' ? `<button class="fc fl" data-late="1" aria-pressed="${LATE}">Lewat SLA <span class="cn">${late}</span></button>` : '')
+    + `<button class="fc fa" data-ai="1" aria-pressed="${AIF}">${AI_LOGO}Nebula AI <span class="cn">${ai}</span></button>` + list;
 }
 function connPill() {
   if (MODE !== 'live' || !SB_OK || !BRIDGES.length) return '';
@@ -1623,7 +1649,7 @@ function trow(t) {
 function renderGrid() {
   const pool = S.tickets.filter(t => src === 'all' || t.app === src);
   const cnt = k => pool.filter(t => t.status === k).length;
-  let items = pool.filter(t => t.status === tab && (!LATE || slaInfo(t).cls === 'bad'));
+  let items = pool.filter(t => t.status === tab && (!LATE || slaInfo(t).cls === 'bad') && (!AIF || isAiLast(t)));
   items.sort((x, y) => tab === 'resolved' ? y.resolvedAt - x.resolvedAt : (tab === 'progress' ? (lastInfo(y).at || 0) - (lastInfo(x).at || 0) : x.createdAt - y.createdAt));
   const total = items.length; if (tab === 'resolved') items = items.slice(0, 30);
   const now = Date.now(), opens = S.tickets.filter(t => t.status === 'open').sort((x, y) => x.createdAt - y.createdAt), oldest = opens[0];
@@ -1883,10 +1909,12 @@ document.addEventListener('click', e => {
   askNotif();
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.open) return openTicket(b.dataset.open);
-  if (b.dataset.tab) { tab = b.dataset.tab; LATE = false; return isWide() ? renderListKeep() : render(); }
+  if (b.dataset.tab) { tab = b.dataset.tab; LATE = false; AIF = false; return isWide() ? renderListKeep() : render(); }
   if (b.dataset.lay) { LAYOUT = b.dataset.lay === 'list' ? 'list' : 'card'; try { localStorage.setItem('comet-layout', LAYOUT); } catch (e) {} return isWide() ? renderListKeep() : render(); }
   if (b.dataset.late) { LATE = !LATE; return isWide() ? renderListKeep() : render(); }
-  if (b.dataset.src) { LATE = false; src = b.dataset.src; return isWide() ? renderListKeep() : render(); }
+  if (b.dataset.ai) { AIF = !AIF; return isWide() ? renderListKeep() : render(); }
+  if (b.dataset.srcmenu) { SRC_OPEN = !SRC_OPEN; return isWide() ? renderListKeep() : render(); }
+  if (b.dataset.src) { LATE = false; src = b.dataset.src; SRC_OPEN = false; return isWide() ? renderListKeep() : render(); }
   if (b.dataset.per) { per = b.dataset.per; return isWide() ? renderDash() : render(); }
   if (b.dataset.nav) { if (isDesk() && b.dataset.nav !== 'dash') current = null; return go(b.dataset.nav === 'dash' ? 'dash' : 'list'); }
   const a = b.dataset.act;
