@@ -747,6 +747,25 @@ body.rszing,body.rszing *{cursor:col-resize!important;user-select:none!important
 .gwrap .gsi{width:100%;display:flex;justify-content:center}
 .gwrap .gsi:empty{display:none}
 .gwrap .gsi:not(:empty)+.gbtn{display:none}
+/* Comet: kartu chat baru lebih lembut dan penanda Nebula AI */
+.card.wait,.list .card.wait,.app.desk .card.wait,.app.wide .card.wait,.app.desk .list.compact .card.wait{background:#F6FBE8;color:#1F2A1A;border:0;box-shadow:inset 0 0 0 1px #DCEBB4}
+.app.desk .card.wait:hover{background:#EEF7D6}
+.card.wait .name,.card.wait .timer{color:#1F2A1A}
+.card.wait .meta,.card.wait .timer small{color:#5B6B4E}
+.card.wait .snip{color:#1F2A1A;font-weight:600}
+.ribbon{background:#FFF1E6;color:#9A3B12}.ribbon.crit{background:#FEE4E2;color:#B42318}
+.trow.wait{background:#F6FBE8;color:#1F2A1A}.trow.wait .tc1 small,.trow.wait .timer small{color:#5B6B4E}.trow.wait .timer,.trow.wait .tsn{color:#1F2A1A}
+.kc.wait{border-color:#DCEBB4;box-shadow:none}.kc.wait .kbtn{background:#B7F23C;color:#111;border-color:#B7F23C}
+.msg.a.ai{background:#F4F1FE;color:#26215C;border:1px dashed #AFA9EC}
+.aib{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:#3C3489;margin-bottom:5px}
+.aib img,.aichip img{width:16px;height:16px;border-radius:50%;flex:none}
+.aichip{display:inline-flex;align-items:center;gap:5px;background:#EEEDFE;color:#3C3489;font-size:11px;font-weight:800;padding:2px 8px 2px 4px;border-radius:99px;margin-right:6px}
+#aistrip:empty{display:none}
+.aistrip{display:flex;align-items:center;gap:8px;background:#EEEDFE;color:#3C3489;border-radius:12px;padding:8px 12px;font-size:12.5px;font-weight:700}
+.aistrip img{width:20px;height:20px;border-radius:50%;flex:none}
+.nfab.live .nr1,.nfab.live .nr2{background:#22C55E}
+.nfab.live .nimg{box-shadow:0 8px 24px rgba(34,197,94,.45)}
+.nfab.live .nbub i{background:#22C55E;color:#fff}
 </style>
 </head>
 <body>
@@ -1085,7 +1104,7 @@ function fromRow(r) {
   return { id: r.ticket_id, app: r.source_app, cust: r.customer_name || r.business_name || r.contact || 'Customer',
     status: ['open', 'progress', 'resolved'].includes(r.status) ? r.status : 'open', cat, tags: [cat], manual: r.category_manual === 'TRUE',
     createdAt: ts(r.created_at) || Date.now(), inProgressAt: ts(r.in_progress_at), resolvedAt: ts(r.resolved_at),
-    msgs: [], snip: r.last_text || '', lastAt: ts(r.last_message_at), lastFrom: r.last_sender ? (r.last_sender === 'customer' ? 'c' : 'a') : '', contact: r.contact, biz: r.business_name, plan: r.plan, ver: r.app_version, os: r.os };
+    msgs: [], snip: aiClean(r.last_text), lastAi: r.last_sender !== 'customer' && aiMark(r.last_text), lastAt: ts(r.last_message_at), lastFrom: r.last_sender ? (r.last_sender === 'customer' ? 'c' : 'a') : '', contact: r.contact, biz: r.business_name, plan: r.plan, ver: r.app_version, os: r.os };
 }
 function lastInfo(t) {
   const m = t.msgs[t.msgs.length - 1];
@@ -1290,11 +1309,34 @@ async function refreshList(force) {
   } catch (e) { /* koneksi ditangani setConn */ } finally { listBusy = false; }
 }
 
-function msgHtml(m) { return `<div class="msg ${m.f}">${esc(m.t)}<time>${hhmm(m.at)}${m.pending ? ' · mengirim…' : ''}</time></div>`; }
+/* Penanda Nebula AI: balasan AI diakhiri paragraf terpisah berisi tiga titik (...) */
+const AI_END = /(?:\r?\n[ \t]*)+\.{3}\s*$/;
+const aiMark = s => AI_END.test(String(s || ''));
+const aiClean = s => String(s || '').replace(AI_END, '').replace(/\s+$/, '');
+const AI_LOGO = '<img src="nebula.png" alt="">';
+function msgHtml(m) { return `<div class="msg ${m.f}${m.ai ? ' ai' : ''}">${m.ai ? `<div class="aib">${AI_LOGO}Dibalas Nebula AI · otomatis</div>` : ''}${esc(m.t)}<time>${hhmm(m.at)}${m.pending ? ' · mengirim…' : ''}</time></div>`; }
+const isAiLast = t => { const m = t.msgs[t.msgs.length - 1]; return m ? !!m.ai : !!t.lastAi; };
+function aiStripHtml(t) {
+  const la = t.msgs.slice().reverse().find(m => m.f === 'a');
+  return la && la.ai ? `<div class="aistrip" role="status">${AI_LOGO}<span>Chat ini sedang dijawab Nebula AI. Balas hanya jika perlu mengambil alih.</span></div>` : '';
+}
+function updNebula() {
+  const f = $('#nfab'); if (!f || MODE !== 'live') return;
+  const live = S.tickets.some(t => t.status !== 'resolved' && (t.msgs.some(m => m.ai && Date.now() - m.at < 6 * 3600e3) || (t.lastAi && Date.now() - (t.lastAt || 0) < 6 * 3600e3)));
+  if (f.classList.contains('live') === live) return;
+  f.classList.toggle('live', live);
+  f.setAttribute('aria-label', live ? 'Nebula AI aktif, membalas chat otomatis' : 'Nebula AI, segera hadir');
+  const nl = f.querySelector('.nl'), ns = f.querySelector('.ns'), i = f.querySelector('.nbub i');
+  if (nl) nl.textContent = live ? 'Nebula AI sedang membalas chat otomatis' : 'Nebula AI akan membalas chat otomatis';
+  if (i) i.textContent = live ? 'LIVE' : 'SOON';
+}
+setInterval(updNebula, 15000);
 function drawThread(force) {
   const t = find(current), th = $('#thread'); if (!t || !th) return;
   const near = th.scrollHeight - th.scrollTop - th.clientHeight < 80;
   th.innerHTML = t.msgs.map(msgHtml).join('');
+  const as = $('#aistrip'); if (as) as.innerHTML = aiStripHtml(t);
+  updNebula();
   if (near || force) th.scrollTop = th.scrollHeight;
 }
 /* Peringatan pesan baru saat tab tidak dilihat: judul tab berangka, bunyi singkat, dan notifikasi desktop */
@@ -1344,7 +1386,7 @@ async function pollDetail() {
     const j = await api('get', { ticket: t.id, v: t.mv });
     if (!j.ok || j.same) return;
     t.mv = j.v;
-    const server = j.messages.map(m => ({ id: m.id, f: m.sender === 'agent' ? 'a' : 'c', t: m.text, at: ts(m.at) || Date.now() }));
+    const server = j.messages.map(m => { const ai = m.sender === 'agent' && aiMark(m.text); return { id: m.id, f: m.sender === 'agent' ? 'a' : 'c', t: ai ? aiClean(m.text) : m.text, ai, at: ts(m.at) || Date.now() }; });
     t.msgs = server.concat(t.msgs.filter(m => m.pending));
     if (detailVisible() && current === t.id) { markRead(t); drawThread(); if (isWide()) renderListKeep(); }
   } catch (e) { /* ditangani setConn */ } finally { detBusy = false; }
@@ -1461,7 +1503,7 @@ function card(t) {
   const w = waiting(t), pd = w ? pend(t) : null, un = w && unread(t);
   const ribbon = w ? `<div class="ribbon" data-w="${t.id}"><span class="l"><svg class="i" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Menunggu balasan Anda</span><span class="v" data-t="${t.id}:wait">${fmt(Date.now() - pd.since)}</span></div>` : '';
   return `<button class="card${w ? ' wait' : ''}${isWide() && view !== 'dash' && t.id === current ? ' sel' : ''}" data-open="${t.id}" aria-label="Tiket ${t.id} dari ${esc(t.cust)}, sumber ${esc(appOf(t.app).name)}, ${STATUS[t.status]}${w ? ', customer membalas' + (un ? ', ' + pd.n + ' pesan baru' : '') : ''}">
-    <div class="r1">${srcPill(t.app)}<span style="display:flex;align-items:center">${un ? `<span class="cnt">${pd.n > 99 ? '99+' : pd.n}</span>` : ''}${badge(t.status)}</span></div>
+    <div class="r1">${srcPill(t.app)}<span style="display:flex;align-items:center">${isAiLast(t) ? `<span class="aichip">${AI_LOGO}Nebula AI</span>` : ''}${un ? `<span class="cnt">${pd.n > 99 ? '99+' : pd.n}</span>` : ''}${badge(t.status)}</span></div>
     <div class="name">${esc(t.cust)}</div><div class="meta">${t.id} · masuk ${when(t.createdAt)}</div>
     <p class="snip">${esc(last ? last.t : (t.snip || ''))}</p>
     <div class="r3">${flags(t)}<span class="timer" data-t="${t.id}:${kind}" data-sla="${t.status === 'open' ? t.id : ''}"><small>${lbl}</small><span class="v">${fmt(d[kind])}</span></span></div>${ribbon}
@@ -1470,6 +1512,7 @@ function card(t) {
 
 /* ======================= LAYAR ======================= */
 function renderList() {
+  updNebula();
   const pool = S.tickets.filter(t => src === 'all' || t.app === src);
   const cnt = k => pool.filter(t => t.status === k).length;
   let items = pool.filter(t => t.status === tab && (!LATE || slaInfo(t).cls === 'bad'));
@@ -1501,7 +1544,7 @@ function renderDetail() {
   const d = durs(t, Date.now());
   let foot = '';
   if (t.status === 'progress') {
-    foot = `<div class="composer cp"><div class="cin"><input id="reply" type="text" placeholder="Tulis balasan ke ${esc(t.cust.split(' ')[0])}…" autocomplete="off" enterkeyhint="send" aria-label="Balasan"><button class="send" type="button" data-act="send" aria-label="Kirim balasan"><svg class="i" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></button></div>
+    foot = `<div class="composer cp"><div id="aistrip">${aiStripHtml(t)}</div><div class="cin"><input id="reply" type="text" placeholder="Tulis balasan ke ${esc(t.cust.split(' ')[0])}…" autocomplete="off" enterkeyhint="send" aria-label="Balasan"><button class="send" type="button" data-act="send" aria-label="Kirim balasan"><svg class="i" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></button></div>
       <button class="solve" data-act="solve"><svg class="i" viewBox="0 0 24 24" style="stroke-width:2.6"><path d="M20 6 9 17l-5-5"/></svg>Tandai Solved</button></div>`;
   } else if (t.status === 'resolved') {
     foot = `<div class="composer"><div class="cin"><input type="text" disabled placeholder="Tiket sudah Resolved" aria-label="Balasan dikunci"><button class="send" type="button" disabled aria-label="Kirim balasan"><svg class="i" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></button></div><div class="note"><b>Selesai dalam ${fmtLong(d.total)}.</b> Open ${fmtLong(d.open)} + In Progress ${fmtLong(d.prog)}. Kalau customer chat lagi, sistem membuat tiket baru.</div>
