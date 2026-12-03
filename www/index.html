@@ -805,6 +805,9 @@ body.rszing,body.rszing *{cursor:col-resize!important;user-select:none!important
 .fc.fp::after{content:"▼";font-size:9px;position:absolute;right:10px;pointer-events:none;color:#6B756E}
 .fc.fp.on{background:#111;color:#fff;border-color:#111}.fc.fp.on select{color:#fff}.fc.fp.on option{color:#111}
 .fc.fo{white-space:nowrap}
+.aitake.alt{background:#F4F1FE;color:#3C3489;box-shadow:inset 0 0 0 1px #AFA9EC;display:inline-flex;align-items:center;gap:6px}
+.aitake.alt img{width:16px;height:16px;border-radius:50%}
+.aistrip.hand{justify-content:flex-start;gap:12px;padding-right:72px}.aistrip.hand span{color:#5B6B4E;flex:none}.aistrip.hand .aitake{margin-left:0}
 </style>
 </head>
 <body>
@@ -1373,14 +1376,31 @@ const isAiLast = t => { const m = t.msgs[t.msgs.length - 1]; return m ? !!m.ai :
 /* Tiket yang masih ditangani Nebula AI (assigned_to = Duta Agent di n8n): manusia hanya melihat sampai menekan Ambil alih */
 const aiOwned = t => ['nv', 'web'].includes(t.app) && t.status !== 'resolved' && t.assigned === 'Duta Agent';
 const isAiT = t => aiOwned(t) || isAiLast(t);
+/* Tiket nv/web yang dipegang manusia boleh dikembalikan ke Nebula AI */
+const canHand = t => MODE === 'live' && ['nv', 'web'].includes(t.app) && t.status === 'progress' && !aiOwned(t);
 function aiStripHtml(t) {
-  return aiOwned(t) ? `<div class="aistrip" role="status">${AI_LOGO}<span>Ditangani Nebula AI. Kamu hanya melihat.</span><button class="aitake" type="button" data-act="takeover">Ambil alih</button></div>` : '';
+  if (aiOwned(t)) return `<div class="aistrip" role="status">${AI_LOGO}<span>Ditangani Nebula AI. Kamu hanya melihat.</span><button class="aitake" type="button" data-act="takeover">Ambil alih</button></div>`;
+  if (canHand(t)) { const who = t.assigned && t.assigned !== 'BUTUH HUMAN' ? esc(t.assigned) : 'tim'; return `<div class="aistrip hand" role="status"><span>Ditangani ${who}.</span><button class="aitake alt" type="button" data-act="handback">${AI_LOGO}Kembalikan ke Nebula AI</button></div>`; }
+  return '';
 }
 function syncLock(t) {
   const lock = aiOwned(t), as = $('#aistrip'), rp = $('#reply'), sd = $('[data-act="send"]');
   if (as) as.innerHTML = aiStripHtml(t);
   if (rp) { rp.disabled = lock; rp.placeholder = lock ? 'Ambil alih untuk membalas…' : `Tulis balasan ke ${t.cust.split(' ')[0]}…`; }
   if (sd) sd.disabled = lock;
+}
+async function handbackLive(t) {
+  const b = $('[data-act="handback"]'); if (b) { b.disabled = true; b.textContent = 'Mengembalikan…'; }
+  busy.add(t.id);
+  try {
+    const j = await api('handback', { ticket: t.id });
+    if (!j.ok) throw new Error(j.code);
+    applyRow(t, j.ticket); syncLock(t); renderListKeep();
+    toast('Chat dikembalikan ke Nebula AI. Balasan otomatis lanjut di pesan customer berikutnya');
+  } catch (e) {
+    toast(e && e.message === 'action' ? 'Server belum mendukung Kembalikan ke AI, perbarui flow n8n dulu' : e && e.message === 'resolved' ? 'Tiket ini sudah selesai' : 'Gagal mengembalikan ke AI, periksa koneksi');
+    syncLock(t);
+  } finally { busy.delete(t.id); }
 }
 async function takeoverLive(t) {
   const b = $('[data-act="takeover"]'); if (b) { b.disabled = true; b.textContent = 'Mengambil alih…'; }
@@ -2022,6 +2042,7 @@ document.addEventListener('click', e => {
   const a = b.dataset.act;
   if (a === 'g-in') gIn(); else if (a === 'sim-new') simNew(); else if (a === 'sim-again') simAgain(); else if (a === 'solve') solve();
   else if (a === 'send') reply($('#reply').value);
+  else if (a === 'handback') { const hb = find(current); if (hb && !busy.has(hb.id)) handbackLive(hb); }
   else if (a === 'takeover') { const tk = find(current); if (tk && !busy.has(tk.id)) takeoverLive(tk); }
   else if (a === 'rs-open') rsOpen(); else if (a === 'rs-go') rsGo(); else if (a === 'rs-copy') rsCopy(); else if (a === 'rs-send') rsSend();
   else if (a === 'cust-retry') { const t = find(current); if (t) { CUST[t.id] = { loading: true }; const el = $('#cust'); if (el) el.outerHTML = custHtml(t); delete CUST[t.id]; loadCust(t, true); } }
