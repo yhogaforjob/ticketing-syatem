@@ -799,6 +799,7 @@ body.rszing,body.rszing *{cursor:col-resize!important;user-select:none!important
 .r3l{display:flex;align-items:center;min-width:0;flex-wrap:wrap;gap:6px 0}
 .dh .pp{margin:0 10px 0 0}
 .kn .pp{display:flex;margin:6px 0 0}
+.trow .pp{display:flex;margin:4px 0 0}
 </style>
 </head>
 <body>
@@ -1137,7 +1138,7 @@ function fromRow(r) {
   return { id: r.ticket_id, app: r.source_app, cust: r.customer_name || r.business_name || r.contact || 'Customer',
     status: ['open', 'progress', 'resolved'].includes(r.status) ? r.status : 'open', cat, tags: [cat], manual: r.category_manual === 'TRUE',
     createdAt: ts(r.created_at) || Date.now(), inProgressAt: ts(r.in_progress_at), resolvedAt: ts(r.resolved_at),
-    assigned: r.assigned_to || '', msgs: [], snip: aiClean(r.last_text), lastAi: r.last_sender !== 'customer' && aiMark(r.last_text), lastAt: ts(r.last_message_at), lastFrom: r.last_sender ? (r.last_sender === 'customer' ? 'c' : 'a') : '', contact: r.contact, biz: r.business_name, plan: r.plan, ver: r.app_version, os: r.os };
+    assigned: r.assigned_to || '', agent: r.agent_name || '', msgs: [], snip: aiClean(r.last_text), lastAi: r.last_sender !== 'customer' && aiMark(r.last_text), lastAt: ts(r.last_message_at), lastFrom: r.last_sender ? (r.last_sender === 'customer' ? 'c' : 'a') : '', contact: r.contact, biz: r.business_name, plan: r.plan, ver: r.app_version, os: r.os };
 }
 function lastInfo(t) {
   const m = t.msgs[t.msgs.length - 1];
@@ -1160,6 +1161,7 @@ function applyRow(t, r) {
   t.status = r.status; t.cat = r.category || t.cat; t.tags = [t.cat]; t.manual = r.category_manual === 'TRUE';
   t.inProgressAt = ts(r.in_progress_at); t.resolvedAt = ts(r.resolved_at);
   if (r.assigned_to !== undefined) t.assigned = r.assigned_to || '';
+  if (r.agent_name !== undefined) t.agent = r.agent_name || '';
 }
 function applyMeta(m) {
   const hex = v => /^#[0-9a-fA-F]{3,8}$/.test(v) ? v : null;
@@ -1325,7 +1327,7 @@ async function refreshList(force) {
     const replied = loaded ? next.filter(t => { const o = old.get(t.id); return o && t.status === 'progress' && t.lastFrom === 'c' && o.lastFrom !== 'c' && !(detailVisible() && current === t.id); }) : [];
     const fresh = loaded ? next.filter(t => t.status === 'open' && !seen.has(t.id)) : [];
     next.forEach(t => seen.add(t.id));
-    const sig = rows.map(r => [r.ticket_id, r.status, r.category, r.last_message_at, r.last_sender, r.last_text].join('|')).join('~') + bridgeTxt();
+    const sig = rows.map(r => [r.ticket_id, r.status, r.category, r.last_message_at, r.last_sender, r.last_text, r.assigned_to, r.agent_name].join('|')).join('~') + bridgeTxt();
     const changed = sig !== listSig || !loaded;
     S.tickets = next; listSig = sig; loaded = true;
     cacheSet('comet-cache', { email: CFG && CFG.email, at: Date.now(), rows });
@@ -1405,6 +1407,7 @@ function pplAdd(id, name) {
 }
 function people(t) {
   if (t.assigned) pplAdd(t.id, t.assigned);
+  if (t.agent) pplAdd(t.id, t.agent);
   if (isAiLast(t)) pplAdd(t.id, AI_NAME);
   t.msgs.forEach(m => { if (m.f === 'a') { if (m.ai) pplAdd(t.id, AI_NAME); else if (m.by) pplAdd(t.id, m.by); } });
   const a = (PPL[t.id] || []).slice();
@@ -1726,7 +1729,7 @@ const timerOf = t => {
 };
 function trow(t) {
   const last = t.msgs[t.msgs.length - 1], w = waiting(t);
-  return `<button class="trow${w ? ' wait' : ''}${isWide() && t.id === current ? ' sel' : ''}" data-open="${t.id}"><span class="tc1"><b>${esc(t.cust)}</b><small>${t.id}</small></span><span>${srcPill(t.app)}</span><span class="tsn">${esc(last ? last.t : (t.snip || ''))}</span><span>${badge(t.status)}</span>${timerOf(t)}</button>`;
+  return `<button class="trow${w ? ' wait' : ''}${isWide() && t.id === current ? ' sel' : ''}" data-open="${t.id}"><span class="tc1"><b>${esc(t.cust)}</b><small>${t.id}</small>${ppHtml(t)}</span><span>${srcPill(t.app)}</span><span class="tsn">${esc(last ? last.t : (t.snip || ''))}</span><span>${badge(t.status)}</span>${timerOf(t)}</button>`;
 }
 function renderGrid() {
   const pool = S.tickets.filter(t => src === 'all' || t.app === src);
