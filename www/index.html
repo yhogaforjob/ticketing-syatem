@@ -800,6 +800,11 @@ body.rszing,body.rszing *{cursor:col-resize!important;user-select:none!important
 .dh .pp{margin:0 10px 0 0}
 .kn .pp{display:flex;margin:6px 0 0}
 .trow .pp{display:flex;margin:4px 0 0}
+.fc.fp{display:inline-flex;align-items:center;gap:6px;position:relative;padding-right:8px}
+.fc.fp select{appearance:none;-webkit-appearance:none;border:0;background:transparent;font:inherit;color:inherit;font-weight:600;padding:0 14px 0 0;max-width:170px;cursor:pointer;outline:none}
+.fc.fp::after{content:"▼";font-size:9px;position:absolute;right:10px;pointer-events:none;color:#6B756E}
+.fc.fp.on{background:#111;color:#fff;border-color:#111}.fc.fp.on select{color:#fff}.fc.fp.on option{color:#111}
+.fc.fo{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -1419,7 +1424,7 @@ function ppHtml(t) {
   const show = a.slice(0, 4), more = a.length - show.length;
   return `<span class="pp" aria-label="Pernah menangani: ${esc(a.join(', '))}">${show.map(n => {
     if (n === AI_NAME) return `<span class="pa ai" title="${AI_NAME}">${AI_LOGO}</span>`;
-    let h = 0; for (const c of n) h = (h * 31 + c.charCodeAt(0)) >>> 0; const c = PCOL[h % PCOL.length];
+    let h = 0; for (const c of n.toLowerCase()) h = (h * 31 + c.charCodeAt(0)) >>> 0; const c = PCOL[h % PCOL.length];
     return `<span class="pa" title="${esc(n)}" style="background:${c[0]};color:${c[1]}">${esc(n.charAt(0).toUpperCase())}</span>`;
   }).join('')}${more > 0 ? `<span class="pa mo" title="${esc(a.slice(4).join(', '))}">+${more}</span>` : ''}</span>`;
 }
@@ -1620,14 +1625,15 @@ function renderList() {
   updNebula();
   const pool = S.tickets.filter(t => src === 'all' || t.app === src);
   const cnt = k => pool.filter(t => t.status === k).length;
-  let items = pool.filter(t => t.status === tab && (!LATE || slaInfo(t).cls === 'bad') && (!AIF || isAiT(t)));
+  let items = pool.filter(t => t.status === tab && (!LATE || slaInfo(t).cls === 'bad') && (!AIF || isAiT(t)) && picOk(t));
   items.sort((a, b) => tab === 'resolved' ? b.resolvedAt - a.resolvedAt : (tab === 'progress' ? (lastInfo(b).at || 0) - (lastInfo(a).at || 0) : a.createdAt - b.createdAt));
+  ageSort(items);
   const total = items.length; if (tab === 'resolved') items = items.slice(0, 25);
   let listHtml;
   if (tab === 'progress' && items.some(waiting)) {
     // pesan customer terbaru di paling atas (seperti WhatsApp), supaya chat baru tidak tenggelam di bawah
     const recent = (a, b) => (lastInfo(b).at || 0) - (lastInfo(a).at || 0);
-    const need = items.filter(waiting).sort(recent), rest = items.filter(t => !waiting(t)).sort(recent);
+    const need = ageSort(items.filter(waiting).sort(recent)), rest = ageSort(items.filter(t => !waiting(t)).sort(recent));
     listHtml = `<div class="sec"><svg class="i" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Perlu dibalas<span class="cnt">${need.length}</span></div>${need.map(card).join('')}`
       + (rest.length ? `<div class="sec" style="margin-top:8px">Menunggu customer<span style="font-weight:500">· ${rest.length}</span></div>${rest.map(card).join('')}` : '');
   }
@@ -1676,18 +1682,27 @@ function renderDetail() {
 const greet = () => { const h = new Date().getHours(); return h < 11 ? 'Selamat pagi' : h < 15 ? 'Selamat siang' : h < 18 ? 'Selamat sore' : 'Selamat malam'; };
 const isDesk = () => $('#app').classList.contains('desk');
 let LATE = false;
-let AIF = false, SRC_OPEN = false;
+let AIF = false, SRC_OPEN = false, AGE = '', PIC = '';
+const pkey = n => String(n).toLowerCase();
+const picOk = t => !PIC || (PIC === '__none' ? !people(t).length : people(t).some(n => pkey(n) === PIC));
+const ageSort = a => { if (AGE) a.sort((x, y) => AGE === 'old' ? x.createdAt - y.createdAt : y.createdAt - x.createdAt); return a; };
 function srcChips() {
   const n = k => S.tickets.filter(t => t.status === tab && (k === 'all' || t.app === k)).length;
   const keys = Object.keys(APPS).filter(k => n(k) > 0 || k === src);
   const base = S.tickets.filter(t => t.status === tab && (src === 'all' || t.app === src));
   const late = base.filter(t => slaInfo(t).cls === 'bad').length, ai = base.filter(isAiT).length;
   const cur = src === 'all' ? 'Semua' : appOf(src).name;
+  const pc = new Map(); base.forEach(t => { const seen = new Set(); people(t).forEach(n => { const k = pkey(n); if (seen.has(k)) return; seen.add(k); const e = pc.get(k) || { n: n === AI_NAME ? n : n.charAt(0).toUpperCase() + n.slice(1), c: 0 }; e.c++; pc.set(k, e); }); });
+  const none = base.filter(t => !people(t).length).length;
+  if (PIC && PIC !== '__none' && !pc.has(PIC)) pc.set(PIC, { n: PIC.charAt(0).toUpperCase() + PIC.slice(1), c: 0 });
+  const ents = [...pc.entries()].sort((a, b) => (b[1].n === AI_NAME) - (a[1].n === AI_NAME) || a[1].n.localeCompare(b[1].n));
+  const pic = `<label class="fc fp${PIC ? ' on' : ''}"><span>PIC</span><select data-pic aria-label="Filter penanggung jawab"><option value=""${PIC ? '' : ' selected'}>Semua (${base.length})</option>${ents.map(([k, e]) => `<option value="${esc(k)}"${PIC === k ? ' selected' : ''}>${esc(e.n)} (${e.c})</option>`).join('')}<option value="__none"${PIC === '__none' ? ' selected' : ''}>Belum ada PIC (${none})</option></select></label>`;
+  const age = `<button class="fc fo" data-age="1" aria-pressed="${!!AGE}" title="Urutkan menurut usia tiket">Usia ${AGE === 'old' ? '↓ Terlama' : AGE === 'new' ? '↑ Terbaru' : '⇅'}</button>`;
   const menu = `<button class="fc fm" data-srcmenu="1" aria-expanded="${SRC_OPEN}" aria-pressed="${src !== 'all' && !LATE && !AIF}">Sumber: ${esc(cur)} <span class="cn">${n(src)}</span><span class="chev" aria-hidden="true">${SRC_OPEN ? '▲' : '▼'}</span></button>`;
   const list = SRC_OPEN ? `<div class="srcrow" role="group" aria-label="Pilih sumber"><button class="fc" data-src="all" aria-pressed="${src === 'all'}">Semua <span class="cn">${n('all')}</span></button>${keys.map(k => `<button class="fc" data-src="${k}" aria-pressed="${src === k}">${esc(appOf(k).name)} <span class="cn">${n(k)}</span></button>`).join('')}</div>` : '';
   return menu
     + (tab !== 'resolved' ? `<button class="fc fl" data-late="1" aria-pressed="${LATE}">Lewat SLA <span class="cn">${late}</span></button>` : '')
-    + `<button class="fc fa" data-ai="1" aria-pressed="${AIF}">${AI_LOGO}Nebula AI <span class="cn">${ai}</span></button>` + list;
+    + `<button class="fc fa" data-ai="1" aria-pressed="${AIF}">${AI_LOGO}Nebula AI <span class="cn">${ai}</span></button>` + pic + age + list;
 }
 function connPill() {
   if (MODE !== 'live' || !SB_OK || !BRIDGES.length) return '';
@@ -1734,8 +1749,9 @@ function trow(t) {
 function renderGrid() {
   const pool = S.tickets.filter(t => src === 'all' || t.app === src);
   const cnt = k => pool.filter(t => t.status === k).length;
-  let items = pool.filter(t => t.status === tab && (!LATE || slaInfo(t).cls === 'bad') && (!AIF || isAiT(t)));
+  let items = pool.filter(t => t.status === tab && (!LATE || slaInfo(t).cls === 'bad') && (!AIF || isAiT(t)) && picOk(t));
   items.sort((x, y) => tab === 'resolved' ? y.resolvedAt - x.resolvedAt : (tab === 'progress' ? (lastInfo(y).at || 0) - (lastInfo(x).at || 0) : x.createdAt - y.createdAt));
+  ageSort(items);
   const total = items.length; if (tab === 'resolved') items = items.slice(0, 30);
   const now = Date.now(), opens = S.tickets.filter(t => t.status === 'open').sort((x, y) => x.createdAt - y.createdAt), oldest = opens[0];
   const late = opens.filter(t => now - t.createdAt > SLA_CRIT);
@@ -1997,6 +2013,7 @@ document.addEventListener('click', e => {
   if (b.dataset.tab) { tab = b.dataset.tab; LATE = false; AIF = false; return isWide() ? renderListKeep() : render(); }
   if (b.dataset.lay) { LAYOUT = b.dataset.lay === 'list' ? 'list' : 'card'; try { localStorage.setItem('comet-layout', LAYOUT); } catch (e) {} return isWide() ? renderListKeep() : render(); }
   if (b.dataset.late) { LATE = !LATE; return isWide() ? renderListKeep() : render(); }
+  if (b.dataset.age) { AGE = AGE === '' ? 'old' : AGE === 'old' ? 'new' : ''; return isWide() ? renderListKeep() : render(); }
   if (b.dataset.ai) { AIF = !AIF; return isWide() ? renderListKeep() : render(); }
   if (b.dataset.srcmenu) { SRC_OPEN = !SRC_OPEN; return isWide() ? renderListKeep() : render(); }
   if (b.dataset.src) { LATE = false; src = b.dataset.src; SRC_OPEN = false; return isWide() ? renderListKeep() : render(); }
@@ -2012,6 +2029,7 @@ document.addEventListener('click', e => {
   else if (a === 'reset') { S = seed(); save(); tab = 'open'; src = 'all'; toast('Data demo direset'); render(); }
 });
 document.addEventListener('change', e => {
+  if (e.target.dataset.pic !== undefined) { PIC = e.target.value; return isWide() ? renderListKeep() : render(); }
   if (e.target.dataset.catsel === undefined) return;
   const t = find(current); if (!t) return;
   if (MODE === 'live') return catLive(t, e.target.value);
