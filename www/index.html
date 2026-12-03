@@ -808,6 +808,13 @@ body.rszing,body.rszing *{cursor:col-resize!important;user-select:none!important
 .aitake.alt{background:#F4F1FE;color:#3C3489;box-shadow:inset 0 0 0 1px #AFA9EC;display:inline-flex;align-items:center;gap:6px}
 .aitake.alt img{width:16px;height:16px;border-radius:50%}
 .aistrip.hand{justify-content:flex-start;gap:12px;padding-right:72px}.aistrip.hand span{color:#5B6B4E;flex:none}.aistrip.hand .aitake{margin-left:0}
+.srcw{display:inline-flex;align-items:center;gap:4px;min-width:0}
+.sic{display:inline-flex;flex:none;align-items:center;justify-content:center;width:18px;height:18px;border-radius:5px;font-size:9px;font-weight:800;margin-right:5px;vertical-align:middle}
+.sic svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.typ{font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;align-self:center}.typ.dm{background:#E6F1FB;color:#0C447C}.typ.km{background:#FAEEDA;color:#633806}
+.socm{display:flex;flex-wrap:wrap;gap:2px 8px;font-size:11.5px;opacity:.85;min-width:0}.socm .post{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.socm .dml{font-weight:700}.socm .dml.low{background:#FCEBEB;color:#791F1F;border-radius:6px;padding:0 6px}
+.chseg{display:inline-flex;flex:none;gap:2px;background:#fff;border-radius:99px;padding:2px}.chseg button{border:0;background:none;border-radius:99px;padding:4px 10px;font:inherit;font-size:12.5px;font-weight:700;color:#27302E;cursor:pointer}.chseg button[aria-pressed="true"]{background:#27302E;color:#fff}.chseg .cn{margin-left:5px;opacity:.75}
+.composer:has(.socnote){flex-wrap:wrap}.kn .typ{display:inline-block;align-self:flex-start}.srcw .typ{margin:0}.socnote{flex:1 0 100%;box-sizing:border-box;font-size:12px;border-radius:8px;padding:6px 10px;margin-bottom:6px;background:#E6F1FB;color:#0C447C}.socnote.pub{background:#FAEEDA;color:#633806}
 </style>
 </head>
 <body>
@@ -962,7 +969,7 @@ function save() { if (MODE !== 'demo') return; try { localStorage.setItem(KEY, J
 
 /* ======================= STATE & UTIL ======================= */
 let S = { next: 1, tickets: [] };
-let view = 'list', tab = 'open', src = 'all', per = '7', current = null;
+let view = 'list', tab = 'open', src = 'all', per = '7', current = null, CH = 'all';
 let LAYOUT = (() => { try { return localStorage.getItem('comet-layout') === 'list' ? 'list' : 'card'; } catch (e) { return 'card'; } })();
 const $ = s => document.querySelector(s);
 const COMET = '<span class="cmt" aria-hidden="true"><i class="tl t1"></i><i class="tl t2"></i><i class="tl t3"></i><i class="sp s1"></i><i class="sp s2"></i><i class="sp s3"></i><img src="comet.png" alt=""></span>';
@@ -1064,7 +1071,7 @@ let loaded = false, listSig = '', conn = true, listBusy = false, detBusy = false
 const seen = new Set(), busy = new Set();
 const saveCfg = () => { try { localStorage.setItem(CFG_KEY, JSON.stringify(CFG)); } catch (e) {} };
 const ts = v => { const n = v ? Date.parse(v) : NaN; return isNaN(n) ? null : n; };
-const appOf = a => APPS[a] || { name: a || '?', c: '#334155', b: '#E2E8F0' };
+const appOf = a => APPS[a] || (socOf(a) ? { name: socOf(a).n, c: socOf(a).c, b: socOf(a).b } : { name: a || '?', c: '#334155', b: '#E2E8F0' });
 const catN = k => (CATS[k] && CATS[k].n) || k || 'Lainnya';
 const initials = () => ((CFG && CFG.agent) || 'Agent').split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
 
@@ -1146,7 +1153,7 @@ function fromRow(r) {
   return { id: r.ticket_id, app: r.source_app, cust: r.customer_name || r.business_name || r.contact || 'Customer',
     status: ['open', 'progress', 'resolved'].includes(r.status) ? r.status : 'open', cat, tags: [cat], manual: r.category_manual === 'TRUE',
     createdAt: ts(r.created_at) || Date.now(), inProgressAt: ts(r.in_progress_at), resolvedAt: ts(r.resolved_at),
-    assigned: r.assigned_to || '', agent: r.agent_name || '', msgs: [], snip: aiClean(r.last_text), lastAi: r.last_sender !== 'customer' && aiMark(r.last_text), lastAt: ts(r.last_message_at), lastFrom: r.last_sender ? (r.last_sender === 'customer' ? 'c' : 'a') : '', contact: r.contact, biz: r.business_name, plan: r.plan, ver: r.app_version, os: r.os };
+    assigned: r.assigned_to || '', agent: r.agent_name || '', msgs: [], snip: aiClean(r.last_text), lastAi: r.last_sender !== 'customer' && aiMark(r.last_text), lastAt: ts(r.last_message_at), lastFrom: r.last_sender ? (r.last_sender === 'customer' ? 'c' : 'a') : '', account: r.channel_account || '', post: r.post_caption || '', postUrl: r.post_url || '', custAt: ts(r.last_customer_at), contact: r.contact, biz: r.business_name, plan: r.plan, ver: r.app_version, os: r.os };
 }
 function lastInfo(t) {
   const m = t.msgs[t.msgs.length - 1];
@@ -1622,7 +1629,21 @@ function renderBoot(msg, retry) {
 
 /* ======================= KOMPONEN ======================= */
 const FLAG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4m0 0h11l-2 4 2 4H5"/></svg>';
-const srcPill = a => `<span class="src" style="--c:${appOf(a).c};--b:${appOf(a).b}"><i></i>${esc(appOf(a).name)}</span>`;
+/* ---- Sumber pesan: sosmed (source_app = <platform>_<dm|comment>), web, app ---- */
+const SOC = { ig: { n: 'Instagram', s: 'IG', c: '#72243E', b: '#FBEAF0' }, fb: { n: 'Facebook', s: 'FB', c: '#0C447C', b: '#E6F1FB' }, threads: { n: 'Threads', s: 'TH', c: '#2C2C2A', b: '#F1EFE8' }, yt: { n: 'YouTube', s: 'YT', c: '#791F1F', b: '#FCEBEB' }, tiktok: { n: 'TikTok', s: 'TT', c: '#04342C', b: '#E1F5EE' } };
+const socOf = a => { const m = /^(ig|fb|threads|yt|tiktok)_(dm|comment)$/.exec(a || ''); return m ? Object.assign({ dm: m[2] === 'dm', type: m[2] === 'dm' ? 'DM' : m[1] === 'threads' ? 'Balasan' : 'Komentar' }, SOC[m[1]]) : null; };
+const GLOBE = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>';
+const PHONE = '<svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg>';
+const srcIcon = a => { const x = socOf(a); if (x) return `<span class="sic" style="background:${x.b};color:${x.c}" aria-hidden="true">${x.s}</span>`; const c = appOf(a); return `<span class="sic" style="background:${c.b};color:${c.c}" aria-hidden="true">${a === 'web' ? GLOBE : a === 'shopee' || a === 'dk' ? 'S' : PHONE}</span>`; };
+const typePill = a => { const x = socOf(a); return x ? `<span class="typ ${x.dm ? 'dm' : 'km'}">${x.type}</span>` : ''; };
+const lastCust = t => { for (let i = t.msgs.length - 1; i >= 0; i--) if (t.msgs[i].f === 'c') return t.msgs[i].at; return t.custAt || (t.lastFrom === 'c' ? t.lastAt : 0); };
+const dmLeft = t => { const x = socOf(t.app); if (!x || !x.dm || t.status === 'resolved') return null; const at = lastCust(t); return at ? at + 864e5 - Date.now() : null; };
+const dmTxt = l => l <= 0 ? 'Batas balas DM habis' : 'Sisa balas ' + (l >= 36e5 ? Math.floor(l / 36e5) + ' jam' : Math.max(1, Math.floor(l / 6e4)) + ' mnt');
+const socMeta = t => { if (!socOf(t.app)) return ''; const l = dmLeft(t), bits = [t.account && `<span>ke ${esc(t.account)}</span>`, t.post && `<span class="post">di: ${esc(t.post)}</span>`, l != null && `<span class="dml${l < 4 * 36e5 ? ' low' : ''}">${dmTxt(l)}</span>`].filter(Boolean); return bits.length ? `<span class="socm">${bits.join('')}</span>` : ''; };
+const needReply = t => t.status !== 'resolved' && !aiOwned(t) && (t.status === 'open' || waiting(t));
+const inCh = t => CH === 'all' || (CH === 'sos') === !!socOf(t.app);
+const chSeg = () => `<span class="chseg" role="group" aria-label="Jenis pesan">${[['all', 'Semua'], ['chat', 'Chat'], ['sos', 'Sosmed']].map(([k, l]) => { const n = S.tickets.filter(t => needReply(t) && (k === 'all' || (k === 'sos') === !!socOf(t.app))).length; return `<button data-ch="${k}" aria-pressed="${CH === k}" aria-label="${l}, ${n} perlu dibalas">${l}<span class="cn">${n}</span></button>`; }).join('')}</span>`;
+const srcPill = a => `<span class="srcw"><span class="src" style="--c:${appOf(a).c};--b:${appOf(a).b}">${srcIcon(a)}${esc(appOf(a).name)}</span>${typePill(a)}</span>`;
 const badge = s => `<span class="badge b-${s}"><i></i>${STATUS[s]}</span>`;
 const flags = t => `<span class="flags">${t.tags.map(k => `<span class="flag">${FLAG}${catN(k)}</span>`).join('')}</span>`;
 
@@ -1635,7 +1656,7 @@ function card(t) {
   return `<button class="card${w ? ' wait' : ''}${isWide() && view !== 'dash' && t.id === current ? ' sel' : ''}" data-open="${t.id}" aria-label="Tiket ${t.id} dari ${esc(t.cust)}, sumber ${esc(appOf(t.app).name)}, ${STATUS[t.status]}${w ? ', customer membalas' + (un ? ', ' + pd.n + ' pesan baru' : '') : ''}">
     <div class="r1">${srcPill(t.app)}<span style="display:flex;align-items:center">${isAiT(t) ? `<span class="aichip">${AI_LOGO}Nebula AI</span>` : ''}${un ? `<span class="cnt">${pd.n > 99 ? '99+' : pd.n}</span>` : ''}${badge(t.status)}</span></div>
     <div class="name">${esc(t.cust)}</div><div class="meta">${t.id} · masuk ${when(t.createdAt)}</div>
-    <p class="snip">${esc(last ? last.t : (t.snip || ''))}</p>
+    <p class="snip">${esc(last ? last.t : (t.snip || ''))}</p>${socMeta(t)}
     <div class="r3"><span class="r3l">${flags(t)}${ppHtml(t)}</span><span class="timer" data-t="${t.id}:${kind}" data-sla="${t.status === 'open' ? t.id : ''}"><small>${lbl}</small><span class="v">${fmt(d[kind])}</span></span></div>${ribbon}
   </button>`;
 }
@@ -1643,7 +1664,7 @@ function card(t) {
 /* ======================= LAYAR ======================= */
 function renderList() {
   updNebula();
-  const pool = S.tickets.filter(t => src === 'all' || t.app === src);
+  const pool = S.tickets.filter(t => (src === 'all' || t.app === src) && inCh(t));
   const cnt = k => pool.filter(t => t.status === k).length;
   let items = pool.filter(t => t.status === tab && (!LATE || slaInfo(t).cls === 'bad') && (!AIF || isAiT(t)) && picOk(t));
   items.sort((a, b) => tab === 'resolved' ? b.resolvedAt - a.resolvedAt : (tab === 'progress' ? (lastInfo(b).at || 0) - (lastInfo(a).at || 0) : a.createdAt - b.createdAt));
@@ -1683,6 +1704,12 @@ function renderDetail() {
   }
   const opts = CAT_ORDER.map(k => `<option value="${esc(k)}"${k === t.cat ? ' selected' : ''}>${esc(catN(k))}</option>`).join('');
   const bits = MODE === 'live' ? [t.contact && 'Kontak ' + t.contact, t.biz, t.plan && '(' + t.plan + ')', t.ver && 'v' + t.ver, t.os].filter(Boolean) : [];
+  const so = socOf(t.app);
+  const safeUrl = /^https:\/\//.test(t.postUrl || '') ? t.postUrl : '';
+  const left = dmLeft(t), locked = left != null && left <= 0;
+  if (so && t.status === 'progress') foot = foot.replace('<div class="cin">', `<div class="socnote${so.dm ? '' : ' pub'}">${so.dm ? (left != null ? dmTxt(left) + '. DM hanya bisa dibalas 24 jam sejak pesan terakhir customer.' : 'DM hanya bisa dibalas 24 jam sejak pesan terakhir customer.') : 'Balasan ini terlihat oleh semua orang. Jangan tulis data pribadi.'}</div><div class="cin">`);
+  if (so && locked && t.status === 'progress') foot = foot.replace('id="reply" type="text"', 'id="reply" type="text" disabled').replace('data-act="send"', 'data-act="send" disabled');
+  const postBox = so && (t.post || t.account || safeUrl) ? `<div class="mrow" style="padding-top:8px">${socMeta(t)}${safeUrl ? `<a class="hint" href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">Buka postingan</a>` : ''}</div>` : '';
   const info = bits.length ? `<div class="mrow" style="padding-top:8px"><span class="hint">${esc(bits.join(' · '))}</span></div>` : '';
   rightEl().innerHTML = `<div class="dwrap"><div class="dmain"><div class="hero" style="padding-bottom:42px"><div class="dh"><button class="back" data-nav="list" aria-label="Kembali ke daftar"><svg class="i" viewBox="0 0 24 24" style="stroke-width:2.4"><path d="m15 18-6-6 6-6"/></svg></button>
       <div class="grow"><div class="name">${esc(t.cust)}</div><div class="meta">${t.id} · masuk ${when(t.createdAt)}</div></div><span id="ppd">${ppHtml(t)}</span>${badge(t.status)}</div></div>
@@ -1692,7 +1719,7 @@ function renderDetail() {
     <div class="panel"><div><small>Open</small><b data-t="${t.id}:open">${fmt(d.open)}</b></div><div><small>In Progress</small><b data-t="${t.id}:prog">${fmt(d.prog)}</b></div><div class="${t.status === 'resolved' ? 'hl' : ''}"><small>Total</small><b data-t="${t.id}:total">${fmt(d.total)}</b></div></div>
     <span class="stt">Sumber &amp; kategori</span>
     <div class="mrow">${srcPill(t.app)}<label class="catsel"><svg class="f" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4m0 0h11l-2 4 2 4H5"/></svg><select data-catsel aria-label="Kategori komplain">${opts}</select></label><span class="hint">${t.manual ? 'diubah manual' : 'dikenali otomatis'}</span></div>
-    ${info}
+    ${info}${postBox}
     ${custHtml(t)}
     </aside></div>`;
   const th = $('#thread'); th.scrollTop = th.scrollHeight;
@@ -1707,9 +1734,9 @@ const pkey = n => String(n).toLowerCase();
 const picOk = t => !PIC || (PIC === '__none' ? !people(t).length : people(t).some(n => pkey(n) === PIC));
 const ageSort = a => { if (AGE) a.sort((x, y) => AGE === 'old' ? x.createdAt - y.createdAt : y.createdAt - x.createdAt); return a; };
 function srcChips() {
-  const n = k => S.tickets.filter(t => t.status === tab && (k === 'all' || t.app === k)).length;
+  const n = k => S.tickets.filter(t => t.status === tab && inCh(t) && (k === 'all' || t.app === k)).length;
   const keys = Object.keys(APPS).filter(k => n(k) > 0 || k === src);
-  const base = S.tickets.filter(t => t.status === tab && (src === 'all' || t.app === src));
+  const base = S.tickets.filter(t => t.status === tab && inCh(t) && (src === 'all' || t.app === src));
   const late = base.filter(t => slaInfo(t).cls === 'bad').length, ai = base.filter(isAiT).length;
   const cur = src === 'all' ? 'Semua' : appOf(src).name;
   const pc = new Map(); base.forEach(t => { const seen = new Set(); people(t).forEach(n => { const k = pkey(n); if (seen.has(k)) return; seen.add(k); const e = pc.get(k) || { n: n === AI_NAME ? n : n.charAt(0).toUpperCase() + n.slice(1), c: 0 }; e.c++; pc.set(k, e); }); });
@@ -1720,7 +1747,7 @@ function srcChips() {
   const age = `<button class="fc fo" data-age="1" aria-pressed="${!!AGE}" title="Urutkan menurut usia tiket">Usia ${AGE === 'old' ? '↓ Terlama' : AGE === 'new' ? '↑ Terbaru' : '⇅'}</button>`;
   const menu = `<button class="fc fm" data-srcmenu="1" aria-expanded="${SRC_OPEN}" aria-pressed="${src !== 'all' && !LATE && !AIF}">Sumber: ${esc(cur)} <span class="cn">${n(src)}</span><span class="chev" aria-hidden="true">${SRC_OPEN ? '▲' : '▼'}</span></button>`;
   const list = SRC_OPEN ? `<div class="srcrow" role="group" aria-label="Pilih sumber"><button class="fc" data-src="all" aria-pressed="${src === 'all'}">Semua <span class="cn">${n('all')}</span></button>${keys.map(k => `<button class="fc" data-src="${k}" aria-pressed="${src === k}">${esc(appOf(k).name)} <span class="cn">${n(k)}</span></button>`).join('')}</div>` : '';
-  return menu
+  return chSeg() + menu
     + (tab !== 'resolved' ? `<button class="fc fl" data-late="1" aria-pressed="${LATE}">Lewat SLA <span class="cn">${late}</span></button>` : '')
     + `<button class="fc fa" data-ai="1" aria-pressed="${AIF}">${AI_LOGO}Nebula AI <span class="cn">${ai}</span></button>` + pic + age + list;
 }
@@ -1746,7 +1773,7 @@ function kcard(t) {
     : `<span class="kw" data-t="${t.id}:${kind}" data-sla="${t.status === 'open' ? t.id : ''}"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>${t.status === 'open' ? 'menunggu' : t.status === 'progress' ? 'ditangani' : 'selesai'} <span class="v">${fmt(d[kind])}</span></span>`;
   return `<button class="kc${w ? ' wait' : ''}" data-open="${t.id}" aria-label="Tiket ${t.id} dari ${esc(t.cust)}, ${esc(a.name)}, ${STATUS[t.status]}">
     <div class="kp">${(sl => `<span class="ktag sl-${sl.cls}" data-sl="${t.id}">${sl.txt}</span>`)(slaInfo(t))}${un ? `<span class="kun">${pd.n > 99 ? '99+' : pd.n}</span>` : ''}<div class="km"><span class="kav">${ini}</span><div class="kb">${esc(last ? last.t : (t.snip || ''))}</div></div></div>
-    <div class="kn"><b>${esc(t.cust)}</b><small><i class="kdot" style="background:${a.c}"></i>${esc(a.name)} · ${esc(catN(t.cat))}</small>${ppHtml(t)}</div>${tm}<span class="kbtn">Buka chat</span></button>`;
+    <div class="kn"><b>${esc(t.cust)}</b><small>${srcIcon(t.app)}${esc(a.name)} · ${esc(catN(t.cat))}</small>${typePill(t.app)}${socMeta(t)}${ppHtml(t)}</div>${tm}<span class="kbtn">Buka chat</span></button>`;
 }
 const gridMode = () => isDesk() && view !== 'dash' && !detailVisible();
 const isShp = t => t.app === 'shopee' || t.app === 'dk' || isSB(t.id);
@@ -1764,13 +1791,14 @@ const timerOf = t => {
 };
 function trow(t) {
   const last = t.msgs[t.msgs.length - 1], w = waiting(t);
-  return `<button class="trow${w ? ' wait' : ''}${isWide() && t.id === current ? ' sel' : ''}" data-open="${t.id}"><span class="tc1"><b>${esc(t.cust)}</b><small>${t.id}</small>${ppHtml(t)}</span><span>${srcPill(t.app)}</span><span class="tsn">${esc(last ? last.t : (t.snip || ''))}</span><span>${badge(t.status)}</span>${timerOf(t)}</button>`;
+  return `<button class="trow${w ? ' wait' : ''}${isWide() && t.id === current ? ' sel' : ''}" data-open="${t.id}"><span class="tc1"><b>${esc(t.cust)}</b><small>${t.id}</small>${ppHtml(t)}</span><span>${srcPill(t.app)}</span><span class="tsn">${esc(last ? last.t : (t.snip || ''))}${socMeta(t)}</span><span>${badge(t.status)}</span>${timerOf(t)}</button>`;
 }
 function renderGrid() {
-  const pool = S.tickets.filter(t => src === 'all' || t.app === src);
+  const pool = S.tickets.filter(t => (src === 'all' || t.app === src) && inCh(t));
   const cnt = k => pool.filter(t => t.status === k).length;
   let items = pool.filter(t => t.status === tab && (!LATE || slaInfo(t).cls === 'bad') && (!AIF || isAiT(t)) && picOk(t));
   items.sort((x, y) => tab === 'resolved' ? y.resolvedAt - x.resolvedAt : (tab === 'progress' ? (lastInfo(y).at || 0) - (lastInfo(x).at || 0) : x.createdAt - y.createdAt));
+  if (tab === 'progress') items.sort((x, y) => waiting(y) - waiting(x));
   ageSort(items);
   const total = items.length; if (tab === 'resolved') items = items.slice(0, 30);
   const now = Date.now(), opens = S.tickets.filter(t => t.status === 'open').sort((x, y) => x.createdAt - y.createdAt), oldest = opens[0];
@@ -2023,6 +2051,7 @@ function solve() {
 }
 function reply(text) {
   const t = find(current); if (!t || t.status !== 'progress' || !text.trim()) return;
+  if (dmLeft(t) != null && dmLeft(t) <= 0) return toast('Batas balas DM 24 jam sudah habis');
   if (MODE === 'live') return replyLive(t, text.trim());
   t.msgs.push({ f: 'a', t: text.trim(), at: Date.now() }); save(); renderDetail(); if (isWide()) renderListKeep(); const i = $('#reply'); if (i) i.focus();
 }
@@ -2036,6 +2065,7 @@ document.addEventListener('click', e => {
   if (b.dataset.age) { AGE = AGE === '' ? 'old' : AGE === 'old' ? 'new' : ''; return isWide() ? renderListKeep() : render(); }
   if (b.dataset.ai) { AIF = !AIF; return isWide() ? renderListKeep() : render(); }
   if (b.dataset.srcmenu) { SRC_OPEN = !SRC_OPEN; return isWide() ? renderListKeep() : render(); }
+  if (b.dataset.ch) { CH = b.dataset.ch; src = 'all'; SRC_OPEN = false; return isWide() ? renderListKeep() : render(); }
   if (b.dataset.src) { LATE = false; src = b.dataset.src; SRC_OPEN = false; return isWide() ? renderListKeep() : render(); }
   if (b.dataset.per) { per = b.dataset.per; return isWide() ? renderDash() : render(); }
   if (b.dataset.nav) { if (isDesk() && b.dataset.nav !== 'dash') current = null; return go(b.dataset.nav === 'dash' ? 'dash' : 'list'); }
