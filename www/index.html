@@ -1378,13 +1378,13 @@ function aiFmt(t) {
   }
   return out;
 }
-function msgHtml(m) { return `<div class="msg ${m.f}${m.ai ? ' ai' : ''}">${m.ai ? `<div class="aib">${AI_LOGO}Dibalas Nebula AI · otomatis</div>` : ''}${esc(m.t)}<time>${hhmm(m.at)}${m.pending ? ' · mengirim…' : ''}</time></div>`; }
+function msgHtml(m) { return `<div class="msg ${m.f}${m.ai ? ' ai' : ''}">${m.ai ? `<div class="aib">${AI_LOGO}Dibalas Nebula AI · otomatis</div>` : ''}${esc(m.t)}<time>${hhmm(m.at)}${m.pending ? ' · mengirim…' : ''}${m.fail ? ' · GAGAL terkirim' : ''}</time></div>`; }
 const isAiLast = t => { const m = t.msgs[t.msgs.length - 1]; return m ? !!m.ai : !!t.lastAi; };
 /* Tiket yang masih ditangani Nebula AI (assigned_to = Duta Agent di n8n): manusia hanya melihat sampai menekan Ambil alih */
-const aiOwned = t => ['nv', 'web'].includes(t.app) && t.status !== 'resolved' && t.assigned === 'Duta Agent';
+const aiOwned = t => ['nv', 'web', 'ig_dm'].includes(t.app) && t.status !== 'resolved' && t.assigned === 'Duta Agent';
 const isAiT = t => aiOwned(t) || isAiLast(t);
 /* Tiket nv/web yang dipegang manusia boleh dikembalikan ke Nebula AI */
-const canHand = t => MODE === 'live' && ['nv', 'web'].includes(t.app) && t.status === 'progress' && !aiOwned(t);
+const canHand = t => MODE === 'live' && ['nv', 'web', 'ig_dm'].includes(t.app) && t.status === 'progress' && !aiOwned(t);
 function aiStripHtml(t) {
   if (aiOwned(t)) return `<div class="aistrip" role="status">${AI_LOGO}<span>Ditangani Nebula AI. Kamu hanya melihat.</span><button class="aitake" type="button" data-act="takeover">Ambil alih</button></div>`;
   if (canHand(t)) { const who = t.assigned && t.assigned !== 'BUTUH HUMAN' ? esc(t.assigned) : 'tim'; return `<div class="aistrip hand" role="status"><span>Ditangani ${who}.</span><button class="aitake alt" type="button" data-act="handback">${AI_LOGO}Kembalikan ke Nebula AI</button></div>`; }
@@ -1467,11 +1467,17 @@ function updNebula() {
   if (i) i.textContent = live ? 'LIVE' : 'SOON';
 }
 setInterval(updNebula, 15000);
+// Draf Nebula AI untuk komentar sosmed: diisikan ke kotak balas, manusia yang mengirim.
+function fillDraft(t) {
+  const i = $('#reply'); if (!i || !t.draft || i.value || i.disabled || t.draftUsed === t.draft) return;
+  i.value = t.draft; t.draftUsed = t.draft; toast('Draf Nebula AI siap dicek, belum terkirim');
+}
 function drawThread(force) {
   const t = find(current), th = $('#thread'); if (!t || !th) return;
   const near = th.scrollHeight - th.scrollTop - th.clientHeight < 80;
   th.innerHTML = t.msgs.map(msgHtml).join('');
   syncLock(t);
+  fillDraft(t);
   const pd = $('#ppd'); if (pd) pd.innerHTML = ppHtml(t);
   updNebula();
   if (near || force) th.scrollTop = th.scrollHeight;
@@ -1523,7 +1529,9 @@ async function pollDetail() {
     const j = await api('get', { ticket: t.id, v: t.mv });
     if (!j.ok || j.same) return;
     t.mv = j.v;
-    const server = j.messages.map(m => { const ai = m.sender === 'agent' && aiMark(m.text); return { id: m.id, f: m.sender === 'agent' ? 'a' : 'c', t: ai ? aiFmt(aiClean(m.text)) : m.text, ai, by: m.sender === 'agent' ? (m.sender_name || '') : '', at: ts(m.at) || Date.now() }; });
+    const dr = j.messages.filter(m => m.sender === 'draft').pop();
+    t.draft = dr && !j.messages.some(m => m.sender === 'agent' && (ts(m.at) || 0) >= (ts(dr.at) || 0)) ? aiClean(dr.text) : '';
+    const server = j.messages.filter(m => m.sender !== 'draft').map(m => { const ai = m.sender === 'agent' && aiMark(m.text); return { id: m.id, f: m.sender === 'agent' ? 'a' : 'c', t: ai ? aiFmt(aiClean(m.text)) : m.text, ai, by: m.sender === 'agent' ? (m.sender_name || '') : '', fail: m.ds === 'failed', at: ts(m.at) || Date.now() }; });
     t.msgs = server.concat(t.msgs.filter(m => m.pending));
     if (detailVisible() && current === t.id) { markRead(t); drawThread(); if (isWide()) renderListKeep(); }
   } catch (e) { /* ditangani setConn */ } finally { detBusy = false; }
@@ -1723,6 +1731,8 @@ function renderDetail() {
     ${custHtml(t)}
     </aside></div>`;
   const th = $('#thread'); th.scrollTop = th.scrollHeight;
+  if (t.draft && t.draftUsed === t.draft) t.draftUsed = '';
+  fillDraft(t);
   loadCust(t);
 }
 
