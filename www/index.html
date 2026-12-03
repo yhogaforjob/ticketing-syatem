@@ -790,6 +790,15 @@ body.rszing,body.rszing *{cursor:col-resize!important;user-select:none!important
 .ribbon span.l::before{content:"";width:6px;height:6px;border-radius:50%;background:#E0574B;display:inline-block;flex:none}
 .trow.wait{background:#fff;color:#1F2A1A}
 .kc.wait{border-color:#E6E8E3;box-shadow:none}
+.pp{display:inline-flex;align-items:center;margin-left:8px;flex:none}
+.pa{width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;font-size:11px;font-weight:700;border:2px solid #fff;margin-left:-7px;overflow:hidden;flex:none;box-sizing:content-box}
+.pa:first-child{margin-left:0}
+.pa.ai{background:#F4F1FE;box-shadow:0 0 0 1px #AFA9EC}
+.pa.ai img{width:100%;height:100%;object-fit:cover;display:block}
+.pa.mo{background:#EDEFEA;color:#444;font-size:10px}
+.r3l{display:flex;align-items:center;min-width:0;flex-wrap:wrap;gap:6px 0}
+.dh .pp{margin:0 10px 0 0}
+.kn .pp{display:flex;margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -1380,6 +1389,37 @@ async function takeoverLive(t) {
     syncLock(t);
   } finally { busy.delete(t.id); }
 }
+/* Siapa saja yang pernah menangani tiket: Nebula AI dan agen manusia, tampil sebagai lingkaran kecil.
+   Disimpan di perangkat ini (localStorage), diperbarui dari penanggung jawab tiket, pesan yang terbaca, dan balasan sendiri. */
+const AI_NAME = 'Nebula AI', PPL_KEY = 'comet_ppl';
+let PPL = (() => { try { return JSON.parse(localStorage.getItem(PPL_KEY)) || {}; } catch (e) { return {}; } })(), pplT = 0;
+function pplNorm(n) { n = String(n || '').trim(); if (!n || n === 'BUTUH HUMAN') return ''; return /^duta agent$|^nebula/i.test(n) ? AI_NAME : n; }
+function pplAdd(id, name) {
+  name = pplNorm(name); if (!name) return;
+  const a = PPL[id] || (PPL[id] = []);
+  if (a.some(x => x.toLowerCase() === name.toLowerCase())) return;
+  a.push(name);
+  clearTimeout(pplT); pplT = setTimeout(() => {
+    try { const ks = Object.keys(PPL); if (ks.length > 400) ks.slice(0, ks.length - 400).forEach(k => delete PPL[k]); localStorage.setItem(PPL_KEY, JSON.stringify(PPL)); } catch (e) {}
+  }, 400);
+}
+function people(t) {
+  if (t.assigned) pplAdd(t.id, t.assigned);
+  if (isAiLast(t)) pplAdd(t.id, AI_NAME);
+  t.msgs.forEach(m => { if (m.f === 'a') { if (m.ai) pplAdd(t.id, AI_NAME); else if (m.by) pplAdd(t.id, m.by); } });
+  const a = (PPL[t.id] || []).slice();
+  return a.sort((x, y) => (y === AI_NAME) - (x === AI_NAME));
+}
+const PCOL = [['#DDEBFF', '#1D4ED8'], ['#FDE7D3', '#9A3B12'], ['#E3F4E0', '#27613A'], ['#F7E1F0', '#8C2F6E'], ['#FFF3C4', '#7A5B00']];
+function ppHtml(t) {
+  const a = people(t); if (!a.length) return '';
+  const show = a.slice(0, 4), more = a.length - show.length;
+  return `<span class="pp" aria-label="Pernah menangani: ${esc(a.join(', '))}">${show.map(n => {
+    if (n === AI_NAME) return `<span class="pa ai" title="${AI_NAME}">${AI_LOGO}</span>`;
+    let h = 0; for (const c of n) h = (h * 31 + c.charCodeAt(0)) >>> 0; const c = PCOL[h % PCOL.length];
+    return `<span class="pa" title="${esc(n)}" style="background:${c[0]};color:${c[1]}">${esc(n.charAt(0).toUpperCase())}</span>`;
+  }).join('')}${more > 0 ? `<span class="pa mo" title="${esc(a.slice(4).join(', '))}">+${more}</span>` : ''}</span>`;
+}
 function updNebula() {
   const ct = current && find(current); if (ct && $('#reply')) syncLock(ct);
   const f = $('#nfab'); if (!f || MODE !== 'live') return;
@@ -1397,6 +1437,7 @@ function drawThread(force) {
   const near = th.scrollHeight - th.scrollTop - th.clientHeight < 80;
   th.innerHTML = t.msgs.map(msgHtml).join('');
   syncLock(t);
+  const pd = $('#ppd'); if (pd) pd.innerHTML = ppHtml(t);
   updNebula();
   if (near || force) th.scrollTop = th.scrollHeight;
 }
@@ -1447,7 +1488,7 @@ async function pollDetail() {
     const j = await api('get', { ticket: t.id, v: t.mv });
     if (!j.ok || j.same) return;
     t.mv = j.v;
-    const server = j.messages.map(m => { const ai = m.sender === 'agent' && aiMark(m.text); return { id: m.id, f: m.sender === 'agent' ? 'a' : 'c', t: ai ? aiFmt(aiClean(m.text)) : m.text, ai, at: ts(m.at) || Date.now() }; });
+    const server = j.messages.map(m => { const ai = m.sender === 'agent' && aiMark(m.text); return { id: m.id, f: m.sender === 'agent' ? 'a' : 'c', t: ai ? aiFmt(aiClean(m.text)) : m.text, ai, by: m.sender === 'agent' ? (m.sender_name || '') : '', at: ts(m.at) || Date.now() }; });
     t.msgs = server.concat(t.msgs.filter(m => m.pending));
     if (detailVisible() && current === t.id) { markRead(t); drawThread(); if (isWide()) renderListKeep(); }
   } catch (e) { /* ditangani setConn */ } finally { detBusy = false; }
@@ -1488,7 +1529,7 @@ async function replyLive(t, text) {
   try {
     const j = await api('reply', { ticket: t.id, text });
     if (!j.ok) throw new Error(j.code);
-    m.pending = false; if (j.message) m.id = j.message.message_id;
+    m.pending = false; if (j.message) m.id = j.message.message_id; pplAdd(t.id, CFG.agent);
     applyRow(t, j.ticket); t.mv = undefined;
   } catch (e) {
     t.msgs = t.msgs.filter(x => x !== m); if (detailVisible() && current === t.id) drawThread();
@@ -1567,7 +1608,7 @@ function card(t) {
     <div class="r1">${srcPill(t.app)}<span style="display:flex;align-items:center">${isAiT(t) ? `<span class="aichip">${AI_LOGO}Nebula AI</span>` : ''}${un ? `<span class="cnt">${pd.n > 99 ? '99+' : pd.n}</span>` : ''}${badge(t.status)}</span></div>
     <div class="name">${esc(t.cust)}</div><div class="meta">${t.id} · masuk ${when(t.createdAt)}</div>
     <p class="snip">${esc(last ? last.t : (t.snip || ''))}</p>
-    <div class="r3">${flags(t)}<span class="timer" data-t="${t.id}:${kind}" data-sla="${t.status === 'open' ? t.id : ''}"><small>${lbl}</small><span class="v">${fmt(d[kind])}</span></span></div>${ribbon}
+    <div class="r3"><span class="r3l">${flags(t)}${ppHtml(t)}</span><span class="timer" data-t="${t.id}:${kind}" data-sla="${t.status === 'open' ? t.id : ''}"><small>${lbl}</small><span class="v">${fmt(d[kind])}</span></span></div>${ribbon}
   </button>`;
 }
 
@@ -1615,7 +1656,7 @@ function renderDetail() {
   const bits = MODE === 'live' ? [t.contact && 'Kontak ' + t.contact, t.biz, t.plan && '(' + t.plan + ')', t.ver && 'v' + t.ver, t.os].filter(Boolean) : [];
   const info = bits.length ? `<div class="mrow" style="padding-top:8px"><span class="hint">${esc(bits.join(' · '))}</span></div>` : '';
   rightEl().innerHTML = `<div class="dwrap"><div class="dmain"><div class="hero" style="padding-bottom:42px"><div class="dh"><button class="back" data-nav="list" aria-label="Kembali ke daftar"><svg class="i" viewBox="0 0 24 24" style="stroke-width:2.4"><path d="m15 18-6-6 6-6"/></svg></button>
-      <div class="grow"><div class="name">${esc(t.cust)}</div><div class="meta">${t.id} · masuk ${when(t.createdAt)}</div></div>${badge(t.status)}</div></div>
+      <div class="grow"><div class="name">${esc(t.cust)}</div><div class="meta">${t.id} · masuk ${when(t.createdAt)}</div></div><span id="ppd">${ppHtml(t)}</span>${badge(t.status)}</div></div>
     <div class="thread" id="thread">${t.msgs.length ? t.msgs.map(msgHtml).join('') : (MODE === 'live' ? '<div class="hint" style="text-align:center;padding:16px">Memuat percakapan…</div>' : '')}</div>${foot}</div>
     <aside class="dside" aria-label="Detail tiket">
     <span class="stt">Durasi</span>
@@ -1667,7 +1708,7 @@ function kcard(t) {
     : `<span class="kw" data-t="${t.id}:${kind}" data-sla="${t.status === 'open' ? t.id : ''}"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>${t.status === 'open' ? 'menunggu' : t.status === 'progress' ? 'ditangani' : 'selesai'} <span class="v">${fmt(d[kind])}</span></span>`;
   return `<button class="kc${w ? ' wait' : ''}" data-open="${t.id}" aria-label="Tiket ${t.id} dari ${esc(t.cust)}, ${esc(a.name)}, ${STATUS[t.status]}">
     <div class="kp">${(sl => `<span class="ktag sl-${sl.cls}" data-sl="${t.id}">${sl.txt}</span>`)(slaInfo(t))}${un ? `<span class="kun">${pd.n > 99 ? '99+' : pd.n}</span>` : ''}<div class="km"><span class="kav">${ini}</span><div class="kb">${esc(last ? last.t : (t.snip || ''))}</div></div></div>
-    <div class="kn"><b>${esc(t.cust)}</b><small><i class="kdot" style="background:${a.c}"></i>${esc(a.name)} · ${esc(catN(t.cat))}</small></div>${tm}<span class="kbtn">Buka chat</span></button>`;
+    <div class="kn"><b>${esc(t.cust)}</b><small><i class="kdot" style="background:${a.c}"></i>${esc(a.name)} · ${esc(catN(t.cat))}</small>${ppHtml(t)}</div>${tm}<span class="kbtn">Buka chat</span></button>`;
 }
 const gridMode = () => isDesk() && view !== 'dash' && !detailVisible();
 const isShp = t => t.app === 'shopee' || t.app === 'dk' || isSB(t.id);
