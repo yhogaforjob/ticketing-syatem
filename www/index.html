@@ -824,6 +824,34 @@ body.rszing,body.rszing *{cursor:col-resize!important;user-select:none!important
 .sic.br-yt svg{width:100%;height:100%}
 .srcw .src.solo{background:transparent;border:0;padding:0;box-shadow:none}
 .srcw .src.solo .sic{width:22px;height:22px}
+/* Prospek */
+#pros{position:fixed;inset:0 0 calc(80px + env(safe-area-inset-bottom)) 0;z-index:5;background:#fff;display:none;overflow:hidden;color:#151515}
+#pros.show{display:flex}
+.app.desk #pros{inset:0 0 0 84px}
+.pr-col{overflow-y:auto;padding:20px 18px;min-width:0}
+.pr-par{width:280px;flex:none;border-right:1px solid var(--ln)}
+.pr-list{flex:1}.pr-det{flex:1;border-left:1px solid var(--ln)}
+.app.desk .pr-list{flex:0 0 420px}
+.pr-col h1{margin:0;font-size:24px}.pr-col h2{margin:0;font-size:16px}
+.pr-m{color:var(--mu);font-size:12.5px}
+.pr-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.pr-sp{flex:1}
+.pr-seg{display:flex;gap:4px;background:#f2f2ee;border-radius:99px;padding:4px;margin:12px 0}
+.pr-seg button{flex:1;border-radius:99px;padding:8px;font-weight:700;font-size:12.5px}
+.pr-seg button.on,.pr-chip.on{background:#111;color:#fff}
+.pr-chip{background:#f1f1ed;border-radius:99px;padding:6px 11px;font-size:12px;font-weight:700}
+.pr-tag{background:#f1f1ed;border-radius:99px;padding:3px 9px;font-size:11.5px;font-weight:700}
+.pr-tag.hot{background:#e0f9a8}.pr-tag.late{background:#ffe3a3}
+.pr-card{display:block;width:100%;text-align:left;border:1px solid var(--ln);border-radius:16px;padding:13px 14px;margin-bottom:10px}
+.pr-card.sel{border:2px solid #111}.pr-card p{margin:8px 0;line-height:1.45;font-size:13.5px;overflow-wrap:anywhere}
+.pr-q{background:#f4f4f0;border-radius:12px;padding:11px 13px;margin:12px 0 8px;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap}
+.pr-warn{background:#fff1cc;color:#5c3b00;border-radius:10px;padding:9px 11px;font-weight:600;margin-top:10px}
+.pr-col textarea,.pr-col input{width:100%;box-sizing:border-box;border:1px solid #ddd;border-radius:12px;padding:10px 12px;font:inherit}
+.pr-col textarea{resize:vertical}
+.pr-go{background:#b7f23c;border-radius:12px;padding:12px 16px;font-weight:800;text-align:center}
+.pr-go[disabled]{opacity:.5}
+.pr-gh{border:1px solid #ddd;border-radius:12px;padding:11px 16px;font-weight:700}
+.pr-sec{margin-top:14px}.pr-sec>b{display:block;font-size:12px;color:var(--mu);margin-bottom:6px}
+.pr-empty{border:1px dashed #d5d5d0;border-radius:16px;padding:22px;text-align:center;color:var(--mu);line-height:1.6}
 </style>
 </head>
 <body>
@@ -832,6 +860,7 @@ body.rszing,body.rszing *{cursor:col-resize!important;user-select:none!important
     <div class="logo" aria-hidden="true"><span class="cmt"><i class="tl t1"></i><i class="tl t2"></i><i class="tl t3"></i><i class="sp s1"></i><i class="sp s2"></i><i class="sp s3"></i><img src="comet.png" alt=""></span></div>
     <button class="rb" data-nav="list" title="Inbox" aria-label="Inbox"><svg class="i" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/></svg><span>Inbox</span></button>
     <button class="rb" data-nav="dash" title="Dashboard" aria-label="Dashboard"><svg class="i" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 16v-5M12 16V8M17 16v-3"/></svg><span>Dashboard</span></button>
+    <button class="rb" data-nav="pros" title="Prospek" aria-label="Prospek"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg><span>Prospek</span></button>
     <button class="rb" data-act="soon" data-what="Halaman Agen" title="Agen" aria-label="Agen"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6"/></svg><span>Agen</span></button>
     <button class="rb" data-act="conn" title="Penghubung Shopee" aria-label="Penghubung Shopee"><svg class="i" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span>Penghubung</span></button>
     <button class="rb" data-act="soon" data-what="Pengaturan" title="Pengaturan" aria-label="Pengaturan"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><span>Pengaturan</span></button>
@@ -844,12 +873,13 @@ body.rszing,body.rszing *{cursor:col-resize!important;user-select:none!important
   <nav class="nav" id="nav" aria-label="Navigasi utama">
     <button data-nav="list"><svg class="i" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/></svg>Inbox</button>
     <button data-nav="dash"><svg class="i" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 16v-5M12 16V8M17 16v-3"/></svg>Dashboard</button>
-    <button data-act="soon" data-what="Halaman Agen"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6"/></svg>Agen</button>
+    <button data-nav="pros"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>Prospek</button>
     <button data-act="menu"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Pengaturan</button>
   </nav>
   </div>
   <div class="rsz" id="rsz" role="separator" aria-orientation="vertical" aria-label="Geser untuk mengubah lebar daftar chat" tabindex="0" title="Geser untuk mengubah lebar · klik dua kali untuk ukuran awal"></div>
   <div class="pane" id="pane"></div>
+  <section id="pros" aria-label="Prospek"></section>
   <div class="ovl" id="ovl"><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t"></div></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <button class="nfab" id="nfab" data-act="nebula" aria-label="Nebula AI, segera hadir"><span class="nbub"><span class="nl">Nebula AI akan membalas chat otomatis</span><span class="ns">Nebula AI</span><i>SOON</i></span><span class="nor"><span class="nr1"></span><span class="nr2"></span><img class="nimg" src="nebula.png" alt=""></span></button>
@@ -1913,22 +1943,24 @@ function renderListKeep() {
 function detailVisible() { return isWide() ? (view !== 'dash' && !!current && !!find(current)) : view === 'detail'; }
 function render() {
   const full = view === 'login' || view === 'boot';
+  $('#pros').classList.toggle('show', view === 'pros');
   const w = !full && window.matchMedia('(min-width:768px)').matches;
   $('#app').classList.toggle('wide', w);
   $('#app').classList.toggle('lgm', full);
   $('#app').classList.toggle('desk', w && window.matchMedia('(min-width:1100px)').matches);
-  $('#app').classList.toggle('gm', w && window.matchMedia('(min-width:1100px)').matches && (view === 'dash' || !detailVisible()));
+  $('#app').classList.toggle('gm', w && window.matchMedia('(min-width:1100px)').matches && (view === 'dash' || view === 'pros' || !detailVisible()));
   $('#nav').style.display = (full || (!w && view === 'detail')) ? 'none' : 'flex';
   document.querySelectorAll('#nav button,#rail [data-nav]').forEach(b => b.removeAttribute('aria-current'));
-  if (!full) document.querySelectorAll(`#nav [data-nav="${view === 'dash' ? 'dash' : 'list'}"],#rail [data-nav="${view === 'dash' ? 'dash' : 'list'}"]`).forEach(b => b.setAttribute('aria-current', 'page'));
+  if (!full) document.querySelectorAll(`#nav [data-nav="${view === 'dash' || view === 'pros' ? view : 'list'}"],#rail [data-nav="${view === 'dash' || view === 'pros' ? view : 'list'}"]`).forEach(b => b.setAttribute('aria-current', 'page'));
   document.querySelectorAll('#nav [data-nav="list"],#rail [data-nav="list"]').forEach(b => b.classList.toggle('wt', !full && anyWait()));
   $('#rail-ava').textContent = initials(); refreshBell();
-  $('#nfab').style.display = full ? 'none' : '';
+  $('#nfab').style.display = full || view === 'pros' ? 'none' : '';
   $('#app').classList.toggle('dt', !full && !w && view === 'detail');
   $('#app').classList.toggle('dv', !full && w && view !== 'dash' && !!current && !!find(current));
   applyLW(); setTitle();
   if (view === 'login') return renderLogin();
   if (view === 'boot') return renderBoot('Menyambung ke server…', false);
+  if (view === 'pros') return prDraw();
   if (w) { renderListKeep(); if (view === 'dash') renderDash(); else if (!gridMode()) renderDetail(); return; }
   if (view === 'list') renderList(); else if (view === 'dash') renderDash(); else renderDetail();
 }
@@ -2036,6 +2068,118 @@ document.addEventListener('change', e => {
   const n = document.querySelectorAll('[data-rs]:checked').length, go = $('#rs-go'); if (go) go.disabled = n < 2;
 });
 
+/* ======================= PROSPEK (Threads) =======================
+   Flow n8n "Comet Prospek" mencari postingan dan membuat draf. Balasan hanya terkirim setelah disetujui di sini. */
+const PR_API = API.replace('tiket-agen', 'comet-prospek');
+let PR = { items: [], params: null, sentToday: 0, tab: 'new', sel: null, busy: false, err: '', edit: {}, loaded: false };
+const prDemo = () => { const n = Date.now(), H = 36e5; const mk = (id, user, text, left, score, business, kind, warning, draft) => ({ id, user, text, expiresAt: n + left * H, score, business, kind, warning, draft, permalink: '', status: 'new' });
+  return { ok: true, sentToday: 4, lastScan: n - 2 * H, params: { goals: ['buyer'], keywords: ['rekomendasi aplikasi kasir', 'aplikasi kasir warung'], popKeywords: ['usaha baru'], sorts: ['recent'], maxAge: 24, minScore: 4, linkMode: 'buyer', link: 'dutaapps.id', limit: 10 }, items: [
+    mk('d1', 'kopi_contoh', 'Mau buka kedai kopi, enaknya pakai kasir apa?', 3, 4, 'Cafe', 'buyer', '', 'Halo kak, aku dari tim Duta Kasir, aplikasi kasir Android untuk usaha kecil. Kakak paling butuh catat transaksi, stok, atau laporan? Info lengkap ada di dutaapps.id'),
+    mk('d2', 'salon_contoh', 'Rekomen aplikasi kasir yang cocok buat salon dong', 22, 5, 'Salon', 'buyer', 'Fitur booking salon belum tentu ada', 'Halo kak, aku dari tim Duta Kasir. Kebutuhan utamanya di salon apa, kak? Detailnya bisa dilihat di dutaapps.id')] }; };
+async function prCall(action, p) {
+  if (MODE !== 'live') return prDemoCall(action, p || {});
+  const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 45000);
+  try {
+    const r = await fetch(PR_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ ak: CFG.key, agent: CFG.agent, action }, p || {})), signal: ctl.signal });
+    if (!r.ok) throw new Error(r.status === 404 ? 'off' : 'net');
+    const j = await r.json(); if (!j || !j.ok) throw new Error((j && j.code) || 'net'); return j;
+  } finally { clearTimeout(to); }
+}
+let PRD = null;
+function prDemoCall(a, p) {
+  PRD = PRD || prDemo(); const it = PRD.items.find(i => i.id === p.id);
+  if (a === 'save') PRD.params = p.params;
+  if (a === 'send') { it.status = 'sent'; it.draft = p.text; PRD.sentToday++; }
+  if (a === 'ignore') { it.status = 'ignored'; it.reason = p.reason; }
+  if (a === 'redraft') it.draft = p.mode === 'singkat' ? 'Halo kak, boleh tahu usahanya paling butuh apa?' : p.mode === 'tanpalink' ? p.text.split('dutaapps.id').join('').trim() : p.text;
+  return Promise.resolve(JSON.parse(JSON.stringify(PRD)));
+}
+const PR_ERR = { off: 'Flow Prospek belum aktif di n8n.', key: 'Kunci agent tidak cocok dengan flow Prospek.', length: 'Balasan kosong atau lebih dari 500 karakter.', expired: 'Sudah lewat batas 24 jam.', limit: 'Batas kirim hari ini sudah habis.', done: 'Prospek ini sudah diproses.', ai: 'AI gagal membuat draf, coba lagi.',
+  duplicate: 'Teks sama sudah dipakai di postingan lain. Ubah kalimatnya.', rate: 'Batas Threads tercapai, coba lagi nanti.', permission: 'Akun Threads belum punya izin di Tebar.', apikey: 'API key Tebar di n8n ditolak.', tebar: 'Tebar menolak balasan ini.', already: 'Postingan ini sudah pernah dibalas.', unconfirmed: 'Hasil kirim belum pasti. Cek postingannya di Threads.' };
+async function prDo(action, p, done) {
+  if (PR.busy) return; PR.busy = true; prDraw();
+  try {
+    const j = await prCall(action, p);
+    Object.assign(PR, { items: j.items || [], params: j.params, sentToday: j.sentToday || 0, lastScan: j.lastScan, scanning: j.scanning, scanError: j.scanError, err: '', loaded: true });
+    if (action === 'redraft') delete PR.edit[p.id];
+    if (j.sendCode) toast(PR_ERR[j.sendCode] || PR_ERR.tebar); else if (done) toast(done);
+  } catch (e) { const m = PR_ERR[e.message] || 'Gagal tersambung. Cek flow Prospek di n8n.'; if (action === 'list') PR.err = m; else toast(m); PR.loaded = true; }
+  PR.busy = false; prDraw();
+}
+const prLeft = i => Math.max(0, Math.ceil((i.expiresAt - Date.now()) / 36e5));
+const prBytes = t => new TextEncoder().encode(t).length;
+const prChips = (key, opts, multi) => opts.map(([v, l]) => `<button class="pr-chip ${(multi ? PR.params[key].includes(v) : PR.params[key] === v) ? 'on' : ''}" data-pr="par" data-k="${key}" data-v="${v}">${l}</button>`).join('');
+function prParams() {
+  const P = PR.params; if (!P) return '';
+  const sec = (t, h) => `<div class="pr-sec"><b>${t}</b><div class="pr-row">${h}</div></div>`;
+  return `<h2>Parameter pencarian</h2>
+  ${sec('Tujuan', prChips('goals', [['buyer', 'Calon pembeli'], ['popular', 'Exposure']], true))}
+  ${sec('Kata kunci calon pembeli (pisahkan koma, maks 5)', `<textarea rows="3" data-pt="keywords">${esc(P.keywords.join(', '))}</textarea>`)}
+  ${sec('Kata kunci exposure (maks 5)', `<textarea rows="2" data-pt="popKeywords">${esc(P.popKeywords.join(', '))}</textarea>`)}
+  ${sec('Urutan hasil Threads', prChips('sorts', [['recent', 'Terbaru'], ['top', 'Populer']], true))}
+  ${sec('Umur postingan', prChips('maxAge', [[6, '6 jam'], [12, '12 jam'], [24, '24 jam']]))}
+  ${sec('Skor minimal', prChips('minScore', [[3, '3'], [4, '4'], [5, '5']]))}
+  ${sec('Link di balasan', prChips('linkMode', [['buyer', 'Hanya calon pembeli'], ['all', 'Semua'], ['none', 'Tidak ada']]) + `<input data-pt="link" value="${esc(P.link)}" aria-label="Link">`)}
+  ${sec('Batas kirim per hari', prChips('limit', [[5, '5'], [10, '10'], [20, '20']]))}
+  <div class="pr-sec pr-row"><button class="pr-go pr-sp" data-pr="save">Simpan</button></div>
+  <p class="pr-m">Jumlah view dan komentar tidak tersedia dari pencarian, jadi pakai urutan Populer.</p>`;
+}
+function prDetail(i) {
+  if (!i) return '<div class="pr-empty">Pilih prospek untuk melihat draf.</div>';
+  const t = PR.edit[i.id] != null ? PR.edit[i.id] : i.draft, fresh = i.status === 'new';
+  return `<div class="pr-row"><b>@${esc(i.user)}</b><span class="pr-sp"></span>${i.business ? `<span class="pr-tag">${esc(i.business)}</span>` : ''}<span class="pr-tag hot">Skor ${+i.score}</span></div>
+  <div class="pr-q">${esc(i.text)}</div>
+  ${/^https:\/\/(www\.)?threads\.(net|com)\//.test(i.permalink) ? `<a href="${esc(i.permalink)}" target="_blank" rel="noopener noreferrer">Lihat postingan asli</a>` : ''}
+  ${i.warning && fresh ? `<div class="pr-warn">Perlu cek: ${esc(i.warning)}</div>` : ''}
+  <div class="pr-m" style="margin:14px 0 6px">${fresh ? 'Draf Nebula AI · bisa diedit' : i.status === 'sent' ? 'Terkirim' : 'Diabaikan' + (i.reason ? ': ' + esc(i.reason) : '')}</div>
+  <textarea id="pr-text" rows="7" data-id="${esc(i.id)}" ${fresh ? '' : 'readonly'}>${esc(t)}</textarea>
+  ${fresh ? `<div class="pr-m" style="text-align:right"><span id="pr-count">${prBytes(t)}</span> / 500</div>
+  <div class="pr-row" style="margin:8px 0 14px">${[['ulang', 'Buat ulang'], ['singkat', 'Lebih singkat'], ['santai', 'Lebih santai'], ['tanpalink', 'Tanpa link']].map(([v, l]) => `<button class="pr-chip" data-pr="re" data-v="${v}">${l}</button>`).join('')}</div>
+  <div class="pr-row"><button class="pr-go pr-sp" data-pr="ask" ${PR.busy ? 'disabled' : ''}>${PR.busy ? 'Memproses…' : 'Kirim balasan'}</button><button class="pr-gh" data-pr="ig">Abaikan</button></div>` : ''}`;
+}
+function prDraw() {
+  const el = $('#pros'); if (!el || view !== 'pros') return;
+  const w = window.innerWidth, three = w >= 1100, two = w >= 768;
+  const ys = [...el.querySelectorAll('.pr-col')].map(c => c.scrollTop);
+  const of = k => PR.items.filter(i => k === 'new' ? i.status === 'new' || i.status === 'sending' : i.status === k);
+  const L = of(PR.tab).sort((a, b) => a.expiresAt - b.expiresAt);
+  let sel = L.find(i => i.id === PR.sel); if (!sel && two) { sel = L[0]; PR.sel = sel ? sel.id : null; }
+  const par = PR.panel && !three;
+  const list = `<div class="pr-row"><h1>Prospek</h1><span class="pr-sp"></span>${three ? '' : '<button class="pr-chip" data-pr="panel">Atur</button>'}<button class="pr-chip on" data-pr="scan">${PR.scanning ? 'Mencari…' : 'Cari sekarang'}</button></div>
+    <div class="pr-m">${MODE === 'demo' ? 'Data contoh · ' : ''}Terkirim hari ini ${PR.sentToday}/${PR.params ? PR.params.limit : '-'} · paling mendesak di atas</div>
+    <div class="pr-seg">${[['new', 'Baru'], ['sent', 'Terkirim'], ['ignored', 'Diabaikan']].map(([k, l]) => `<button class="${PR.tab === k ? 'on' : ''}" data-pr="tab" data-v="${k}">${l} ${of(k).length}</button>`).join('')}</div>
+    ${PR.scanError ? `<div class="pr-warn" style="margin:0 0 10px">${esc(PR.scanError)}</div>` : ''}
+    ${PR.err ? `<div class="pr-empty">${esc(PR.err)}<br><button class="pr-chip" data-pr="reload">Coba lagi</button></div>` : !PR.loaded ? '<div class="pr-empty">Memuat…</div>' : L.length ? L.map(i => `<button class="pr-card ${i.id === PR.sel ? 'sel' : ''}" data-pr="open" data-v="${esc(i.id)}"><span class="pr-row"><b>@${esc(i.user)}</b><span class="pr-sp"></span>${i.status === 'new' ? `<span class="pr-tag ${prLeft(i) <= 4 ? 'late' : ''}">sisa ${prLeft(i)} jam</span>` : ''}<span class="pr-tag hot">Skor ${+i.score}</span></span><p>${esc(i.text.slice(0, 160))}</p><span class="pr-tag">${i.kind === 'popular' ? 'Postingan populer' : 'Calon pembeli'}</span></button>`).join('') : '<div class="pr-empty">Belum ada prospek di sini.</div>'}`;
+  const back = k => `<button class="pr-chip" data-pr="${k}" style="margin-bottom:12px">‹ Kembali</button>`;
+  if (par) el.innerHTML = `<div class="pr-col pr-list">${back('panel')}${prParams()}</div>`;
+  else if (!two && sel) el.innerHTML = `<div class="pr-col pr-list">${back('back')}${prDetail(sel)}</div>`;
+  else el.innerHTML = (three && PR.params ? `<div class="pr-col pr-par">${prParams()}</div>` : '') + `<div class="pr-col pr-list">${list}</div>` + (two ? `<div class="pr-col pr-det">${prDetail(sel)}</div>` : '');
+  el.querySelectorAll('.pr-col').forEach((c, n) => { c.scrollTop = ys[n] || 0; });
+}
+function prSheet(html) { $('#sheet').innerHTML = html; $('#ovl').classList.add('show'); }
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-pr]'); if (!b) return;
+  const a = b.dataset.pr, v = b.dataset.v, i = PR.items.find(x => x.id === PR.sel), text = () => PR.edit[i.id] != null ? PR.edit[i.id] : i.draft;
+  if (a === 'tab') { PR.tab = v; PR.sel = null; } else if (a === 'open') PR.sel = v; else if (a === 'back') PR.sel = null; else if (a === 'panel') PR.panel = !PR.panel;
+  else if (a === 'par') { const k = b.dataset.k, P = PR.params, val = /^(maxAge|minScore|limit)$/.test(k) ? +v : v;
+    if (Array.isArray(P[k])) { if (!P[k].includes(val)) P[k] = P[k].concat(val); else if (P[k].length > 1) P[k] = P[k].filter(x => x !== val); } else P[k] = val; }
+  else if (a === 'save') { PR.panel = false; return prDo('save', { params: PR.params }, 'Parameter disimpan'); }
+  else if (a === 'reload') return prDo('list');
+  else if (a === 'scan') return prDo('scan', {}, 'Pencarian berjalan, hasilnya muncul dalam 1-2 menit');
+  else if (a === 're') return prDo('redraft', { id: i.id, mode: v, text: text() });
+  else if (a === 'ask') return prSheet(`<h3 id="sh-t">Kirim ke @${esc(i.user)}?</h3><p>Balasan ini publik, dikirim dari akun Threads @dutaapps.</p><div class="pr-q">${esc(text())}</div><button class="btn pri" data-pr="send">Ya, kirim</button><button class="btn sec" data-act="upd-close">Batal</button>`);
+  else if (a === 'send') { closeSheet(); return prDo('send', { id: i.id, text: text() }).then(() => { const x = PR.items.find(y => y.id === i.id); if (x && x.status === 'sent') toast('Balasan terkirim'); }); }
+  else if (a === 'ig') return prSheet(`<h3 id="sh-t">Abaikan prospek</h3>${['Bukan calon pembeli', 'Penjual lain', 'Tidak cocok'].map(r => `<button class="btn sec" data-pr="why" data-v="${r}">${r}</button>`).join('')}<button class="btn sec" data-pr="why" data-v="Blokir akun" style="color:#B42318">Blokir akun ini</button><button class="btn sec" data-act="upd-close">Batal</button>`);
+  else if (a === 'why') { closeSheet(); return prDo('ignore', { id: i.id, reason: v, block: v === 'Blokir akun' }, 'Diabaikan'); }
+  prDraw();
+});
+document.addEventListener('input', e => {
+  if (e.target.id === 'pr-text') { PR.edit[e.target.dataset.id] = e.target.value; const c = $('#pr-count'); if (c) c.textContent = prBytes(e.target.value); }
+  const k = e.target.dataset.pt; if (k && PR.params) PR.params[k] = k === 'link' ? e.target.value : e.target.value.split(/[,\n]/).map(x => x.trim()).filter(Boolean);
+});
+// setelah "Cari sekarang", ambil hasil berkala selama halaman terbuka (tidak menimpa saat sedang mengetik)
+setInterval(() => { if (view === 'pros' && PR.scanning && !PR.busy && !/^(TEXTAREA|INPUT)$/.test(document.activeElement.tagName)) prDo('list'); }, 15000);
+
 /* ======================= AKSI ======================= */
 function openTicket(id) {
   const t = find(id); if (!t) return;
@@ -2089,7 +2233,7 @@ document.addEventListener('click', e => {
   if (b.dataset.ch) { CH = b.dataset.ch; src = 'all'; SRC_OPEN = false; return isWide() ? renderListKeep() : render(); }
   if (b.dataset.src) { LATE = false; src = b.dataset.src; SRC_OPEN = false; return isWide() ? renderListKeep() : render(); }
   if (b.dataset.per) { per = b.dataset.per; return isWide() ? renderDash() : render(); }
-  if (b.dataset.nav) { if (isDesk() && b.dataset.nav !== 'dash') current = null; return go(b.dataset.nav === 'dash' ? 'dash' : 'list'); }
+  if (b.dataset.nav) { if (b.dataset.nav === 'pros') { view = 'pros'; render(); return prDo('list'); } if (isDesk() && b.dataset.nav !== 'dash') current = null; return go(b.dataset.nav === 'dash' ? 'dash' : 'list'); }
   const a = b.dataset.act;
   if (a === 'g-in') gIn(); else if (a === 'sim-new') simNew(); else if (a === 'sim-again') simAgain(); else if (a === 'solve') solve();
   else if (a === 'send') reply($('#reply').value);
@@ -2142,7 +2286,7 @@ setTimeout(bgStart, 1500);
 // Tombol Back Android (Capacitor): kembali ke daftar dulu, baru keluar app.
 (function () {
   const A = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App; if (!A) return;
-  A.addListener('backButton', () => { if ($('#ovl').classList.contains('show')) return closeSheet(); if (view === 'dash' || (view === 'detail' && !isWide())) go('list'); else if (A.exitApp) A.exitApp(); });
+  A.addListener('backButton', () => { if ($('#ovl').classList.contains('show')) return closeSheet(); if (view === 'pros' && (PR.sel || PR.panel) && !isWide()) { PR.sel = null; PR.panel = false; prDraw(); } else if (view === 'dash' || view === 'pros' || (view === 'detail' && !isWide())) go('list'); else if (A.exitApp) A.exitApp(); });
 })();
 if (MODE === 'demo') { S = load() || seed(); view = 'list'; render(); }
 else if (MODE === 'live') bootLive();
