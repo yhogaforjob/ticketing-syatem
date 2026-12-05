@@ -51,7 +51,9 @@ jobs:
         run: ./gradlew assembleDebug --no-daemon --stacktrace
 
       - name: Siapkan file APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk tiket-dutakasir.apk
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk tiket-dutakasir.apk
+          echo "${{ github.run_number }}" > version.txt
 
       - name: Pastikan APK memakai tanda tangan tetap
         run: |
@@ -77,5 +79,7 @@ jobs:
             build: ${{ github.run_number }}
             APK debug Tiket Duta Kasir, dibuat otomatis dari commit ${{ github.sha }}.
             Unduh `tiket-dutakasir.apk` di bawah, lalu pasang di Android (izinkan "install dari sumber ini" bila diminta).
-          files: tiket-dutakasir.apk
+          files: |
+            tiket-dutakasir.apk
+            version.txt
           make_latest: true

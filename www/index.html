@@ -1088,26 +1088,49 @@ function durs(t, now) {
 /* ======================= CEK VERSI BARU (lonceng) ======================= */
 const BUILD = 0; // diisi otomatis oleh GitHub Actions saat build APK (0 = bukan APK, cek versi nonaktif)
 const REL_API = 'https://api.github.com/repos/yhogaforjob/ticketing-syatem/releases/tags/apk-terbaru';
-let upd = null, updAt = 0;
-async function checkUpdate(force) {
-  if (!BUILD || document.hidden) return;
-  if (!force && Date.now() - updAt < 10 * 60 * 1000) return;
-  updAt = Date.now();
+let upd = null, updAt = 0, updErr = '', updRun = null;
+// Sumber utama: API GitHub (dibatasi per jaringan). Cadangan di APK: berkas versi di rilis, dibaca secara native.
+async function latestBuild() {
+  let why = '';
+  const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 12000);
   try {
-    const r = await fetch(REL_API, { headers: { Accept: 'application/vnd.github+json' }, cache: 'no-store' });
-    if (!r.ok) return;
-    const j = await r.json(), m = /build:\s*(\d+)/i.exec(j.body || ''), a = (j.assets || []).find(x => /\.apk$/i.test(x.name));
-    const n = m ? +m[1] : 0;
-    if (n > BUILD && a) {
-      const first = !upd || upd.n !== n;
-      upd = { n, url: a.browser_download_url, at: j.published_at };
-      refreshBell();
-      let seen = ''; try { seen = localStorage.getItem('ticketing-upd-seen') || ''; } catch (e) {}
-      if (first && seen !== String(n)) { toast('Versi baru tersedia, ketuk lonceng'); try { localStorage.setItem('ticketing-upd-seen', String(n)); } catch (e) {} }
-    } else if (upd) { upd = null; refreshBell(); }
-  } catch (e) { /* offline: coba lagi nanti */ }
+    const r = await fetch(REL_API, { headers: { Accept: 'application/vnd.github+json' }, cache: 'no-store', signal: ctl.signal });
+    if (!r.ok) throw new Error(r.status === 403 || r.status === 429 ? 'batas akses GitHub untuk jaringan ini' : 'server membalas ' + r.status);
+    const j = await r.json(), m = /build:\s*(\d+)/i.exec(j.body || ''), a = (j.assets || []).find(x => x.name === 'tiket-dutakasir.apk');
+    if (!m || !a) throw new Error('rilis sedang diperbarui');
+    return { n: +m[1], url: a.browser_download_url, at: a.updated_at };
+  } catch (e) { why = e.name === 'AbortError' || e.name === 'TypeError' ? 'tidak bisa tersambung ke GitHub' : e.message; }
+  finally { clearTimeout(to); }
+  if (isNative()) try {
+    const r = await window.Capacitor.nativePromise('ApkInstaller', 'latest', {});
+    if (r && r.build) return { n: +r.build, url: DL + 'tiket-dutakasir.apk', at: '' };
+  } catch (e) {}
+  throw new Error(why);
+}
+function checkUpdate(force) {
+  if (!BUILD || (document.hidden && !force)) return Promise.resolve();
+  if (updRun) return updRun;
+  if (!force && Date.now() - updAt < 10 * 60 * 1000) return Promise.resolve();
+  updAt = Date.now();
+  return updRun = (async () => {
+    try {
+      const v = await latestBuild(); updErr = '';
+      if (v.n > BUILD) {
+        const first = !upd || upd.n !== v.n;
+        upd = v; refreshBell();
+        let seen = ''; try { seen = localStorage.getItem('ticketing-upd-seen') || ''; } catch (e) {}
+        if (first && seen !== String(v.n)) {
+          try { localStorage.setItem('ticketing-upd-seen', String(v.n)); } catch (e) {}
+          // tampilkan langsung sekali per versi, selama tidak sedang mengetik atau membuka panel lain
+          if (!$('#ovl').classList.contains('show') && !/^(TEXTAREA|INPUT)$/.test(document.activeElement.tagName)) openSheet(); else toast('Versi baru tersedia, ketuk lonceng');
+        }
+      } else { upd = null; refreshBell(); }
+    } catch (e) { updErr = e.message || 'coba lagi'; updAt = Date.now() - 9 * 60 * 1000; /* coba lagi 1 menit kemudian */ }
+    finally { updRun = null; }
+  })();
 }
 const isNative = () => { const C = window.Capacitor; return !!(C && C.isNativePlatform && C.isNativePlatform() && C.nativePromise && C.addListener); };
+const DL = 'https://github.com/yhogaforjob/ticketing-syatem/releases/download/apk-terbaru/';
 let apkHooked = false, apkBusy = false;
 async function installUpdate() {
   if (!upd || apkBusy) return;
@@ -1125,6 +1148,13 @@ async function installUpdate() {
   } finally { apkBusy = false; if (go) go.disabled = false; }
 }
 function refreshBell() { document.querySelectorAll('.bell').forEach(b => { b.classList.toggle('has', !!upd); b.setAttribute('aria-label', upd ? 'Notifikasi: versi baru tersedia' : 'Notifikasi: tidak ada pembaruan'); }); }
+function updSheet(state) {
+  const head = state === 'wait' ? ['', 'Mengecek pembaruan…', `Kamu memakai build ${BUILD}.`]
+    : state === 'ok' ? ['<span class="tag ok">Terbaru</span>', 'Aplikasi sudah versi terbaru', `Kamu memakai build ${BUILD}.`]
+    : ['<span class="tag">Gagal</span>', 'Gagal mengecek pembaruan', `Kamu memakai build ${BUILD}. Sebab: ${esc(updErr)}.`];
+  $('#sheet').innerHTML = `<div id="upd-st">${head[0]}<h3 id="sh-t">${head[1]}</h3><p role="status">${head[2]}</p></div>${state === 'err' ? `<button class="btn pri" data-act="upd-retry">Coba lagi</button><a class="lnk" href="${DL}tiket-dutakasir.apk" target="_blank" rel="noopener">Unduh APK terbaru lewat browser</a>` : ''}<button class="btn sec" data-act="upd-close">Tutup</button>`;
+  if (state === 'wait') checkUpdate(true).then(() => { if (!$('#upd-st') || !$('#ovl').classList.contains('show')) return; if (upd) openSheet(); else updSheet(updErr ? 'err' : 'ok'); });
+}
 function openSheet() {
   if (!BUILD && !upd) {
     $('#sheet').innerHTML = `<span class="tag ok">Versi web</span><h3 id="sh-t">Tidak ada pembaruan</h3><p>Pembaruan otomatis hanya berlaku untuk aplikasi Android yang dipasang dari APK.</p><button class="btn sec" data-act="upd-close">Tutup</button>`;
@@ -1133,10 +1163,7 @@ function openSheet() {
     $('#sheet').innerHTML = `<span class="tag">Versi baru</span><h3 id="sh-t">Pembaruan tersedia</h3><p>Build ${upd.n}${d ? ' · ' + esc(d) + ' WIB' : ''}. Kamu memakai build ${BUILD}. ${isNative() ? 'Aplikasi mengunduh pembaruan, lalu membuka layar pemasangan. Data login dan pengaturan tetap aman.' : 'Unduh, lalu ketuk file APK untuk memasangnya di atas aplikasi lama.'}</p>${isNative()
       ? `<div class="bar" id="upd-bar" hidden><i></i></div><p class="note2" id="upd-msg" role="status"></p><button class="btn pri" id="upd-go" data-act="upd-install">Unduh dan pasang</button><a class="lnk" href="${esc(upd.url)}" target="_blank" rel="noopener">Unduh lewat browser</a>`
       : `<a class="btn pri" href="${esc(upd.url)}" target="_blank" rel="noopener">Unduh pembaruan</a>`}<button class="btn sec" data-act="upd-close">Nanti saja</button>`;
-  } else {
-    $('#sheet').innerHTML = `<span class="tag ok">Terbaru</span><h3 id="sh-t">Aplikasi sudah versi terbaru</h3><p>Kamu memakai build ${BUILD}. Pengecekan berjalan otomatis.</p><button class="btn sec" data-act="upd-close">Tutup</button>`;
-    checkUpdate(true);
-  }
+  } else updSheet('wait');
   $('#ovl').classList.add('show');
 }
 const closeSheet = () => $('#ovl').classList.remove('show');
@@ -2447,7 +2474,7 @@ document.addEventListener('click', e => {
   else if (a === 'takeover') { const tk = find(current); if (tk && !busy.has(tk.id)) takeoverLive(tk); }
   else if (a === 'rs-open') rsOpen(); else if (a === 'rs-go') rsGo(); else if (a === 'rs-copy') rsCopy(); else if (a === 'rs-send') rsSend();
   else if (a === 'cust-retry') { const t = find(current); if (t) { CUST[t.id] = { loading: true }; const el = $('#cust'); if (el) el.outerHTML = custHtml(t); delete CUST[t.id]; loadCust(t, true); } }
-  else if (a === 'soon') toast((b.dataset.what || 'Fitur ini') + ' segera hadir'); else if (a === 'conn') toast(bridgeTxt().replace(/<[^>]+>/g, '').replace(/^ · /, '') || 'Status penghubung Shopee belum tersedia'); else if (a === 'menu') openMenu(); else if (a === 'all') { current = null; go('list'); } else if (a === 'nebula') toast('Nebula AI segera hadir: membalas chat otomatis'); else if (a === 'bell') openSheet(); else if (a === 'upd-close') closeSheet(); else if (a === 'upd-install') installUpdate(); else if (a === 'login') login(); else if (a === 'lg-mode') { LG_MODE = LG_MODE === 'up' ? 'in' : 'up'; LG_ERR = ''; renderLogin(); } else if (a === 'demo-start') startDemo(); else if (a === 'logout') logout(); else if (a === 'retry') bootLive();
+  else if (a === 'upd-retry') updSheet('wait'); else if (a === 'soon') toast((b.dataset.what || 'Fitur ini') + ' segera hadir'); else if (a === 'conn') toast(bridgeTxt().replace(/<[^>]+>/g, '').replace(/^ · /, '') || 'Status penghubung Shopee belum tersedia'); else if (a === 'menu') openMenu(); else if (a === 'all') { current = null; go('list'); } else if (a === 'nebula') toast('Nebula AI segera hadir: membalas chat otomatis'); else if (a === 'bell') openSheet(); else if (a === 'upd-close') closeSheet(); else if (a === 'upd-install') installUpdate(); else if (a === 'login') login(); else if (a === 'lg-mode') { LG_MODE = LG_MODE === 'up' ? 'in' : 'up'; LG_ERR = ''; renderLogin(); } else if (a === 'demo-start') startDemo(); else if (a === 'logout') logout(); else if (a === 'retry') bootLive();
   else if (a === 'reset') { S = seed(); save(); tab = 'open'; src = 'all'; toast('Data demo direset'); render(); }
 });
 document.addEventListener('change', e => {

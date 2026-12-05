@@ -14,10 +14,12 @@ import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
 
+import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
@@ -27,6 +29,34 @@ import java.net.URL;
 public class ApkInstaller extends Plugin {
     private static final String ALLOWED = "https://github.com/yhogaforjob/ticketing-syatem/releases/download/";
     private volatile boolean busy = false;
+
+    /** Nomor build terbaru dari berkas versi di rilis (tidak kena batas API GitHub). */
+    @PluginMethod
+    public void latest(final PluginCall call) {
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                HttpURLConnection c = null;
+                try {
+                    c = (HttpURLConnection) new URL(ALLOWED + "apk-terbaru/version.txt").openConnection();
+                    c.setConnectTimeout(10000);
+                    c.setReadTimeout(10000);
+                    c.setUseCaches(false);
+                    if (c.getResponseCode() != 200) throw new Exception("server membalas " + c.getResponseCode());
+                    BufferedReader in = new BufferedReader(new InputStreamReader(c.getInputStream()));
+                    String line = in.readLine();
+                    in.close();
+                    JSObject r = new JSObject();
+                    r.put("build", Integer.parseInt(line.trim()));
+                    call.resolve(r);
+                } catch (Exception e) {
+                    call.reject(e.getMessage() == null ? "gagal" : e.getMessage());
+                } finally {
+                    if (c != null) c.disconnect();
+                }
+            }
+        }).start();
+    }
 
     @PluginMethod
     public void install(final PluginCall call) {
