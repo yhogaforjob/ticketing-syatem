@@ -34,6 +34,7 @@ public class BgService extends Service {
     private static final Object LOCK = new Object();
 
     private volatile boolean run = false;
+    private long lastPros = 0;
     private Thread worker;
     private PowerManager.WakeLock wl;
 
@@ -90,6 +91,10 @@ public class BgService extends Service {
         SharedPreferences p = getSharedPreferences(PREFS, MODE_PRIVATE);
         String api = p.getString("api", ""), key = p.getString("key", ""), agent = p.getString("agent", "");
         if (api.isEmpty() || key.isEmpty()) { stopSelf(); return; }
+        if (System.currentTimeMillis() - lastPros >= 120000) {
+            lastPros = System.currentTimeMillis();
+            try { prospects(p, api, key, agent); } catch (Exception e) { /* coba lagi 2 menit lagi */ }
+        }
         if (fg) return; // aplikasi terbuka: WebView yang mengurus, jangan dobel
         JSONObject body = new JSONObject();
         body.put("ak", key); body.put("agent", agent); body.put("action", "list");
@@ -115,6 +120,26 @@ public class BgService extends Service {
         }
         p.edit().putString("seen", now.toString()).apply();
         if (base) needBase = false;
+    }
+
+    /** Notifikasi prospek panas: calon pembeli skor 5 yang baru ditemukan flow Prospek. */
+    private void prospects(SharedPreferences p, String api, String key, String agent) throws Exception {
+        if (!api.contains("tiket-agen")) return;
+        JSONObject body = new JSONObject();
+        body.put("ak", key); body.put("agent", agent); body.put("action", "list");
+        JSONObject j = new JSONObject(post(api.replace("tiket-agen", "comet-prospek"), body.toString()));
+        JSONArray it = j.optJSONArray("items");
+        if (!j.optBoolean("ok") || it == null) return;
+        boolean base = !p.contains("pseen");
+        JSONObject seen = new JSONObject(p.getString("pseen", "{}")), now = new JSONObject();
+        for (int i = 0; i < it.length(); i++) {
+            JSONObject x = it.getJSONObject(i);
+            String id = x.optString("id");
+            if (id.isEmpty() || !"new".equals(x.optString("status")) || !"buyer".equals(x.optString("kind")) || x.optDouble("score", 0) < 5) continue;
+            now.put(id, 1);
+            if (!base && !seen.has(id)) alert("p-" + id, "Prospek panas · @" + x.optString("user"), x.optString("text"));
+        }
+        p.edit().putString("pseen", now.toString()).apply();
     }
 
     private void alert(String id, String title, String text) {
