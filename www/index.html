@@ -845,8 +845,8 @@ body.rszing,body.rszing *{cursor:col-resize!important;user-select:none!important
 .qa-btn.o{background:#fff;color:#151515;border:1px solid var(--ln)}
 .qa-ul{margin:0;padding-left:18px;font-size:14px;line-height:1.6}
 /* Prospek */
-#pros{position:fixed;inset:0 0 calc(80px + env(safe-area-inset-bottom)) 0;z-index:5;background:#fff;display:none;overflow:hidden;color:#151515}
-#pros.show{display:flex}
+#pros,#kon{position:fixed;inset:0 0 calc(80px + env(safe-area-inset-bottom)) 0;z-index:5;background:#fff;display:none;overflow:hidden;color:#151515}
+#pros.show,#kon.show{display:flex}
 #ptr{position:fixed;left:50%;top:calc(env(safe-area-inset-top) - 44px);z-index:60;width:36px;height:36px;border-radius:50%;background:#151515;display:grid;place-items:center;opacity:0;pointer-events:none;transform:translate(-50%,0);transition:opacity .15s}
 #ptr.on{opacity:1}
 #ptr i{width:18px;height:18px;border-radius:50%;border:2.5px solid #666;border-top-color:#fff}
@@ -854,7 +854,11 @@ body.rszing,body.rszing *{cursor:col-resize!important;user-select:none!important
 #ptr.ready i,#ptr.spin i{border-top-color:#B8F23A}
 #ptr.spin i{animation:ptr .7s linear infinite}
 @keyframes ptr{to{transform:rotate(360deg)}}
-.app.desk #pros{inset:0 0 0 84px}
+.app.desk #pros,.app.desk #kon{inset:0 0 0 84px}
+#kon .pr-col{flex:1;max-width:760px;margin:0 auto}
+.ko-card{border:1px solid var(--ln);border-radius:16px;padding:14px;margin:0 0 12px;background:#fff}
+.ko-card textarea{width:100%;box-sizing:border-box;border:1px solid var(--ln);border-radius:12px;padding:10px;font:inherit;font-size:14px;line-height:1.5;resize:vertical}
+.ko-card input[type=datetime-local],.ko-sel{border:1px solid var(--ln);border-radius:10px;padding:6px 8px;font:inherit;font-size:13px;background:#fff}
 .pr-col{overflow-y:auto;padding:20px 18px;min-width:0}
 .pr-par{width:280px;flex:none;border-right:1px solid var(--ln)}
 .pr-list{flex:1}.pr-det{flex:1;border-left:1px solid var(--ln)}
@@ -937,6 +941,7 @@ body.rszing,body.rszing *{cursor:col-resize!important;user-select:none!important
     <button class="rb" data-nav="dash" title="Dashboard" aria-label="Dashboard"><svg class="i" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 16v-5M12 16V8M17 16v-3"/></svg><span>Dashboard</span></button>
     <button class="rb" data-nav="qa" title="Audit QA" aria-label="Audit QA"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><span>Audit QA</span></button>
     <button class="rb" data-nav="pros" title="Prospek" aria-label="Prospek"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg><span>Prospek</span></button>
+    <button class="rb" data-nav="kon" title="Konten" aria-label="Konten"><svg class="i" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><span>Konten</span></button>
     <button class="rb" data-act="soon" data-what="Halaman Agen" title="Agen" aria-label="Agen"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6"/></svg><span>Agen</span></button>
     <button class="rb" data-act="conn" title="Penghubung Shopee" aria-label="Penghubung Shopee"><svg class="i" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span>Penghubung</span></button>
     <button class="rb" data-act="soon" data-what="Pengaturan" title="Pengaturan" aria-label="Pengaturan"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><span>Pengaturan</span></button>
@@ -957,6 +962,7 @@ body.rszing,body.rszing *{cursor:col-resize!important;user-select:none!important
   <div class="rsz" id="rsz" role="separator" aria-orientation="vertical" aria-label="Geser untuk mengubah lebar daftar chat" tabindex="0" title="Geser untuk mengubah lebar · klik dua kali untuk ukuran awal"></div>
   <div class="pane" id="pane"></div>
   <section id="pros" aria-label="Prospek"></section>
+  <section id="kon" aria-label="Konten"></section>
   <section id="qa" aria-label="Audit QA"></section>
   <div id="selbar" role="region" aria-label="Aksi tiket terpilih"></div>
   <div class="ovl" id="ovl"><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t"></div></div>
@@ -2080,7 +2086,7 @@ function selDecorate() {
     cards.forEach(c => c.classList.toggle('picked', SEL.has(c.dataset.open)));
   } else if (!SELM) SEL.clear();
   bar.classList.toggle('show', on);
-  if (view !== 'pros' && view !== 'dash' && view !== 'login' && view !== 'boot') $('#nfab').style.display = on ? 'none' : '';
+  if (view !== 'pros' && view !== 'kon' && view !== 'dash' && view !== 'login' && view !== 'boot') $('#nfab').style.display = on ? 'none' : '';
   bar.innerHTML = on ? `<span>${SEL_BUSY ? 'Menyelesaikan…' : SEL.size + ' dipilih'}</span><button data-sel="off" ${SEL_BUSY ? 'disabled' : ''}>Batal</button><button class="go" data-sel="ask" ${SEL.size && !SEL_BUSY ? '' : 'disabled'}>Selesaikan ${SEL.size || ''}</button>` : '';
 }
 function selRedraw() { if (isWide()) renderListKeep(); else if (view === 'list') renderKeepScroll(); selDecorate(); }
@@ -2149,18 +2155,19 @@ function detailVisible() { return isWide() ? (view !== 'dash' && !!current && !!
 function render() {
   const full = view === 'login' || view === 'boot';
   $('#pros').classList.toggle('show', view === 'pros');
+  $('#kon').classList.toggle('show', view === 'kon');
   $('#qa').classList.toggle('show', view === 'qa');
   const w = !full && window.matchMedia('(min-width:768px)').matches;
   $('#app').classList.toggle('wide', w);
   $('#app').classList.toggle('lgm', full);
   $('#app').classList.toggle('desk', w && window.matchMedia('(min-width:1100px)').matches);
-  $('#app').classList.toggle('gm', w && window.matchMedia('(min-width:1100px)').matches && (view === 'dash' || view === 'pros' || view === 'qa' || !detailVisible()));
+  $('#app').classList.toggle('gm', w && window.matchMedia('(min-width:1100px)').matches && (view === 'dash' || view === 'pros' || view === 'kon' || view === 'qa' || !detailVisible()));
   $('#nav').style.display = (full || (!w && view === 'detail')) ? 'none' : 'flex';
   document.querySelectorAll('#nav button,#rail [data-nav]').forEach(b => b.removeAttribute('aria-current'));
-  if (!full) document.querySelectorAll(`#nav [data-nav="${['dash', 'pros', 'qa'].includes(view) ? view : 'list'}"],#rail [data-nav="${['dash', 'pros', 'qa'].includes(view) ? view : 'list'}"]`).forEach(b => b.setAttribute('aria-current', 'page'));
+  if (!full) document.querySelectorAll(`#nav [data-nav="${['dash', 'pros', 'kon', 'qa'].includes(view) ? view : 'list'}"],#rail [data-nav="${['dash', 'pros', 'kon', 'qa'].includes(view) ? view : 'list'}"]`).forEach(b => b.setAttribute('aria-current', 'page'));
   document.querySelectorAll('#nav [data-nav="list"],#rail [data-nav="list"]').forEach(b => b.classList.toggle('wt', !full && anyWait()));
   $('#rail-ava').textContent = initials(); refreshBell();
-  $('#nfab').style.display = full || view === 'pros' || view === 'dash' || view === 'qa' ? 'none' : '';
+  $('#nfab').style.display = full || view === 'pros' || view === 'kon' || view === 'dash' || view === 'qa' ? 'none' : '';
   $('#app').classList.toggle('dt', !full && !w && view === 'detail');
   $('#app').classList.toggle('dv', !full && w && view !== 'dash' && !!current && !!find(current));
   applyLW(); setTitle();
@@ -2168,6 +2175,7 @@ function render() {
   if (view === 'login') return renderLogin();
   if (view === 'boot') return renderBoot('Menyambung ke server…', false);
   if (view === 'pros') return prDraw();
+  if (view === 'kon') return koDraw();
   if (view === 'qa') return qaDraw();
   if (w) { renderListKeep(); if (view === 'dash') renderDash(); else if (!gridMode()) renderDetail(); return; }
   if (view === 'list') renderList(); else if (view === 'dash') renderDash(); else renderDetail();
@@ -2394,7 +2402,7 @@ function prDraw() {
   const L = of(PR.tab).sort(PR.tab === 'new' ? prSort : (a, b) => (b.sentAt || b.foundAt || 0) - (a.sentAt || a.foundAt || 0));
   let sel = L.find(i => i.id === PR.sel); if (!sel && two) { sel = L[0]; PR.sel = sel ? sel.id : null; }
   const par = PR.panel && !three;
-  const list = `<div class="pr-row"><h1>Prospek</h1><span class="pr-sp"></span>${three ? '' : '<button class="pr-chip" data-pr="panel">Atur</button>'}<button class="pr-chip on" data-pr="scan">${PR.scanning || PR.until ? 'Mencari…' : 'Cari sekarang'}</button></div>
+  const list = `<div class="pr-row"><h1>Prospek</h1><span class="pr-sp"></span>${three ? '' : '<button class="pr-chip" data-pr="panel">Atur</button>'}<button class="pr-chip" data-nav="kon">Konten</button><button class="pr-chip on" data-pr="scan">${PR.scanning || PR.until ? 'Mencari…' : 'Cari sekarang'}</button></div>
     <div class="pr-m">${MODE === 'demo' ? 'Data contoh · ' : ''}Terkirim hari ini ${PR.sentToday}/${PR.params ? PR.params.limit : '-'} · paling layak di atas</div>
     <div class="pr-seg">${[['new', 'Baru'], ['sent', 'Terkirim'], ['ignored', 'Diabaikan']].map(([k, l]) => `<button class="${PR.tab === k ? 'on' : ''}" data-pr="tab" data-v="${k}">${l} ${of(k).length}</button>`).join('')}</div>
     ${PR.scanError ? `<div class="pr-warn" style="margin:0 0 10px">${esc(PR.scanError)}</div>` : ''}
@@ -2438,6 +2446,98 @@ document.addEventListener('input', e => {
 // hasil tampil sendiri: tiap 5 detik setelah "Cari sekarang", selain itu tiap 30 detik (pencarian terjadwal)
 setInterval(() => { if (Date.now() - prLast >= (PR.until || PR.scanning ? 5000 : 30000)) prSync(); }, 1000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) prSync(); });
+
+
+/* ======================= KONTEN (Threads) =======================
+   Flow n8n "Comet Konten" membuat 1 draf per hari. Posting hanya dijadwalkan ke Tebar setelah disetujui di sini. */
+const KO_API = API.replace('tiket-agen', 'comet-konten');
+let KO = { items: [], cfg: { hour: 19, on: true }, pending: 0, generating: false, genError: '', hint: '', tab: 'draft', busy: false, err: '', loaded: false, edit: {}, at: {} };
+const KO_ERR = { off: 'Flow Konten belum aktif di n8n.', key: 'Kunci agent tidak cocok dengan flow Konten.', length: 'Teks kosong atau lebih dari 500 karakter.', done: 'Draf ini sudah diproses.', ai: 'AI gagal membuat draf, coba lagi.', full: 'Masih ada 3 draf menunggu. Setujui atau tolak dulu.',
+  account: 'Akun Threads di Tebar perlu dihubungkan ulang.', apikey: 'API key Tebar ditolak (cek izin write).', rate: 'Batas Tebar tercapai, coba lagi nanti.', invalid: 'Tebar menolak isi atau waktu posting.', tebar: 'Tebar menolak posting ini.', unconfirmed: 'Hasil belum pasti. Cek jadwal di Tebar sebelum mencoba lagi.' };
+let KOD = null;
+function koDemoCall(a, p) {
+  KOD = KOD || { ok: true, cfg: { hour: 19, on: true }, hint: '', generating: false, genError: '', pending: 1, items: [{ id: 'kd1', text: 'Stok di warung sering tidak cocok sama catatan? Coba cek stok tiap pagi sebelum buka. Gimana cara kakak biasanya?', topic: 'Tips stok', note: '', status: 'draft', createdAt: Date.now() }] };
+  const it = KOD.items.find(i => i.id === p.id);
+  if (a === 'send' && it) { it.status = 'scheduled'; it.text = p.text; it.scheduledAt = Date.now() + 36e5; }
+  if (a === 'reject' && it) it.status = 'rejected';
+  if (a === 'save') KOD.cfg = Object.assign(KOD.cfg, p.cfg);
+  KOD.pending = KOD.items.filter(i => i.status === 'draft').length;
+  return Promise.resolve(JSON.parse(JSON.stringify(KOD)));
+}
+async function koCall(action, p) {
+  if (MODE !== 'live') return koDemoCall(action, p || {});
+  const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 45000);
+  try {
+    const r = await fetch(KO_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ ak: CFG.key, agent: CFG.agent, action }, p || {})), signal: ctl.signal });
+    if (!r.ok) throw new Error(r.status === 404 ? 'off' : 'net');
+    const j = await r.json(); if (!j || !j.ok) throw new Error((j && j.code) || 'net'); return j;
+  } finally { clearTimeout(to); }
+}
+function koApply(j) { Object.assign(KO, { items: j.items || [], cfg: j.cfg || KO.cfg, pending: j.pending || 0, generating: !!j.generating, genError: j.genError || '', hint: j.hint || '', err: '', loaded: true }); }
+async function koDo(action, p, done) {
+  if (KO.busy) return; KO.busy = true; koDraw();
+  try {
+    const j = await koCall(action, p); koApply(j);
+    if (action === 'generate') KO.until = Date.now() + 12e4;
+    if (action === 'redraft' && p) delete KO.edit[p.id];
+    if (j.sendCode) toast(KO_ERR[j.sendCode] || KO_ERR.tebar); else if (j.code) toast(KO_ERR[j.code] || ''); else if (done) toast(done);
+  } catch (e) { const m = KO_ERR[e.message] || 'Gagal tersambung. Cek flow Konten di n8n.'; if (action === 'list') KO.err = m; else toast(m); KO.loaded = true; }
+  KO.busy = false; koDraw();
+}
+let koSyncing = false, koLast = 0;
+async function koSync(force) {
+  if (koSyncing || KO.busy || (!force && (view !== 'kon' || document.hidden))) return;
+  koSyncing = true; koLast = Date.now();
+  try {
+    const n = KO.items.length, j = await koCall('list'); if (KO.busy) return; koApply(j);
+    if (KO.until && (!j.generating || Date.now() > KO.until)) { KO.until = 0; if (KO.genError) toast(KO.genError); else if (j.items.length > n) toast('Draf baru siap dicek'); }
+    if (!/^(TEXTAREA|INPUT|SELECT)$/.test(document.activeElement.tagName)) koDraw();
+  } catch (e) {} finally { koSyncing = false; }
+}
+const koWhen = i => { const at = KO.at[i.id] ? Date.parse(KO.at[i.id]) : 0; if (at > Date.now() + 12e4) return at; const H = 36e5, d = new Date(Date.now() + 7 * H); d.setUTCHours(KO.cfg.hour, 0, 0, 0); let t = d.getTime() - 7 * H; if (t < Date.now() + 18e5) t += 24 * H; return t; };
+const koFmt = t => new Date(t).toLocaleString('id-ID', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jakarta' }) + ' WIB';
+function koDraw() {
+  const el = $('#kon'); if (!el || view !== 'kon') return;
+  const y = (el.querySelector('.pr-col') || {}).scrollTop || 0;
+  const of = k => KO.items.filter(i => k === 'draft' ? i.status === 'draft' || i.status === 'sending' : i.status === k);
+  const L = of(KO.tab), hrs = []; for (let h = 6; h <= 22; h++) hrs.push(h);
+  const card = i => i.status === 'draft' || i.status === 'sending' ? `<div class="ko-card"><div class="pr-row"><span class="pr-tag hot">${esc(i.topic || 'Draf')}</span><span class="pr-m">dibuat ${prAgo(i.createdAt)} lalu</span></div>
+      <textarea rows="5" data-ko-text="${esc(i.id)}" aria-label="Isi posting">${esc(KO.edit[i.id] != null ? KO.edit[i.id] : i.text)}</textarea>
+      <div class="pr-m" style="text-align:right"><span id="ko-c-${esc(i.id)}">${(KO.edit[i.id] != null ? KO.edit[i.id] : i.text).length}</span> / 500</div>
+      ${i.note ? `<div class="pr-warn">Perlu cek: ${esc(i.note)}</div>` : ''}
+      <div class="pr-row" style="margin:8px 0">${[['ulang', 'Buat ulang'], ['singkat', 'Lebih singkat'], ['santai', 'Lebih santai'], ['tajam', 'Pembuka menarik']].map(([v, l]) => `<button class="pr-chip" data-ko="re" data-id="${esc(i.id)}" data-v="${v}">${l}</button>`).join('')}</div>
+      <div class="pr-row" style="margin:8px 0"><label class="pr-m" for="ko-at-${esc(i.id)}">Tayang:</label><input type="datetime-local" id="ko-at-${esc(i.id)}" data-ko-at="${esc(i.id)}" value="${esc(KO.at[i.id] || '')}"><span class="pr-m">${KO.at[i.id] ? '' : 'kosong = ' + koFmt(koWhen(i))}</span></div>
+      <div class="pr-row"><button class="pr-go pr-sp" data-ko="ask" data-id="${esc(i.id)}" ${KO.busy ? 'disabled' : ''}>${KO.busy ? 'Memproses…' : 'Setujui dan jadwalkan'}</button><button class="pr-gh" data-ko="no" data-id="${esc(i.id)}">Tolak</button></div></div>`
+    : `<div class="ko-card"><div class="pr-row"><span class="pr-tag ${i.status === 'scheduled' ? 'hot' : ''}">${i.status === 'scheduled' ? 'Terjadwal ' + (i.scheduledAt ? koFmt(i.scheduledAt) : '') : 'Ditolak'}</span></div><p class="pr-body">${esc(i.text)}</p></div>`;
+  el.innerHTML = `<div class="pr-col"><div class="pr-row"><button class="pr-chip" data-nav="pros">‹ Prospek</button><h1 style="margin-left:6px">Konten</h1><span class="pr-sp"></span><button class="pr-chip on" data-ko="gen">${KO.generating || KO.until ? 'Membuat…' : 'Buat draf'}</button></div>
+    <div class="pr-m" style="margin:8px 0">${MODE === 'demo' ? 'Data contoh · ' : ''}1 draf otomatis tiap 06.00 WIB · Threads @dutaapps · ${KO.pending} menunggu</div>
+    <div class="pr-row" style="margin:6px 0 4px"><label class="pr-m" for="ko-hour">Jam tayang default</label><select id="ko-hour" class="ko-sel" data-ko-hour>${hrs.map(h => `<option value="${h}" ${h === KO.cfg.hour ? 'selected' : ''}>${String(h).padStart(2, '0')}.00 WIB</option>`).join('')}</select><button class="pr-chip ${KO.cfg.on ? 'on' : ''}" data-ko="auto">Draf otomatis: ${KO.cfg.on ? 'aktif' : 'mati'}</button></div>
+    ${KO.hint ? `<div class="pr-why">Masukan laporan mingguan: ${esc(KO.hint)}</div>` : ''}
+    <div class="pr-seg">${[['draft', 'Draf'], ['scheduled', 'Terjadwal'], ['rejected', 'Ditolak']].map(([k, l]) => `<button class="${KO.tab === k ? 'on' : ''}" data-ko="tab" data-v="${k}">${l} ${of(k).length}</button>`).join('')}</div>
+    ${KO.genError ? `<div class="pr-warn" style="margin:0 0 10px">${esc(KO.genError)}</div>` : ''}
+    ${KO.err ? `<div class="pr-empty">${esc(KO.err)}<br><button class="pr-chip" data-ko="reload">Coba lagi</button></div>` : !KO.loaded ? '<div class="pr-empty">Memuat…</div>' : L.length ? L.map(card).join('') : '<div class="pr-empty">Belum ada di sini.</div>'}</div>`;
+  const c = el.querySelector('.pr-col'); if (c) c.scrollTop = y;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-ko]'); if (!b) return;
+  const a = b.dataset.ko, v = b.dataset.v, id = b.dataset.id, i = KO.items.find(x => x.id === id), text = () => KO.edit[id] != null ? KO.edit[id] : i.text;
+  if (a === 'tab') { KO.tab = v; return koDraw(); }
+  if (a === 'reload') return koDo('list');
+  if (a === 'gen') return koDo('generate', {}, 'Membuat draf, muncul dalam 1 menit');
+  if (a === 'auto') return koDo('save', { cfg: { on: !KO.cfg.on } });
+  if (!i) return;
+  if (a === 're') return koDo('redraft', { id, mode: v, text: text() });
+  if (a === 'no') return koDo('reject', { id }, 'Draf ditolak');
+  if (a === 'ask') { const t = koWhen(i); return prSheet(`<h3 id="sh-t">Jadwalkan posting ini?</h3><p>Tayang ${koFmt(t)} di Threads @dutaapps. Posting ini publik.</p><div class="pr-q">${esc(text())}</div><button class="btn pri" data-ko="go" data-id="${esc(id)}">Ya, jadwalkan</button><button class="btn sec" data-act="upd-close">Batal</button>`); }
+  if (a === 'go') { closeSheet(); return koDo('send', { id, text: text(), at: KO.at[id] ? new Date(KO.at[id]).toISOString() : '' }).then(() => { const x = KO.items.find(y => y.id === id); if (x && x.status === 'scheduled') toast('Posting dijadwalkan'); }); }
+});
+document.addEventListener('input', e => {
+  const id = e.target.dataset.koText; if (id) { KO.edit[id] = e.target.value; const c = $('#ko-c-' + id); if (c) c.textContent = e.target.value.length; }
+  const at = e.target.dataset.koAt; if (at) KO.at[at] = e.target.value;
+});
+document.addEventListener('change', e => { if (e.target.dataset.koHour !== undefined) koDo('save', { cfg: { hour: +e.target.value } }, 'Jam tayang disimpan'); });
+setInterval(() => { if (Date.now() - koLast >= (KO.until || KO.generating ? 5000 : 30000)) koSync(); }, 1000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) koSync(); });
 
 /* Tarik ke bawah untuk muat ulang (khusus APK; browser sudah punya bawaannya) */
 (() => {
@@ -2521,7 +2621,7 @@ document.addEventListener('click', e => {
   if (b.dataset.ch) { CH = b.dataset.ch; src = 'all'; SRC_OPEN = false; return isWide() ? renderListKeep() : render(); }
   if (b.dataset.src) { LATE = false; src = b.dataset.src; SRC_OPEN = false; return isWide() ? renderListKeep() : render(); }
   if (b.dataset.per) { per = b.dataset.per; return isWide() ? renderDash() : render(); }
-  if (b.dataset.nav) { if (b.dataset.nav === 'qa') { view = 'qa'; return render(); } if (b.dataset.nav === 'pros') { view = 'pros'; render(); return prDo('list'); } if (isDesk() && b.dataset.nav !== 'dash') current = null; return go(b.dataset.nav === 'dash' ? 'dash' : 'list'); }
+  if (b.dataset.nav) { if (b.dataset.nav === 'qa') { view = 'qa'; return render(); } if (b.dataset.nav === 'pros') { view = 'pros'; render(); return prDo('list'); } if (b.dataset.nav === 'kon') { view = 'kon'; render(); return koDo('list'); } if (isDesk() && b.dataset.nav !== 'dash') current = null; return go(b.dataset.nav === 'dash' ? 'dash' : 'list'); }
   const a = b.dataset.act;
   if (a === 'g-in') gIn(); else if (a === 'sim-new') simNew(); else if (a === 'sim-again') simAgain(); else if (a === 'solve') solve();
   else if (a === 'send') reply($('#reply').value);
@@ -2574,7 +2674,7 @@ setTimeout(bgStart, 1500);
 // Tombol Back Android (Capacitor): kembali ke daftar dulu, baru keluar app.
 (function () {
   const A = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App; if (!A) return;
-  A.addListener('backButton', () => { if ($('#ovl').classList.contains('show')) return closeSheet(); if (SELM && view === 'list') { SELM = false; return selRedraw(); } if (view === 'pros' && (PR.sel || PR.panel) && !isWide()) { PR.sel = null; PR.panel = false; prDraw(); } else if (view === 'dash' || view === 'pros' || view === 'qa' || (view === 'detail' && !isWide())) go('list'); else if (A.exitApp) A.exitApp(); });
+  A.addListener('backButton', () => { if ($('#ovl').classList.contains('show')) return closeSheet(); if (SELM && view === 'list') { SELM = false; return selRedraw(); } if (view === 'pros' && (PR.sel || PR.panel) && !isWide()) { PR.sel = null; PR.panel = false; prDraw(); } else if (view === 'dash' || view === 'pros' || view === 'kon' || view === 'qa' || (view === 'detail' && !isWide())) go('list'); else if (A.exitApp) A.exitApp(); });
 })();
 if (MODE === 'demo') { S = load() || seed(); view = 'list'; render(); }
 else if (MODE === 'live') bootLive();
