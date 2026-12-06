@@ -824,6 +824,26 @@ body.rszing,body.rszing *{cursor:col-resize!important;user-select:none!important
 .sic.br-yt svg{width:100%;height:100%}
 .srcw .src.solo{background:transparent;border:0;padding:0;box-shadow:none}
 .srcw .src.solo .sic{width:22px;height:22px}
+/* Audit QA */
+#qa{position:fixed;inset:0 0 calc(80px + env(safe-area-inset-bottom)) 0;z-index:5;background:var(--bg);display:none;overflow-y:auto;color:#151515}
+#qa.show{display:block}
+.app.desk #qa{inset:0 0 0 84px}
+.qa-w{max-width:960px;margin:0 auto;padding:20px 18px 40px;display:flex;flex-direction:column;gap:14px}
+.qa-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.qa-h h1{margin:0;font-size:22px}.qa-h small{display:block;color:var(--mu);margin-top:2px;font-size:13px}
+.qa-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.qa-c{background:var(--cd);border-radius:18px;padding:14px 16px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.qa-c small{color:var(--mu);font-size:12px}.qa-c b{display:block;font-size:28px;margin-top:4px}
+.qa-c h2{margin:0 0 8px;font-size:15px}
+.qa-hero{background:#151515;color:#fff}.qa-hero small{color:#bbb}.qa-hero b{color:#B8F23A}
+.qa-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 4px;min-height:44px;border-top:1px solid var(--ln);cursor:pointer;background:none;border-left:0;border-right:0;border-bottom:0;width:100%;text-align:left;font:inherit;color:inherit}
+.qa-row:first-of-type{border-top:0}
+.qa-pill{padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
+.qa-ok{background:#DCFCE7;color:#14532D}.qa-mid{background:#FEF3C7;color:#92400E}.qa-bad{background:#FEE2E2;color:#7F1D1D}
+.qa-sg{background:#F5F6F4;border-radius:12px;padding:12px;font-size:14px;line-height:1.5;margin-top:8px;white-space:pre-wrap}
+.qa-btn{min-height:44px;padding:0 16px;border-radius:12px;border:0;background:#151515;color:#B8F23A;font:700 14px inherit;cursor:pointer}
+.qa-btn.o{background:#fff;color:#151515;border:1px solid var(--ln)}
+.qa-ul{margin:0;padding-left:18px;font-size:14px;line-height:1.6}
 /* Prospek */
 #pros{position:fixed;inset:0 0 calc(80px + env(safe-area-inset-bottom)) 0;z-index:5;background:#fff;display:none;overflow:hidden;color:#151515}
 #pros.show{display:flex}
@@ -915,6 +935,7 @@ body.rszing,body.rszing *{cursor:col-resize!important;user-select:none!important
     <div class="logo" aria-hidden="true"><span class="cmt"><i class="tl t1"></i><i class="tl t2"></i><i class="tl t3"></i><i class="sp s1"></i><i class="sp s2"></i><i class="sp s3"></i><img src="comet.png" alt=""></span></div>
     <button class="rb" data-nav="list" title="Inbox" aria-label="Inbox"><svg class="i" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/></svg><span>Inbox</span></button>
     <button class="rb" data-nav="dash" title="Dashboard" aria-label="Dashboard"><svg class="i" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 16v-5M12 16V8M17 16v-3"/></svg><span>Dashboard</span></button>
+    <button class="rb" data-nav="qa" title="Audit QA" aria-label="Audit QA"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><span>Audit QA</span></button>
     <button class="rb" data-nav="pros" title="Prospek" aria-label="Prospek"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg><span>Prospek</span></button>
     <button class="rb" data-act="soon" data-what="Halaman Agen" title="Agen" aria-label="Agen"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6"/></svg><span>Agen</span></button>
     <button class="rb" data-act="conn" title="Penghubung Shopee" aria-label="Penghubung Shopee"><svg class="i" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span>Penghubung</span></button>
@@ -928,6 +949,7 @@ body.rszing,body.rszing *{cursor:col-resize!important;user-select:none!important
   <nav class="nav" id="nav" aria-label="Navigasi utama">
     <button data-nav="list"><svg class="i" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/></svg>Inbox</button>
     <button data-nav="dash"><svg class="i" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 16v-5M12 16V8M17 16v-3"/></svg>Dashboard</button>
+    <button data-nav="qa"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Audit QA</button>
     <button data-nav="pros"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>Prospek</button>
     <button data-act="menu"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Pengaturan</button>
   </nav>
@@ -935,6 +957,7 @@ body.rszing,body.rszing *{cursor:col-resize!important;user-select:none!important
   <div class="rsz" id="rsz" role="separator" aria-orientation="vertical" aria-label="Geser untuk mengubah lebar daftar chat" tabindex="0" title="Geser untuk mengubah lebar · klik dua kali untuk ukuran awal"></div>
   <div class="pane" id="pane"></div>
   <section id="pros" aria-label="Prospek"></section>
+  <section id="qa" aria-label="Audit QA"></section>
   <div id="selbar" role="region" aria-label="Aksi tiket terpilih"></div>
   <div class="ovl" id="ovl"><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t"></div></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1854,6 +1877,7 @@ function renderDetail() {
     <div class="mrow">${srcPill(t.app)}<label class="catsel"><svg class="f" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4m0 0h11l-2 4 2 4H5"/></svg><select data-catsel aria-label="Kategori komplain">${opts}</select></label><span class="hint">${t.manual ? 'diubah manual' : 'dikenali otomatis'}</span></div>
     ${info}${postBox}
     ${custHtml(t)}
+    ${qaCardHtml(t)}
     </aside></div>`;
   const th = $('#thread'); th.scrollTop = th.scrollHeight;
   if (t.draft && t.draftUsed === t.draft) t.draftUsed = '';
@@ -2125,17 +2149,18 @@ function detailVisible() { return isWide() ? (view !== 'dash' && !!current && !!
 function render() {
   const full = view === 'login' || view === 'boot';
   $('#pros').classList.toggle('show', view === 'pros');
+  $('#qa').classList.toggle('show', view === 'qa');
   const w = !full && window.matchMedia('(min-width:768px)').matches;
   $('#app').classList.toggle('wide', w);
   $('#app').classList.toggle('lgm', full);
   $('#app').classList.toggle('desk', w && window.matchMedia('(min-width:1100px)').matches);
-  $('#app').classList.toggle('gm', w && window.matchMedia('(min-width:1100px)').matches && (view === 'dash' || view === 'pros' || !detailVisible()));
+  $('#app').classList.toggle('gm', w && window.matchMedia('(min-width:1100px)').matches && (view === 'dash' || view === 'pros' || view === 'qa' || !detailVisible()));
   $('#nav').style.display = (full || (!w && view === 'detail')) ? 'none' : 'flex';
   document.querySelectorAll('#nav button,#rail [data-nav]').forEach(b => b.removeAttribute('aria-current'));
-  if (!full) document.querySelectorAll(`#nav [data-nav="${view === 'dash' || view === 'pros' ? view : 'list'}"],#rail [data-nav="${view === 'dash' || view === 'pros' ? view : 'list'}"]`).forEach(b => b.setAttribute('aria-current', 'page'));
+  if (!full) document.querySelectorAll(`#nav [data-nav="${['dash', 'pros', 'qa'].includes(view) ? view : 'list'}"],#rail [data-nav="${['dash', 'pros', 'qa'].includes(view) ? view : 'list'}"]`).forEach(b => b.setAttribute('aria-current', 'page'));
   document.querySelectorAll('#nav [data-nav="list"],#rail [data-nav="list"]').forEach(b => b.classList.toggle('wt', !full && anyWait()));
   $('#rail-ava').textContent = initials(); refreshBell();
-  $('#nfab').style.display = full || view === 'pros' || view === 'dash' ? 'none' : '';
+  $('#nfab').style.display = full || view === 'pros' || view === 'dash' || view === 'qa' ? 'none' : '';
   $('#app').classList.toggle('dt', !full && !w && view === 'detail');
   $('#app').classList.toggle('dv', !full && w && view !== 'dash' && !!current && !!find(current));
   applyLW(); setTitle();
@@ -2143,6 +2168,7 @@ function render() {
   if (view === 'login') return renderLogin();
   if (view === 'boot') return renderBoot('Menyambung ke server…', false);
   if (view === 'pros') return prDraw();
+  if (view === 'qa') return qaDraw();
   if (w) { renderListKeep(); if (view === 'dash') renderDash(); else if (!gridMode()) renderDetail(); return; }
   if (view === 'list') renderList(); else if (view === 'dash') renderDash(); else renderDetail();
 }
@@ -2495,7 +2521,7 @@ document.addEventListener('click', e => {
   if (b.dataset.ch) { CH = b.dataset.ch; src = 'all'; SRC_OPEN = false; return isWide() ? renderListKeep() : render(); }
   if (b.dataset.src) { LATE = false; src = b.dataset.src; SRC_OPEN = false; return isWide() ? renderListKeep() : render(); }
   if (b.dataset.per) { per = b.dataset.per; return isWide() ? renderDash() : render(); }
-  if (b.dataset.nav) { if (b.dataset.nav === 'pros') { view = 'pros'; render(); return prDo('list'); } if (isDesk() && b.dataset.nav !== 'dash') current = null; return go(b.dataset.nav === 'dash' ? 'dash' : 'list'); }
+  if (b.dataset.nav) { if (b.dataset.nav === 'qa') { view = 'qa'; return render(); } if (b.dataset.nav === 'pros') { view = 'pros'; render(); return prDo('list'); } if (isDesk() && b.dataset.nav !== 'dash') current = null; return go(b.dataset.nav === 'dash' ? 'dash' : 'list'); }
   const a = b.dataset.act;
   if (a === 'g-in') gIn(); else if (a === 'sim-new') simNew(); else if (a === 'sim-again') simAgain(); else if (a === 'solve') solve();
   else if (a === 'send') reply($('#reply').value);
@@ -2548,12 +2574,73 @@ setTimeout(bgStart, 1500);
 // Tombol Back Android (Capacitor): kembali ke daftar dulu, baru keluar app.
 (function () {
   const A = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App; if (!A) return;
-  A.addListener('backButton', () => { if ($('#ovl').classList.contains('show')) return closeSheet(); if (SELM && view === 'list') { SELM = false; return selRedraw(); } if (view === 'pros' && (PR.sel || PR.panel) && !isWide()) { PR.sel = null; PR.panel = false; prDraw(); } else if (view === 'dash' || view === 'pros' || (view === 'detail' && !isWide())) go('list'); else if (A.exitApp) A.exitApp(); });
+  A.addListener('backButton', () => { if ($('#ovl').classList.contains('show')) return closeSheet(); if (SELM && view === 'list') { SELM = false; return selRedraw(); } if (view === 'pros' && (PR.sel || PR.panel) && !isWide()) { PR.sel = null; PR.panel = false; prDraw(); } else if (view === 'dash' || view === 'pros' || view === 'qa' || (view === 'detail' && !isWide())) go('list'); else if (A.exitApp) A.exitApp(); });
 })();
 if (MODE === 'demo') { S = load() || seed(); view = 'list'; render(); }
 else if (MODE === 'live') bootLive();
 else { view = 'login'; render(); }
 tick();
+
+/* ======================= AUDIT QA (agen QA Nebula AI, data dari Supabase comet_qa_*) ======================= */
+let QA = { data: null, at: 0, busy: false, err: '' };
+function qaCls(sc) { return sc >= 4 ? 'qa-ok' : sc === 3 ? 'qa-mid' : 'qa-bad'; }
+function qaVerd(v) { return v === 'baik' ? 'Baik' : v === 'gagal' ? 'Gagal' : 'Perlu perbaikan'; }
+function qaIssues(r) { try { const a = JSON.parse(r.issues || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+function qaIssueTxt(i) { return typeof i === 'string' ? i : (i && (i.jenis || i.penjelasan) ? [i.jenis, i.penjelasan].filter(Boolean).join(': ') : ''); }
+async function qaLoad(force) {
+  if (MODE !== 'live' || !CFG || !CFG.key) return;
+  if (QA.busy || (!force && Date.now() - QA.at < (QA.data ? 60000 : 15000))) return;
+  QA.busy = true;
+  try {
+    const r = await fetch(SB_URL + '/rest/v1/rpc/comet_qa', { method: 'POST', headers: { apikey: SB_ANON, Authorization: 'Bearer ' + SB_ANON, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_key: CFG.key }) });
+    const j = r.ok ? await r.json() : null;
+    if (j && j.ok) { QA.data = j; QA.at = Date.now(); QA.err = ''; } else QA.err = 'Data audit belum bisa dimuat.';
+  } catch (e) { QA.err = 'Tidak tersambung ke server.'; }
+  if (!QA.data || QA.err) QA.at = Date.now();
+  QA.busy = false;
+  if (view === 'qa') qaDraw();
+  const el = $('#qacard'); if (el && current && find(current)) el.outerHTML = qaCardHtml(find(current));
+}
+function qaFor(id) { return QA.data ? (QA.data.reports || []).find(r => r.ticket_id === id) : null; }
+function qaDraw() {
+  const el = $('#qa'); if (!el) return;
+  qaLoad(false);
+  if (MODE !== 'live') { el.innerHTML = '<div class="qa-w"><div class="qa-c"><h2>Audit QA</h2><div class="hint">Tersedia di mode live setelah masuk.</div></div></div>'; return; }
+  const d = QA.data;
+  if (!d) { el.innerHTML = `<div class="qa-w"><div class="qa-h"><div><h1>Audit QA</h1><small>Nebula AI</small></div></div><div class="qa-c"><div class="hint">${esc(QA.err || 'Memuat hasil audit…')}</div></div></div>`; return; }
+  const S = (d.summaries || [])[0], R = d.reports || [];
+  const dayKey = S ? S.report_date : '';
+  const day = R.filter(r => String(r.audited_at).slice(0, 10) === dayKey || !dayKey);
+  const need = R.filter(r => r.needs_human).length;
+  const low = R.filter(r => r.score <= 3).length;
+  const top = S ? (() => { try { return JSON.parse(S.top_issues || '[]'); } catch (e) { return []; } })() : [];
+  const kb = R.map(r => r.kb_gap).filter(Boolean).slice(0, 5);
+  el.innerHTML = `<div class="qa-w">
+    <div class="qa-h"><div><h1>Audit QA</h1><small>Nebula AI${S ? ' · ' + esc(S.report_date) : ''}</small></div><button class="qa-btn o" type="button" data-qa="refresh">Muat ulang</button></div>
+    ${S ? `<div class="qa-k"><div class="qa-c qa-hero"><small>Rata-rata skor</small><b>${esc(String(S.avg_score).replace('.', ','))}<span style="font-size:14px;color:#bbb"> / 5</span></b></div>
+      <div class="qa-c"><small>Diaudit</small><b>${S.total_audited}</b></div><div class="qa-c"><small>Skor 3 ke bawah</small><b>${low}</b></div><div class="qa-c"><small>Perlu tim manusia</small><b>${need}</b></div></div>
+      <div class="qa-c"><h2>Masalah teratas</h2><ol class="qa-ul">${top.map(i => `<li>${esc(qaIssueTxt(i))}</li>`).join('') || '<li>Belum ada.</li>'}</ol></div>
+      <div class="qa-c"><h2>Saran perbaikan untuk Nebula AI</h2><div class="qa-sg" id="qa-imp">${esc(S.improvements || '')}</div><div style="margin-top:10px"><button class="qa-btn" type="button" data-qa="copy">Salin saran</button></div>${kb.length ? `<h2 style="margin-top:14px">Celah knowledge base</h2><ul class="qa-ul">${kb.map(k => `<li>${esc(k)}</li>`).join('')}</ul>` : ''}</div>` : '<div class="qa-c"><div class="hint">Belum ada ringkasan harian. Agen QA berjalan tiap pagi jam 06.00 WIB.</div></div>'}
+    <div class="qa-c"><h2>Percakapan diaudit</h2>${R.slice(0, 40).map(r => `<button class="qa-row" type="button" data-qa="open" data-id="${esc(r.ticket_id)}"><span><b style="display:inline;font-size:14px">${esc(r.ticket_id)}</b><br><small>${esc(r.source_app || '')} · ${esc(String(r.audited_at).slice(0, 10))}</small></span><span class="qa-pill ${qaCls(r.score)}">${r.score} · ${qaVerd(r.verdict)}</span></button>`).join('') || '<div class="hint">Belum ada.</div>'}</div></div>`;
+}
+function qaInner(t) {
+  const r = qaFor(t.id); if (!r) return '';
+  const is = qaIssues(r).map(qaIssueTxt).filter(Boolean);
+  return `<span class="stt">Audit QA Nebula AI</span><div class="qa-c" style="box-shadow:none;border:1px solid var(--ln)"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="qa-pill ${qaCls(r.score)}">${r.score} / 5 · ${qaVerd(r.verdict)}</span>${r.needs_human ? '<span class="hint">Perlu tim manusia</span>' : ''}</div>${is.length ? `<ul class="qa-ul" style="margin-top:8px">${is.map(i => `<li>${esc(i)}</li>`).join('')}</ul>` : ''}${r.suggestion ? `<div class="qa-sg">${esc(r.suggestion)}</div><div style="margin-top:8px"><button class="qa-btn o" type="button" data-qa="copy-one" data-id="${esc(r.ticket_id)}">Salin saran</button></div>` : ''}</div>`;
+}
+function qaCardHtml(t) { if (MODE === 'live') qaLoad(false); return `<div id="qacard">${qaInner(t)}</div>`; }
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-qa]'); if (!b) return;
+  const a = b.dataset.qa;
+  if (a === 'refresh') { QA.at = 0; return qaLoad(true); }
+  if (a === 'open') { current = b.dataset.id; return find(current) ? go('detail', current) : toast('Tiket sudah diarsipkan, tidak ada di daftar'); }
+  let txt = '';
+  if (a === 'copy') txt = ((QA.data && QA.data.summaries[0]) || {}).improvements || '';
+  if (a === 'copy-one') { const r = qaFor(b.dataset.id); txt = r ? r.suggestion || '' : ''; }
+  if (!txt) return;
+  try { await navigator.clipboard.writeText(txt); toast('Saran disalin'); } catch (er) { toast('Tidak bisa menyalin, salin manual'); }
+});
+
 </script>
 </body>
 </html>
