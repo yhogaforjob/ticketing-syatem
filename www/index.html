@@ -867,7 +867,7 @@ body.rszing,body.rszing *{cursor:col-resize!important;user-select:none!important
 .pr-m{color:var(--mu);font-size:12.5px}
 .pr-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.pr-sp{flex:1}
 .pr-seg{display:flex;gap:4px;background:#f2f2ee;border-radius:99px;padding:4px;margin:12px 0}
-.pr-seg button{flex:1;border-radius:99px;padding:8px;font-weight:700;font-size:12.5px}
+.pr-seg button{flex:1;border-radius:99px;padding:8px 4px;font-weight:700;font-size:12px;white-space:nowrap}
 .pr-seg button.on,.pr-chip.on{background:#111;color:#fff}
 .pr-chip{background:#f1f1ed;border-radius:99px;padding:6px 11px;font-size:12px;font-weight:700}
 .pr-tag{background:#f1f1ed;border-radius:99px;padding:3px 9px;font-size:11.5px;font-weight:700}
@@ -2346,6 +2346,8 @@ async function prDo(action, p, done) {
   PR.busy = false; prDraw();
 }
 const prAgo = t => { const m = Math.max(1, Math.round((Date.now() - t) / 6e4)); return m < 60 ? m + ' mnt' : m < 1440 ? Math.round(m / 60) + ' jam' : Math.round(m / 1440) + ' hr'; };
+const prDue = i => i.status === 'sent' && Date.now() - (i.sentAt || i.foundAt || 0) >= 172800000;
+const prKind = i => i.kind === 'competitor' ? 'Pesaing' : i.kind === 'popular' ? 'Exposure' : 'Calon pembeli';
 const prHot = i => i.status === 'new' && i.kind === 'buyer' && +i.score >= 5;
 const prColor = u => ['#e0f9a8', '#ffe3a3', '#d9e8ff', '#ffd9e0', '#e6dcff', '#cdeee4'][[...String(u)].reduce((a, c) => a + c.charCodeAt(0), 0) % 6];
 const prLinkOk = i => /^https:\/\/(www\.)?threads\.(net|com)\//.test(i.permalink || '');
@@ -2398,19 +2400,20 @@ function prDraw() {
   const el = $('#pros'); if (!el || view !== 'pros') return;
   const w = window.innerWidth, three = w >= 1100, two = w >= 768;
   const ys = [...el.querySelectorAll('.pr-col')].map(c => c.scrollTop);
-  const of = k => PR.items.filter(i => k === 'new' ? i.status === 'new' || i.status === 'sending' : i.status === k);
+  const cmpOn = i => !PR.cmp || i.kind === 'competitor';
+  const of = k => PR.items.filter(i => cmpOn(i) && (k === 'new' ? i.status === 'new' || i.status === 'sending' : k === 'follow' ? prDue(i) : i.status === k));
   const L = of(PR.tab).sort(PR.tab === 'new' ? prSort : (a, b) => (b.sentAt || b.foundAt || 0) - (a.sentAt || a.foundAt || 0));
   let sel = L.find(i => i.id === PR.sel); if (!sel && two) { sel = L[0]; PR.sel = sel ? sel.id : null; }
   const par = PR.panel && !three;
-  const list = `<div class="pr-row"><h1>Prospek</h1><span class="pr-sp"></span>${three ? '' : '<button class="pr-chip" data-pr="panel">Atur</button>'}<button class="pr-chip" data-nav="kon">Konten</button><button class="pr-chip on" data-pr="scan">${PR.scanning || PR.until ? 'Mencari…' : 'Cari sekarang'}</button></div>
+  const list = `<div class="pr-row"><h1>Prospek</h1><span class="pr-sp"></span>${three ? '' : '<button class="pr-chip" data-pr="panel">Atur</button>'}<button class="pr-chip ${PR.cmp ? 'on' : ''}" data-pr="cmp">Pesaing</button><button class="pr-chip" data-nav="kon">Konten</button><button class="pr-chip on" data-pr="scan">${PR.scanning || PR.until ? 'Mencari…' : 'Cari sekarang'}</button></div>
     <div class="pr-m">${MODE === 'demo' ? 'Data contoh · ' : ''}Terkirim hari ini ${PR.sentToday}/${PR.params ? PR.params.limit : '-'} · paling layak di atas</div>
-    <div class="pr-seg">${[['new', 'Baru'], ['sent', 'Terkirim'], ['ignored', 'Diabaikan']].map(([k, l]) => `<button class="${PR.tab === k ? 'on' : ''}" data-pr="tab" data-v="${k}">${l} ${of(k).length}</button>`).join('')}</div>
+    <div class="pr-seg">${[['new', 'Baru'], ['sent', 'Terkirim'], ['follow', 'Tindak lanjut'], ['ignored', 'Diabaikan']].map(([k, l]) => `<button class="${PR.tab === k ? 'on' : ''}" data-pr="tab" data-v="${k}">${l} ${of(k).length}</button>`).join('')}</div>
     ${PR.scanError ? `<div class="pr-warn" style="margin:0 0 10px">${esc(PR.scanError)}</div>` : ''}
     ${PR.err ? `<div class="pr-empty">${esc(PR.err)}<br><button class="pr-chip" data-pr="reload">Coba lagi</button></div>` : !PR.loaded ? '<div class="pr-empty">Memuat…</div>' : L.length ? L.map(i => `<div class="pr-card ${i.id === PR.sel ? 'sel' : ''} ${prHot(i) ? 'hotc' : ''}" role="button" tabindex="0" data-pr="open" data-v="${esc(i.id)}">
       <div class="pr-hd"><span class="pr-av" style="background:${prColor(i.user)}" aria-hidden="true">${esc((i.user || '?')[0].toUpperCase())}</span><span class="pr-who"><b>@${esc(i.user)}</b><small>${i.postedAt ? prAgo(i.postedAt) + ' lalu' : ''}${i.business ? ' · ' + esc(i.business) : ''}</small></span>${prHot(i) ? '<span class="pr-tag hot">🔥 Paling layak</span>' : ''}</div>
       <p class="pr-body">${esc(i.text)}</p>${prMedia(i)}
       ${i.reason ? `<div class="pr-why">AI: ${esc(i.reason)}</div>` : ''}
-      <div class="pr-ft"><span class="pr-tag hot">Skor ${+i.score}</span>${i.status === 'new' ? `<span class="pr-tag ${prLeft(i) <= 4 ? 'late' : ''}">sisa ${prLeft(i)} jam</span>` : ''}<span class="pr-tag">${i.kind === 'popular' ? 'Exposure' : 'Calon pembeli'}</span>
+      <div class="pr-ft"><span class="pr-tag hot">Skor ${+i.score}</span>${i.status === 'new' ? `<span class="pr-tag ${prLeft(i) <= 4 ? 'late' : ''}">sisa ${prLeft(i)} jam</span>` : ''}<span class="pr-tag">${prKind(i)}</span>
       ${prLinkOk(i) ? `<a class="pr-ext" data-pr="ext" href="${esc(i.permalink)}" target="_blank" rel="noopener noreferrer">Buka di Threads ↗</a>` : ''}${i.status === 'new' ? `<button class="pr-x" data-pr="qig" data-v="${esc(i.id)}" aria-label="Abaikan @${esc(i.user)}">✕ Abaikan</button>` : ''}</div></div>`).join('') : '<div class="pr-empty">Belum ada prospek di sini.</div>'}`;
   const back = k => `<button class="pr-chip" data-pr="${k}" style="margin-bottom:12px">‹ Kembali</button>`;
   if (par) el.innerHTML = `<div class="pr-col pr-list">${back('panel')}${prParams()}</div>`;
@@ -2424,7 +2427,7 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-pr]'); if (!b) return;
   if (b.dataset.pr === 'ext') return;
   const a = b.dataset.pr, v = b.dataset.v, i = PR.items.find(x => x.id === PR.sel), text = () => PR.edit[i.id] != null ? PR.edit[i.id] : i.draft;
-  if (a === 'tab') { PR.tab = v; PR.sel = null; } else if (a === 'open') PR.sel = v; else if (a === 'back') PR.sel = null; else if (a === 'panel') PR.panel = !PR.panel;
+  if (a === 'tab') { PR.tab = v; PR.sel = null; } else if (a === 'cmp') { PR.cmp = !PR.cmp; PR.sel = null; } else if (a === 'open') PR.sel = v; else if (a === 'back') PR.sel = null; else if (a === 'panel') PR.panel = !PR.panel;
   else if (a === 'par') { const k = b.dataset.k, P = PR.params, val = /^(maxAge|minScore|limit)$/.test(k) ? +v : v;
     PR.dirty = true; if (Array.isArray(P[k])) { if (!P[k].includes(val)) P[k] = P[k].concat(val); else if (P[k].length > 1) P[k] = P[k].filter(x => x !== val); } else P[k] = val; }
   else if (a === 'save') { PR.panel = false; return prDo('save', { params: PR.params }, 'Parameter disimpan'); }
