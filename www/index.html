@@ -830,15 +830,35 @@ body.rszing,body.rszing *{cursor:col-resize!important;user-select:none!important
 .app.desk #mon{inset:0 0 0 84px}
 @media (min-width:1100px){.app.desk #mon{inset:8px 8px 8px 64px;border-radius:22px}}
 #mon .db{overflow:visible;padding-bottom:28px;width:100%}
-#mon .db-k{grid-template-columns:repeat(6,minmax(0,1fr))}
-#mon .db-2{grid-template-columns:minmax(0,4fr) minmax(0,1fr)}
-.mn-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:10px}
-.mn-lg{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0}.mn-lg i{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
-.mn-p{padding:2px 8px;border-radius:99px;font-size:11px;font-weight:700;white-space:nowrap;background:#e3efc8;color:#2e4a3c}
-.mn-p.w{background:#fef3c7;color:#92400e}
-.mn-note{background:#fef3c7;color:#92400e;border-radius:12px;padding:11px 14px;font-size:12.5px;font-weight:700;margin-top:14px}
-#mon small{color:#777;font-size:12px}
-@media (max-width:1099px){#mon .db{padding-bottom:20px}#mon .db-k{grid-template-columns:1fr 1fr}#mon .db-2,.mn-3{grid-template-columns:minmax(0,1fr)}}
+#mon h1{font-size:26px}#mon h1 small{display:block;font-size:12px;font-weight:500;color:#666;margin-top:2px}
+#mon h2{margin:0;font-size:14px}
+.mn-v{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+.mn-v .db-c{border-radius:18px;padding:18px 20px}
+.mn-row{display:flex;gap:14px;flex-wrap:wrap;align-items:stretch}
+.mn-a{flex:3 1 520px}.mn-b{flex:2 1 360px}.mn-g{flex:3 1 640px}.mn-t{flex:1 1 300px}
+.mn-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.mn-ok{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.mn-st{display:flex;gap:12px;align-items:center;flex:0 1 340px}.mn-st b{display:block;font-size:18px}
+.mn-st>i{width:44px;height:44px;border-radius:14px;background:#b7f23c;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:22px;flex:none}
+.mn-ok.w .mn-st>i{background:#fcd34d}
+.mn-ms{display:flex;gap:24px;flex:1 1 420px}
+.mn-m{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.mn-m>b{font-size:20px}
+.mn-m>i,.mn-q>i,.mn-bar>i{display:block;height:7px;border-radius:99px;background:#ededE8}
+.mn-m>i>i,.mn-q>i>i,.mn-bar>i>i{display:block;height:100%;min-width:6px;border-radius:99px;background:#3f7d3a}
+.mn-m.w>i>i,.mn-q.w>i>i{background:#c2410c}
+.mn-big{display:flex;align-items:baseline;gap:10px;margin:4px 0 10px}.mn-big>b{font-size:38px}
+.mn-split{display:flex;gap:3px;height:12px;margin-bottom:10px}.mn-split i{border-radius:99px;min-width:4px}
+.mn-f{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #eee;font-size:14px}
+.mn-f>i{width:10px;height:10px;border-radius:3px;flex:none}.mn-f>div{flex:1;min-width:0}.mn-f div b,.mn-f div span{display:block}.mn-f>span{width:36px;text-align:right}
+.mn-bar{display:flex;align-items:center;gap:10px;font-size:13px;padding:5px 0}.mn-bar>span{width:140px;flex:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mn-bar>i{flex:1}.mn-bar>i>i{background:#c2410c}.mn-bar>b{width:44px;text-align:right}
+.mn-lg{display:flex;flex-wrap:wrap;gap:12px}.mn-lg i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:5px}
+.mn-read{background:#f1f1ec;border-radius:10px;padding:8px 12px;font-size:12px;font-weight:700;margin:8px 0}
+.mn-ch{position:relative}.mn-ch button{position:absolute;top:0;bottom:0;border:0;padding:0;border-radius:8px;background:transparent;cursor:pointer}.mn-ch button[aria-pressed=true]{background:rgba(17,17,17,.05)}
+.mn-tip{display:flex;gap:10px;padding:11px 0;border-top:1px solid #eee;margin-top:8px;font-size:13px}.mn-tip+.mn-tip{margin-top:0}
+.mn-tip>i{width:22px;height:22px;border-radius:50%;background:#111;color:#b7f23c;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800;flex:none}.mn-tip b,.mn-tip span{display:block}.mn-tip span{line-height:1.5}
+.mn-qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 28px;margin:12px 0 0}
+.mn-q>div{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:5px}
+@media (max-width:1099px){#mon .db{padding-bottom:20px}.mn-v .db-c{padding:16px 14px}.mn-a,.mn-b,.mn-g,.mn-t{flex-basis:100%}.mn-st{flex-basis:100%}.mn-ms{flex-basis:100%;gap:12px}.mn-bar>span{width:116px}}
 #qa{position:fixed;inset:0 0 calc(80px + env(safe-area-inset-bottom)) 0;z-index:5;background:var(--bg);display:none;overflow-y:auto;color:#151515}
 #qa.show{display:block}
 .app.desk #qa{inset:0 0 0 84px}
@@ -2764,12 +2784,11 @@ document.addEventListener('click', async e => {
 
 
 /* ======================= MONITOR (token AI dan hit n8n, Supabase comet_monitor) ======================= */
-let MN = { data: null, at: 0, busy: false, err: '', range: 'week' };
+let MN = { data: null, at: 0, busy: false, err: '', range: 'today' };
 const MN_W = { chat: 'Live chat (duta apps all in)', screening: 'Screening (Comet Prospek)', konten: 'Konten + laporan' };
 const MN_F = [['chat', 'Live chat', '#b7f23c'], ['screening', 'Screening', '#2E4A3C'], ['konten', 'Konten + laporan', '#7c5cff'], ['lain', 'Lainnya', '#b5b5b0']];
 const MN_E = { 'Webhook Agen1': 'tiket-agen (app Comet)', 'Webhook Pelanggan1': 'chat Nuvera', 'Webhook Chat Duta Kasir1': 'chat Duta Kasir', 'Webhook Tiket': 'tiket Nuvera', 'Webhook Tiket Duta Kasir1': 'tiket Duta Kasir', 'Webhook Daftar': 'daftar Nuvera', 'Webhook Daftar Duta Kasir1': 'daftar Duta Kasir', 'Webhook Reset PIN': 'reset PIN Nuvera', 'Webhook Reset PIN Duta Kasir1': 'reset PIN Duta Kasir', 'Webhook Tebar': 'Tebar (DM dan komentar)' };
 function mnN(n) { n = Number(n) || 0; return n >= 1e6 ? (n / 1e6).toFixed(1).replace('.', ',') + ' jt' : n >= 10000 ? Math.round(n / 1000) + ' rb' : n.toLocaleString('id-ID'); }
-function mnDiff(a, b, vs) { if (!b) return 'belum ada pembanding'; const p = Math.round((a - b) / b * 100); return (p > 0 ? 'naik ' : p < 0 ? 'turun ' : 'tetap ') + Math.abs(p) + '% vs ' + vs; }
 function mnTok(d) { return MN_F.reduce((a, f) => a + (Number(d[f[0]]) || 0), 0); }
 async function monLoad(force) {
   if (MODE !== 'live' || !CFG || !CFG.key) return;
@@ -2784,61 +2803,94 @@ async function monLoad(force) {
   if (view === 'mon') monDraw();
 }
 setInterval(() => { if (view === 'mon' && !document.hidden) monLoad(false); }, 60000);
-function mnChart(pts, W) {
-  const H = W < 560 ? 240 : 300, L = W < 560 ? 40 : 54, R = W < 560 ? 36 : 46, T = 22, B = 28, ph = H - T - B, step = (W - L - R) / Math.max(pts.length, 1);
-  const nice = v => { const m = Math.pow(10, Math.floor(Math.log10(Math.max(v, 4)))); return Math.ceil(Math.max(v, 4) / m / 4) * 4 * m; };
-  const tm = nice(Math.max(...pts.map(p => mnTok(p)))), hm = nice(Math.max(...pts.map(p => p.hits)) * 1.1), bw = Math.min(44, step * .6);
-  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Token AI dan hit n8n" style="display:block">`;
-  for (let i = 0; i < 5; i++) { const y = T + ph * i / 4; s += `<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" stroke="#E8EAE6"/><text x="${L - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#5E635B">${mnN(tm * (4 - i) / 4)}</text><text x="${W - R + 8}" y="${y + 4}" font-size="11" fill="#C2410C">${mnN(hm * (4 - i) / 4)}</text>`; }
-  const xy = [];
+function mnChart(pts, W, pick) {
+  const m = W < 560, H = m ? 220 : 262, L = m ? 34 : 46, R = m ? 30 : 40, T = 14, B = 24, ph = H - T - B, step = (W - L - R) / Math.max(pts.length, 1);
+  const nice = v => { const x = Math.pow(10, Math.floor(Math.log10(Math.max(v, 3)))); return Math.ceil(Math.max(v, 3) / x / 3) * 3 * x; };
+  const tm = nice(Math.max(...pts.map(p => mnTok(p))) * 1.5), hm = nice(Math.max(...pts.map(p => p.hits)) * 1.05), bw = Math.min(38, step * .55), fs = m ? 10 : 11;
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" aria-hidden="true" style="display:block">`;
+  for (let i = 0; i < 4; i++) { const y = T + ph * i / 3; s += `<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" stroke="#EDEDE8"/><text x="${L - 6}" y="${y + 4}" text-anchor="end" font-size="${fs}" fill="#5F615A">${mnN(tm * (3 - i) / 3)}</text><text x="${W - R + 6}" y="${y + 4}" font-size="${fs}" fill="#C2410C">${mnN(hm * (3 - i) / 3)}</text>`; }
+  const xy = [], every = Math.max(1, Math.ceil((m ? 36 : 40) / step));
   pts.forEach((p, k) => {
     const cx = L + step * k + step / 2; let y = T + ph;
-    MN_F.forEach(f => { const h = (Number(p[f[0]]) || 0) / tm * ph; if (!h) return; y -= h; s += `<rect x="${cx - bw / 2}" y="${y}" width="${bw}" height="${h}" rx="4" fill="${f[2]}"><title>${f[1]}: ${mnN(p[f[0]])} token</title></rect>`; });
-    if (k % Math.max(1, Math.ceil((W < 560 ? 40 : 30) / step)) === 0) s += `<text x="${cx}" y="${H - 8}" text-anchor="middle" font-size="12" fill="#5E635B">${p.label}</text>`;
-    xy.push([cx, T + ph - p.hits / hm * ph, p.hits]);
+    MN_F.forEach(f => { const h = (Number(p[f[0]]) || 0) / tm * ph; if (!h) return; y -= h; s += `<rect x="${cx - bw / 2}" y="${y}" width="${bw}" height="${h}" rx="4" fill="${f[2]}"/>`; });
+    if (k % every === 0) s += `<text x="${cx}" y="${H - 5}" text-anchor="middle" font-size="${fs}" fill="#5F615A">${p.label}</text>`;
+    xy.push([cx, T + ph - p.hits / hm * ph]);
   });
   const line = xy.map(a => a[0] + ',' + a[1]).join(' ');
-  if (xy.length) s += `<polygon points="${xy[0][0]},${T + ph} ${line} ${xy[xy.length - 1][0]},${T + ph}" fill="#C2410C" fill-opacity=".14"/><polyline points="${line}" fill="none" stroke="#C2410C" stroke-width="3" stroke-linejoin="round"/>`;
-  xy.forEach(a => { s += `<circle cx="${a[0]}" cy="${a[1]}" r="4" fill="#fff" stroke="#C2410C" stroke-width="2.5"/>`; if (step >= 38 && a[2]) s += `<text x="${a[0]}" y="${a[1] - 10}" text-anchor="middle" font-size="12" font-weight="800" fill="#C2410C" stroke="#fff" stroke-width="4" paint-order="stroke">${mnN(a[2])}</text>`; });
-  return s + '</svg>';
+  if (xy.length) s += `<polygon points="${xy[0][0]},${T + ph} ${line} ${xy[xy.length - 1][0]},${T + ph}" fill="#C2410C" fill-opacity=".08"/><polyline points="${line}" fill="none" stroke="#C2410C" stroke-width="2.5" stroke-linejoin="round"/>`;
+  xy.forEach((a, k) => { if (k === pick || xy.length === 1) s += `<circle cx="${a[0]}" cy="${a[1]}" r="4" fill="#fff" stroke="#C2410C" stroke-width="2.5"/>`; });
+  s += '</svg>';
+  return `<div class="mn-ch">${s}${pts.map((p, k) => `<button type="button" data-mnh="${k}" aria-label="Rincian ${p.long}" aria-pressed="${k === pick}" style="left:${(L + step * k) / W * 100}%;width:${step / W * 100}%"></button>`).join('')}</div>`;
+}
+function mnRead(p) {
+  const t = MN_F.filter(f => Number(p[f[0]])).map(f => mnN(p[f[0]]) + ' token ' + f[1].toLowerCase());
+  return p.long + ': ' + mnN(p.hits) + ' hit, ' + (t.length ? t.join(', ') : 'tidak ada pemakaian AI');
+}
+function mnTips(feats, total, costKnown) {
+  const out = [], top = feats[0];
+  const T = { screening: ['Saring post sebelum ke AI', 'Pakai kata kunci dulu, atau jarangkan jadwal screening.'], chat: ['Ringkas prompt bot chat', 'Pangkas instruksi dan riwayat yang ikut dikirim.'], konten: ['Hemat di konten dan laporan', 'Kurangi bahan yang ikut dikirim ke AI.'], lain: ['Cek alur yang paling boros', 'Pangkas isi prompt.'] };
+  const nm = f => (MN_F.find(x => x[0] === f.feature) || MN_F[3])[1];
+  if (top && total && top.tokens / total > .5) out.push([(T[top.feature] || T.lain)[0], nm(top) + ' makan ' + Math.round(top.tokens / total * 100) + '% token (' + mnN(top.calls) + ' panggilan dalam ' + mnN(top.runs) + ' kali jalan). ' + (T[top.feature] || T.lain)[1]]);
+  feats.filter(f => f.per_call > 5000 && !(out.length && f === top)).forEach(f => out.push(['Ringkas prompt ' + nm(f).toLowerCase(), 'Satu panggilan ' + mnN(f.per_call) + ' token, ' + Math.round(f.input / (f.tokens || 1) * 100) + '% di antaranya input.']));
+  if (!costKnown && total) out.push(['Isi harga model', 'Supaya biaya Rupiah bisa dihitung.']);
+  return out;
 }
 function monDraw() {
   const el = $('#mon'); if (!el) return;
   monLoad(false);
-  const d = MN.data;
-  const head = sub => `<div class="db-r"><h1>Monitor</h1><button type="button" class="db-chip" data-mn="week" aria-pressed="${MN.range === 'week'}">7 hari</button><button type="button" class="db-chip" data-mn="today" aria-pressed="${MN.range !== 'week'}">Hari ini</button><button type="button" class="db-chip" data-mn="refresh">Muat ulang</button></div><div class="db-m">${sub}</div>`;
-  if (MODE !== 'live' || !d) { el.innerHTML = `<div class="db">${head('Token AI dan hit n8n')}<div class="db-c" style="margin-top:14px">${esc(MODE !== 'live' ? 'Tersedia di mode live setelah masuk.' : MN.err || 'Memuat data…')}</div></div>`; return; }
-  const days = d.days || [], t = days[days.length - 1] || {}, y = days[days.length - 2] || {};
-  const w1 = days.slice(-7), w0 = days.slice(0, 7), sum = a => a.reduce((n, x) => n + mnTok(x), 0);
-  const since = d.since ? new Date(d.since) : null;
-  const full0 = since && since <= new Date(Date.now() - 13 * 864e5);
-  const lastMin = d.last ? Math.round((Date.now() - new Date(d.last)) / 60000) : null;
-  const hours = d.hours || [], first = hours.findIndex(h => h.hits || h.tokens);
-  const hs = first < 0 ? [] : hours.slice(first);
-  const pts = MN.range === 'week' ? w1.map(x => Object.assign({ label: new Date(x.d + 'T00:00:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'short' }) }, x))
-    : hs.map(h => Object.assign({}, h, { label: String(h.h).padStart(2, '0') }));
-  const errPct = t.hits ? t.errors / t.hits * 100 : 0, avgH = hs.length ? hs.reduce((n, h) => n + h.hits, 0) / hs.length : 0, peak = hs.reduce((n, h) => Math.max(n, h.hits), 0);
-  const ratio = avgH ? peak / avgH : 0, med = Number(d.avg_ms) || 0, has = !!d.last;
-  const noTok = !(d.models || []).length && !days.some(x => mnTok(x) || x.calls), hit7 = w1.reduce((n, x) => n + x.hits, 0);
+  const d = MN.data, week = MN.range === 'week';
+  const since = d && d.since ? new Date(d.since) : null;
+  const lastMin = d && d.last ? Math.round((Date.now() - new Date(d.last)) / 60000) : null;
+  const sub = !d || !d.last ? 'Token AI, n8n, dan Supabase' : 'Diperbarui ' + (lastMin < 1 ? 'baru saja' : lastMin + ' menit lalu') + (since ? ' · tercatat sejak ' + since.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' }) : '');
+  const head = `<div class="db-r"><h1>Monitor<small>${sub}</small></h1><button type="button" class="db-chip" data-mn="today" aria-pressed="${!week}">Hari ini</button><button type="button" class="db-chip" data-mn="week" aria-pressed="${week}">7 hari</button><button type="button" class="db-chip" data-mn="refresh">Muat ulang</button></div>`;
+  if (MODE !== 'live' || !d) { el.innerHTML = `<div class="db">${head}<div class="db-c" style="margin-top:14px">${esc(MODE !== 'live' ? 'Tersedia di mode live setelah masuk.' : MN.err || 'Memuat data…')}</div></div>`; return; }
+  const days = d.days || [], t = days[days.length - 1] || {}, w1 = days.slice(-7);
+  const hours = d.hours || [], first = hours.findIndex(h => h.hits || h.tokens), hs = first < 0 ? [] : hours.slice(first);
   const num = v => v.toFixed(1).replace('.', ',');
-  const pill = (ok, bad) => `<span class="mn-p${ok ? '' : ' w'}">${ok ? 'Aman' : bad || 'Cek'}</span>`;
-  const chk = (a, b, p) => `<tr><td><b>${a}</b><br><small>${b}</small></td><td>${p}</td></tr>`;
-  const kpi = (l, v, s) => `<div class="db-c"><div class="db-m">${l}</div><b>${v}</b><div class="db-m">${s}</div></div>`;
-  const table = (title, cols, rows) => `<div class="db-c"><b>${title}</b>${rows.length ? `<table><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr>${rows.join('')}</table>` : '<p class="db-m">Belum ada data.</p>'}</div>`;
-  const allTok = (d.models || []).reduce((n, m) => n + Number(m.tokens), 0), allHit = (d.entries || []).reduce((n, e) => n + Number(e.n), 0);
-  const dot = c => `<i class="db-dot" style="background:${c}"></i>`;
-  const note = !d.last ? 'Belum ada data. Cek workflow "Comet Monitor" di n8n.' : lastMin > 15 ? 'Pengumpul tidak mengirim data lebih dari 15 menit. Cek workflow "Comet Monitor" di n8n.' : '';
-  el.innerHTML = `<div class="db">${head(has ? 'Data terakhir ' + (lastMin < 1 ? 'baru saja' : lastMin + ' menit lalu') + (since ? ' · tercatat sejak ' + since.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' }) : '') : 'Token AI dan hit n8n')}
-    ${note ? `<div class="mn-note">${note}</div>` : ''}
-    <div class="db-k">${noTok ? kpi('Hit n8n hari ini', mnN(t.hits), mnDiff(t.hits, y.hits, 'kemarin')) + kpi('Hit n8n 7 hari', mnN(hit7), 'sejak mulai dicatat') + kpi('Error n8n hari ini', mnN(t.errors), num(errPct) + '% dari hit') + kpi('Durasi eksekusi', num(med / 1000) + ' dtk', 'nilai tengah hari ini') + kpi('Jam puncak', mnN(peak), 'hit per jam hari ini') + kpi('Token AI', '—', 'lihat di Sumopod') : `${kpi('Token hari ini', mnN(mnTok(t)), mnDiff(mnTok(t), mnTok(y), 'kemarin'))}${kpi('Token 7 hari', mnN(sum(w1)), full0 ? mnDiff(sum(w1), sum(w0), '7 hari sebelumnya') : 'pembanding setelah 14 hari')}${kpi('Biaya bulan ini', d.cost_month ? 'Rp ' + mnN(d.cost_month) : '—', !d.cost_month ? 'harga model belum diisi' : d.unpriced ? 'sebagian model belum ada harga' : 'estimasi')}${kpi('Panggilan AI hari ini', mnN(t.calls), 'gagal ' + (t.fail || 0))}${kpi('Hit n8n hari ini', mnN(t.hits), mnDiff(t.hits, y.hits, 'kemarin'))}${kpi('Error n8n hari ini', mnN(t.errors), num(errPct) + '% dari hit')}`}</div>
-    <div class="db-2"><div class="db-c"><b>${noTok ? 'Hit n8n' : 'Token AI dan hit n8n'} ${MN.range === 'week' ? 'per hari' : 'per jam'}</b><div class="db-m mn-lg">${(noTok ? [] : MN_F).map(f => `<span><i style="background:${f[2]}"></i>${f[1]}</span>`).join('')}<span><i style="background:#C2410C"></i>Hit n8n</span></div><div id="mn-ch">${pts.length ? '' : '<p class="db-m">Belum ada data.</p>'}</div></div>
-      <div class="db-c"><b>Perlu upgrade?</b><table>${(has ? chk('Error di atas 1%', 'hari ini ' + num(errPct) + '%', pill(errPct <= 1)) + chk('Durasi di atas 3 detik', 'nilai tengah ' + num(med / 1000) + ' detik', pill(med <= 3000)) + chk('Lonjakan di atas 3x', ratio ? 'jam puncak ' + num(ratio) + 'x rata-rata' : '—', pill(ratio <= 3)) : '') + chk('CPU / RAM di atas 80%', 'cek di panel Sumopod', pill(false, 'Manual'))}</table><p class="db-m">Kalau hit melonjak, kurangi dulu pengecekan berkala app Comet sebelum upgrade.</p></div></div>
-    <div class="mn-3">${noTok ? '<div class="db-c"><b>Token AI</b><p class="db-m">Pemakaian token dan biaya dipantau di dashboard Sumopod.</p><a class="db-chip" style="display:inline-block;text-decoration:none;color:inherit" href="https://sumopod.com/dashboard" target="_blank" rel="noopener">Buka Sumopod</a></div>' : table('Per model (7 hari)', ['Model', 'Token', 'Porsi', 'Panggilan'], (d.models || []).map(m => `<tr><td>${esc(m.model)}</td><td><b>${mnN(m.tokens)}</b></td><td>${Math.round(m.tokens / (allTok || 1) * 100)}%</td><td>${mnN(m.calls)}</td></tr>`))}
-      ${table('Hit per alur (hari ini)', ['Alur', 'Hit', 'Porsi'], (d.entries || []).slice(0, 8).map(e => `<tr><td>${dot('#C2410C')}${esc(MN_E[e.entry] || e.entry)}</td><td><b>${mnN(e.n)}</b></td><td>${Math.round(e.n / (allHit || 1) * 100)}%</td></tr>`))}
-      ${noTok ? '' : table('Token per alur (7 hari)', ['Alur', 'Token', 'Porsi', 'Panggilan', 'Rata-rata'], (d.features || []).slice().sort((a, b) => b.tokens - a.tokens).map(f => { const F = MN_F.find(x => x[0] === f.feature) || MN_F[3]; return `<tr><td>${dot(F[2])}${MN_W[f.feature] || F[1]}</td><td><b>${mnN(f.tokens)}</b></td><td>${Math.round(f.tokens / (allTok || 1) * 100)}%</td><td>${mnN(f.calls)}</td><td>${mnN(f.per_call)}</td></tr>`; }))}</div>
-    ${noTok ? '' : '<p class="db-m">Agent QA harian belum ikut terhitung.</p>'}</div>`;
-  const box = $('#mn-ch'); if (box && pts.length) box.innerHTML = mnChart(pts, Math.max(280, box.clientWidth));
-  if (box && noTok) box.querySelectorAll('text[text-anchor="end"]').forEach(n => n.remove());
+  /* kesehatan n8n selalu dari data hari ini */
+  const errPct = t.hits ? t.errors / t.hits * 100 : 0, avgH = hs.length ? hs.reduce((n, h) => n + h.hits, 0) / hs.length : 0, peak = hs.reduce((n, h) => Math.max(n, h.hits), 0);
+  const ratio = avgH ? peak / avgH : 0, sec = (Number(d.avg_ms) || 0) / 1000;
+  const checks = [['Error', num(errPct) + '%', '1%', errPct / 1], ['Durasi tengah', num(sec) + ' dtk', '3 dtk', sec / 3], ['Lonjakan', ratio ? num(ratio) + 'x' : '—', '3x', ratio / 3]];
+  const bad = checks.filter(c => c[3] > 1), stale = !d.last || lastMin > 15;
+  const verdict = stale ? ['!', 'Data tidak masuk', 'Cek workflow "Comet Monitor" di n8n.'] : bad.length ? ['!', 'n8n perlu dicek', bad.map(c => c[0]).join(', ') + ' melewati batas hari ini.'] : ['✓', 'n8n aman', 'Belum perlu upgrade. CPU/RAM cek di Sumopod.'];
+  const meter = (label, val, limit, r) => `<div class="mn-m${r > 1 ? ' w' : ''}"><span class="db-m">${label}</span><b>${val}</b><i><i style="width:${Math.min(100, r * 100)}%"></i></i><span class="db-m">batas ${limit}</span></div>`;
+  /* token dan hit mengikuti rentang yang dipilih */
+  const feats = ((week ? d.features_week : d.features_today) || []).slice().sort((a, b) => b.tokens - a.tokens);
+  const total = feats.reduce((n, f) => n + Number(f.tokens), 0), calls = feats.reduce((n, f) => n + f.calls, 0), fail = feats.reduce((n, f) => n + f.fail, 0);
+  const fm = f => MN_F.find(x => x[0] === f.feature) || MN_F[3];
+  const share = f => Math.round(f.tokens / (total || 1) * 100);
+  const token = `<section class="db-c mn-a"><div class="mn-h"><h2>Token AI ke mana</h2><span class="db-m">${d.cost_month ? 'Biaya bulan ini Rp ' + mnN(d.cost_month) + (d.unpriced ? ' (sebagian)' : '') : 'Biaya: harga belum diisi'}</span></div>
+    <div class="mn-big"><b>${mnN(total)}</b><span class="db-m">${mnN(calls)} panggilan, ${mnN(fail)} gagal</span></div>
+    ${total ? `<div class="mn-split">${feats.map(f => `<i style="flex:${f.tokens};background:${fm(f)[2]}"></i>`).join('')}</div>` + feats.map(f => `<div class="mn-f"><i style="background:${fm(f)[2]}"></i><div><b>${MN_W[f.feature] || fm(f)[1]}</b><span class="db-m">${mnN(f.calls)} panggilan · ${mnN(f.per_call)} per panggilan</span></div><b>${mnN(f.tokens)}</b><span class="db-m">${share(f)}%</span></div>`).join('') : '<p class="db-m">Belum ada pemakaian AI di rentang ini.</p>'}</section>`;
+  const grp = new Map();
+  ((week ? d.entries_week : d.entries) || []).forEach(e => { const k = e.entry === 'Tiket & chat (semua pintu)' ? 'Tiket dan chat' : MN_E[e.entry] || e.entry.replace(' · jadwal', ''); grp.set(k, (grp.get(k) || 0) + Number(e.n)); });
+  let en = [...grp].sort((a, b) => b[1] - a[1]);
+  if (en.length > 5) en = en.slice(0, 4).concat([[en.length - 4 + ' alur lain', en.slice(4).reduce((n, e) => n + e[1], 0)]]);
+  const hit = week ? w1.reduce((n, x) => n + x.hits, 0) : Number(t.hits) || 0, errs = week ? w1.reduce((n, x) => n + x.errors, 0) : Number(t.errors) || 0, top = Math.max(1, ...en.map(e => e[1]));
+  const hits = `<section class="db-c mn-b"><div class="mn-h"><h2>Hit n8n dari mana</h2></div><div class="mn-big"><b>${hit.toLocaleString('id-ID')}</b><span class="db-m">${mnN(errs)} error</span></div>${en.map(e => `<div class="mn-bar"><span>${esc(e[0])}</span><i><i style="width:${e[1] / top * 100}%"></i></i><b>${mnN(e[1])}</b></div>`).join('') || '<p class="db-m">Belum ada data.</p>'}</section>`;
+  const pts = week
+    ? w1.map(x => { const dt = new Date(x.d + 'T00:00:00'); const l = dt.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' }); return Object.assign({}, x, { label: l, long: l }); })
+    : hs.map(h => Object.assign({}, h, { label: String(h.h).padStart(2, '0'), long: String(h.h).padStart(2, '0') + '.00' }));
+  const pick = pts.length ? pts.reduce((b, p, k) => p.hits > pts[b].hits ? k : b, 0) : 0;
+  const used = MN_F.filter(f => pts.some(p => Number(p[f[0]])));
+  const graph = `<section class="db-c mn-g"><div class="mn-h"><h2>${week ? 'Per hari' : 'Per jam'}</h2><div class="db-m mn-lg">${used.map(f => `<span><i style="background:${f[2]}"></i>${f[1]}</span>`).join('')}<span><i style="background:#C2410C"></i>Hit n8n</span></div></div>
+    <div class="mn-read" id="mn-read" aria-live="polite">${pts.length ? mnRead(pts[pick]) : 'Belum ada data.'}</div><div id="mn-ch"></div></section>`;
+  const tips = mnTips(feats, total, !!d.cost_month && !d.unpriced);
+  const todo = `<section class="db-c mn-t"><div class="mn-h"><h2>Yang bisa dilakukan</h2></div>${tips.map((x, i) => `<div class="mn-tip"><i>${i + 1}</i><div><b>${x[0]}</b><span class="db-m">${x[1]}</span></div></div>`).join('') || '<p class="db-m">Belum ada yang mendesak.</p>'}</section>`;
+  const sb = d.supabase || {};
+  const size = b => b >= 1073741824 ? num(b / 1073741824) + ' GB' : Math.round(b / 1048576) + ' MB';
+  const quota = (label, val, r) => `<div class="mn-q${r > .8 ? ' w' : ''}"><div><span>${label}</span><b>${val}</b></div><i><i style="width:${Math.min(100, r * 100)}%"></i></i></div>`;
+  const supa = d.supabase ? `<section class="db-c"><div class="mn-h"><h2>Supabase · nusavera-pos</h2><span class="db-m">batas paket Free</span></div><div class="mn-qs">
+    ${quota('Database', size(sb.db_bytes) + ' dari 500 MB', sb.db_bytes / (500 * 1048576))}${quota('Penyimpanan file', size(sb.file_bytes) + ' dari 1 GB', sb.file_bytes / 1073741824)}${quota('Koneksi database', sb.conn + ' dari ' + sb.conn_max, sb.conn / sb.conn_max)}</div><p class="db-m">Egress (batas 5 GB) dilihat di dashboard Supabase.</p></section>` : '';
+  el.innerHTML = `<div class="db">${head}<div class="mn-v">
+    <section class="db-c mn-ok${verdict[0] === '!' ? ' w' : ''}"><div class="mn-st"><i>${verdict[0]}</i><div><b>${verdict[1]}</b><span class="db-m">${verdict[2]}</span></div></div><div class="mn-ms">${checks.map(c => meter(...c)).join('')}</div></section>
+    <div class="mn-row">${token}${hits}</div><div class="mn-row">${graph}${todo}</div>${supa}
+    <p class="db-m">Token dihitung dari alur n8n. Agent QA harian belum ikut.</p></div></div>`;
+  const box = $('#mn-ch');
+  if (box && pts.length) {
+    box.innerHTML = mnChart(pts, Math.max(280, box.clientWidth), pick);
+    box.querySelectorAll('[data-mnh]').forEach(b => { b.onclick = b.onmouseenter = b.onfocus = () => { $('#mn-read').textContent = mnRead(pts[b.dataset.mnh]); box.querySelectorAll('[data-mnh]').forEach(x => x.setAttribute('aria-pressed', x === b)); }; });
+  }
 }
 window.addEventListener('resize', () => { if (view === 'mon') monDraw(); });
 document.addEventListener('click', e => {
