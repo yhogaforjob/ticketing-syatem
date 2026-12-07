@@ -832,7 +832,7 @@ body.rszing,body.rszing *{cursor:col-resize!important;user-select:none!important
 #mon .db{overflow:visible;padding-bottom:28px;width:100%}
 #mon .db-k{grid-template-columns:repeat(6,minmax(0,1fr))}
 #mon .db-2{grid-template-columns:minmax(0,4fr) minmax(0,1fr)}
-.mn-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mn-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:10px}
 .mn-lg{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0}.mn-lg i{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
 .mn-p{padding:2px 8px;border-radius:99px;font-size:11px;font-weight:700;white-space:nowrap;background:#e3efc8;color:#2e4a3c}
 .mn-p.w{background:#fef3c7;color:#92400e}
@@ -2818,6 +2818,7 @@ function monDraw() {
     : hs.map(h => ({ label: String(h.h).padStart(2, '0'), screening: h.tokens, hits: h.hits }));
   const errPct = t.hits ? t.errors / t.hits * 100 : 0, avgH = hs.length ? hs.reduce((n, h) => n + h.hits, 0) / hs.length : 0, peak = hs.reduce((n, h) => Math.max(n, h.hits), 0);
   const ratio = avgH ? peak / avgH : 0, med = Number(d.avg_ms) || 0, has = !!d.last;
+  const noTok = !(d.models || []).length && !days.some(x => mnTok(x) || x.calls), hit7 = w1.reduce((n, x) => n + x.hits, 0);
   const num = v => v.toFixed(1).replace('.', ',');
   const pill = (ok, bad) => `<span class="mn-p${ok ? '' : ' w'}">${ok ? 'Aman' : bad || 'Cek'}</span>`;
   const chk = (a, b, p) => `<tr><td><b>${a}</b><br><small>${b}</small></td><td>${p}</td></tr>`;
@@ -2825,17 +2826,18 @@ function monDraw() {
   const table = (title, cols, rows) => `<div class="db-c"><b>${title}</b>${rows.length ? `<table><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr>${rows.join('')}</table>` : '<p class="db-m">Belum ada data.</p>'}</div>`;
   const allTok = (d.models || []).reduce((n, m) => n + Number(m.tokens), 0), allHit = (d.entries || []).reduce((n, e) => n + Number(e.n), 0);
   const dot = c => `<i class="db-dot" style="background:${c}"></i>`;
-  const note = !d.last ? 'Belum ada data. Aktifkan workflow "Comet Monitor" di n8n (perlu credential n8n API).' : lastMin > 15 ? 'Pengumpul tidak mengirim data lebih dari 15 menit. Cek workflow "Comet Monitor" di n8n.' : '';
+  const note = !d.last ? 'Belum ada data. Cek workflow "Comet Monitor" di n8n.' : lastMin > 15 ? 'Pengumpul tidak mengirim data lebih dari 15 menit. Cek workflow "Comet Monitor" di n8n.' : '';
   el.innerHTML = `<div class="db">${head(has ? 'Data terakhir ' + (lastMin < 1 ? 'baru saja' : lastMin + ' menit lalu') + (since ? ' · tercatat sejak ' + since.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' }) : '') : 'Token AI dan hit n8n')}
     ${note ? `<div class="mn-note">${note}</div>` : ''}
-    <div class="db-k">${kpi('Token hari ini', mnN(mnTok(t)), mnDiff(mnTok(t), mnTok(y), 'kemarin'))}${kpi('Token 7 hari', mnN(sum(w1)), full0 ? mnDiff(sum(w1), sum(w0), '7 hari sebelumnya') : 'pembanding setelah 14 hari')}${kpi('Biaya bulan ini', d.cost_month ? 'Rp ' + mnN(d.cost_month) : '—', !d.cost_month ? 'harga model belum diisi' : d.unpriced ? 'sebagian model belum ada harga' : 'estimasi')}${kpi('Panggilan AI hari ini', mnN(t.calls), 'gagal ' + (t.fail || 0))}${kpi('Hit n8n hari ini', mnN(t.hits), mnDiff(t.hits, y.hits, 'kemarin'))}${kpi('Error n8n hari ini', mnN(t.errors), num(errPct) + '% dari hit')}</div>
-    <div class="db-2"><div class="db-c"><b>Token AI dan hit n8n ${MN.range === 'week' ? 'per hari' : 'per jam'}</b><div class="db-m mn-lg">${(MN.range === 'week' ? MN_F : [['', 'Token AI', '#2E4A3C']]).map(f => `<span><i style="background:${f[2]}"></i>${f[1]}</span>`).join('')}<span><i style="background:#C2410C"></i>Hit n8n</span></div><div id="mn-ch">${pts.length ? '' : '<p class="db-m">Belum ada data.</p>'}</div></div>
+    <div class="db-k">${noTok ? kpi('Hit n8n hari ini', mnN(t.hits), mnDiff(t.hits, y.hits, 'kemarin')) + kpi('Hit n8n 7 hari', mnN(hit7), 'sejak mulai dicatat') + kpi('Error n8n hari ini', mnN(t.errors), num(errPct) + '% dari hit') + kpi('Durasi eksekusi', num(med / 1000) + ' dtk', 'nilai tengah hari ini') + kpi('Jam puncak', mnN(peak), 'hit per jam hari ini') + kpi('Token AI', '—', 'lihat di Sumopod') : `${kpi('Token hari ini', mnN(mnTok(t)), mnDiff(mnTok(t), mnTok(y), 'kemarin'))}${kpi('Token 7 hari', mnN(sum(w1)), full0 ? mnDiff(sum(w1), sum(w0), '7 hari sebelumnya') : 'pembanding setelah 14 hari')}${kpi('Biaya bulan ini', d.cost_month ? 'Rp ' + mnN(d.cost_month) : '—', !d.cost_month ? 'harga model belum diisi' : d.unpriced ? 'sebagian model belum ada harga' : 'estimasi')}${kpi('Panggilan AI hari ini', mnN(t.calls), 'gagal ' + (t.fail || 0))}${kpi('Hit n8n hari ini', mnN(t.hits), mnDiff(t.hits, y.hits, 'kemarin'))}${kpi('Error n8n hari ini', mnN(t.errors), num(errPct) + '% dari hit')}`}</div>
+    <div class="db-2"><div class="db-c"><b>${noTok ? 'Hit n8n' : 'Token AI dan hit n8n'} ${MN.range === 'week' ? 'per hari' : 'per jam'}</b><div class="db-m mn-lg">${(noTok ? [] : MN.range === 'week' ? MN_F : [['', 'Token AI', '#2E4A3C']]).map(f => `<span><i style="background:${f[2]}"></i>${f[1]}</span>`).join('')}<span><i style="background:#C2410C"></i>Hit n8n</span></div><div id="mn-ch">${pts.length ? '' : '<p class="db-m">Belum ada data.</p>'}</div></div>
       <div class="db-c"><b>Perlu upgrade?</b><table>${(has ? chk('Error di atas 1%', 'hari ini ' + num(errPct) + '%', pill(errPct <= 1)) + chk('Durasi di atas 3 detik', 'nilai tengah ' + num(med / 1000) + ' detik', pill(med <= 3000)) + chk('Lonjakan di atas 3x', ratio ? 'jam puncak ' + num(ratio) + 'x rata-rata' : '—', pill(ratio <= 3)) : '') + chk('CPU / RAM di atas 80%', 'cek di panel Sumopod', pill(false, 'Manual'))}</table><p class="db-m">Kalau hit melonjak, kurangi dulu pengecekan berkala app Comet sebelum upgrade.</p></div></div>
-    <div class="mn-3">${table('Per model (7 hari)', ['Model', 'Token', 'Porsi', 'Panggilan'], (d.models || []).map(m => `<tr><td>${esc(m.model)}</td><td><b>${mnN(m.tokens)}</b></td><td>${Math.round(m.tokens / (allTok || 1) * 100)}%</td><td>${mnN(m.calls)}</td></tr>`))}
-      ${table('Hit per entry point (hari ini)', ['Entry point', 'Hit', 'Porsi'], (d.entries || []).slice(0, 8).map(e => `<tr><td>${dot('#C2410C')}${esc(MN_E[e.entry] || e.entry)}</td><td><b>${mnN(e.n)}</b></td><td>${Math.round(e.n / (allHit || 1) * 100)}%</td></tr>`))}
-      ${table('Per fitur (7 hari)', ['Fitur', 'Panggilan', 'Rata-rata token'], (d.features || []).map(f => { const F = MN_F.find(x => x[0] === f.feature) || MN_F[3]; return `<tr><td>${dot(F[2])}${F[1]}</td><td>${mnN(f.calls)}</td><td><b>${mnN(f.per_call)}</b></td></tr>`; }))}</div>
-    <p class="db-m">Agent QA harian belum ikut terhitung.</p></div>`;
+    <div class="mn-3">${noTok ? '<div class="db-c"><b>Token AI</b><p class="db-m">Pemakaian token dan biaya dipantau di dashboard Sumopod.</p><a class="db-chip" style="display:inline-block;text-decoration:none;color:inherit" href="https://sumopod.com/dashboard" target="_blank" rel="noopener">Buka Sumopod</a></div>' : table('Per model (7 hari)', ['Model', 'Token', 'Porsi', 'Panggilan'], (d.models || []).map(m => `<tr><td>${esc(m.model)}</td><td><b>${mnN(m.tokens)}</b></td><td>${Math.round(m.tokens / (allTok || 1) * 100)}%</td><td>${mnN(m.calls)}</td></tr>`))}
+      ${table('Hit per alur (hari ini)', ['Alur', 'Hit', 'Porsi'], (d.entries || []).slice(0, 8).map(e => `<tr><td>${dot('#C2410C')}${esc(MN_E[e.entry] || e.entry)}</td><td><b>${mnN(e.n)}</b></td><td>${Math.round(e.n / (allHit || 1) * 100)}%</td></tr>`))}
+      ${noTok ? '' : table('Per fitur (7 hari)', ['Fitur', 'Panggilan', 'Rata-rata token'], (d.features || []).map(f => { const F = MN_F.find(x => x[0] === f.feature) || MN_F[3]; return `<tr><td>${dot(F[2])}${F[1]}</td><td>${mnN(f.calls)}</td><td><b>${mnN(f.per_call)}</b></td></tr>`; }))}</div>
+    ${noTok ? '' : '<p class="db-m">Agent QA harian belum ikut terhitung.</p>'}</div>`;
   const box = $('#mn-ch'); if (box && pts.length) box.innerHTML = mnChart(pts, Math.max(280, box.clientWidth));
+  if (box && noTok) box.querySelectorAll('text[text-anchor="end"]').forEach(n => n.remove());
 }
 window.addEventListener('resize', () => { if (view === 'mon') monDraw(); });
 document.addEventListener('click', e => {
