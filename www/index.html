@@ -825,6 +825,29 @@ body.rszing,body.rszing *{cursor:col-resize!important;user-select:none!important
 .srcw .src.solo{background:transparent;border:0;padding:0;box-shadow:none}
 .srcw .src.solo .sic{width:22px;height:22px}
 /* Audit QA */
+#mon{position:fixed;inset:0 0 calc(80px + env(safe-area-inset-bottom)) 0;z-index:5;background:var(--bg);display:none;overflow-y:auto;color:#151515}
+#mon.show{display:block}
+.app.desk #mon{inset:0 0 0 84px}
+.mn-w{max-width:1500px;margin:0 auto;padding:18px 22px 28px;display:flex;flex-direction:column;gap:14px}
+.mn-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.mn-h h1{margin:0;font:800 28px 'Fraunces',Georgia,serif}.mn-h small{color:var(--mu);font-size:12px}
+.mn-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.mn-c{background:#fff;border:1px solid var(--ln);border-radius:18px;padding:13px 16px;min-width:0}
+.mn-c h2{margin:0 0 8px;font-size:15px}.mn-c small{color:#5E635B;font-size:11px;display:block}
+.mn-c b.v{display:block;font:800 26px 'Fraunces',Georgia,serif;margin:2px 0}
+.mn-c.dk{background:#27302E;border-color:#27302E;color:#fff}.mn-c.dk small{color:#C3C8C0}
+.mn-main{display:flex;flex-wrap:wrap;gap:14px}.mn-main>.ch{flex:999 1 560px}.mn-main>.up{flex:1 1 270px}
+.mn-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.mn-seg button{min-height:36px;padding:0 15px;border-radius:99px;border:1px solid var(--ln);background:#fff;color:#111;font-size:12px;font-weight:800;cursor:pointer}
+.mn-seg button[aria-pressed=true]{background:#111;color:#fff;border-color:#111}
+.mn-lg{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;margin:8px 0}.mn-lg span{display:flex;align-items:center;gap:5px}.mn-lg i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.mn-r{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--ln);font-size:12px}
+.mn-r:first-of-type{border-top:0}
+.mn-bar{height:7px;border-radius:99px;background:#F2F3F0;margin:3px 0 9px}.mn-bar i{display:block;height:7px;border-radius:99px}
+.mn-t{display:flex;justify-content:space-between;gap:8px;font-size:12px}
+.mn-p{padding:3px 9px;border-radius:99px;font-size:11px;font-weight:800;white-space:nowrap;background:#DCFCE7;color:#14532D}
+.mn-p.w{background:#FEF3C7;color:#92400E}
+.mn-note{background:#FEF3C7;color:#92400E;border-radius:12px;padding:11px 14px;font-size:13px;font-weight:700}
 #qa{position:fixed;inset:0 0 calc(80px + env(safe-area-inset-bottom)) 0;z-index:5;background:var(--bg);display:none;overflow-y:auto;color:#151515}
 #qa.show{display:block}
 .app.desk #qa{inset:0 0 0 84px}
@@ -942,6 +965,7 @@ body.rszing,body.rszing *{cursor:col-resize!important;user-select:none!important
     <button class="rb" data-nav="qa" title="Audit QA" aria-label="Audit QA"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><span>Audit QA</span></button>
     <button class="rb" data-nav="pros" title="Prospek" aria-label="Prospek"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg><span>Prospek</span></button>
     <button class="rb" data-nav="kon" title="Konten" aria-label="Konten"><svg class="i" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><span>Konten</span></button>
+    <button class="rb" data-nav="mon" title="Monitor" aria-label="Monitor"><svg class="i" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span>Monitor</span></button>
     <button class="rb" data-act="soon" data-what="Halaman Agen" title="Agen" aria-label="Agen"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6"/></svg><span>Agen</span></button>
     <button class="rb" data-act="conn" title="Penghubung Shopee" aria-label="Penghubung Shopee"><svg class="i" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span>Penghubung</span></button>
     <button class="rb" data-act="soon" data-what="Pengaturan" title="Pengaturan" aria-label="Pengaturan"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><span>Pengaturan</span></button>
@@ -964,6 +988,7 @@ body.rszing,body.rszing *{cursor:col-resize!important;user-select:none!important
   <section id="pros" aria-label="Prospek"></section>
   <section id="kon" aria-label="Konten"></section>
   <section id="qa" aria-label="Audit QA"></section>
+  <section id="mon" aria-label="Monitor"></section>
   <div id="selbar" role="region" aria-label="Aksi tiket terpilih"></div>
   <div class="ovl" id="ovl"><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t"></div></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -2142,7 +2167,7 @@ document.addEventListener('pointerdown', e => {
 document.addEventListener('contextmenu', e => { if (SELM && e.target.closest('.kc,.card,.trow')) e.preventDefault(); });
 
 function openMenu() {
-  $('#sheet').innerHTML = `<h3 id="sh-t">Pengaturan</h3><p>Masuk sebagai <b>${esc((CFG && CFG.email) || '')}</b>${CFG && CFG.agent ? ' · ' + esc(CFG.agent) : ''}.</p><button class="btn pri" data-act="bell">Cek pembaruan aplikasi</button><button class="btn sec" data-act="logout" style="color:#B42318">Keluar</button><button class="btn sec" data-act="upd-close">Tutup</button>`;
+  $('#sheet').innerHTML = `<h3 id="sh-t">Pengaturan</h3><p>Masuk sebagai <b>${esc((CFG && CFG.email) || '')}</b>${CFG && CFG.agent ? ' · ' + esc(CFG.agent) : ''}.</p><button class="btn pri" data-nav="mon">Monitor AI dan n8n</button><button class="btn sec" data-act="bell">Cek pembaruan aplikasi</button><button class="btn sec" data-act="logout" style="color:#B42318">Keluar</button><button class="btn sec" data-act="upd-close">Tutup</button>`;
   $('#ovl').classList.add('show');
 }
 function renderListKeep() {
@@ -2157,17 +2182,18 @@ function render() {
   $('#pros').classList.toggle('show', view === 'pros');
   $('#kon').classList.toggle('show', view === 'kon');
   $('#qa').classList.toggle('show', view === 'qa');
+  $('#mon').classList.toggle('show', view === 'mon');
   const w = !full && window.matchMedia('(min-width:768px)').matches;
   $('#app').classList.toggle('wide', w);
   $('#app').classList.toggle('lgm', full);
   $('#app').classList.toggle('desk', w && window.matchMedia('(min-width:1100px)').matches);
-  $('#app').classList.toggle('gm', w && window.matchMedia('(min-width:1100px)').matches && (view === 'dash' || view === 'pros' || view === 'kon' || view === 'qa' || !detailVisible()));
+  $('#app').classList.toggle('gm', w && window.matchMedia('(min-width:1100px)').matches && (view === 'dash' || view === 'pros' || view === 'kon' || view === 'qa' || view === 'mon' || !detailVisible()));
   $('#nav').style.display = (full || (!w && view === 'detail')) ? 'none' : 'flex';
   document.querySelectorAll('#nav button,#rail [data-nav]').forEach(b => b.removeAttribute('aria-current'));
-  if (!full) document.querySelectorAll(`#nav [data-nav="${['dash', 'pros', 'kon', 'qa'].includes(view) ? view : 'list'}"],#rail [data-nav="${['dash', 'pros', 'kon', 'qa'].includes(view) ? view : 'list'}"]`).forEach(b => b.setAttribute('aria-current', 'page'));
+  if (!full) document.querySelectorAll(`#nav [data-nav="${['dash', 'pros', 'kon', 'qa', 'mon'].includes(view) ? view : 'list'}"],#rail [data-nav="${['dash', 'pros', 'kon', 'qa', 'mon'].includes(view) ? view : 'list'}"]`).forEach(b => b.setAttribute('aria-current', 'page'));
   document.querySelectorAll('#nav [data-nav="list"],#rail [data-nav="list"]').forEach(b => b.classList.toggle('wt', !full && anyWait()));
   $('#rail-ava').textContent = initials(); refreshBell();
-  $('#nfab').style.display = full || view === 'pros' || view === 'kon' || view === 'dash' || view === 'qa' ? 'none' : '';
+  $('#nfab').style.display = full || view === 'pros' || view === 'kon' || view === 'dash' || view === 'qa' || view === 'mon' ? 'none' : '';
   $('#app').classList.toggle('dt', !full && !w && view === 'detail');
   $('#app').classList.toggle('dv', !full && w && view !== 'dash' && !!current && !!find(current));
   applyLW(); setTitle();
@@ -2177,6 +2203,7 @@ function render() {
   if (view === 'pros') return prDraw();
   if (view === 'kon') return koDraw();
   if (view === 'qa') return qaDraw();
+  if (view === 'mon') return monDraw();
   if (w) { renderListKeep(); if (view === 'dash') renderDash(); else if (!gridMode()) renderDetail(); return; }
   if (view === 'list') renderList(); else if (view === 'dash') renderDash(); else renderDetail();
 }
@@ -2624,7 +2651,7 @@ document.addEventListener('click', e => {
   if (b.dataset.ch) { CH = b.dataset.ch; src = 'all'; SRC_OPEN = false; return isWide() ? renderListKeep() : render(); }
   if (b.dataset.src) { LATE = false; src = b.dataset.src; SRC_OPEN = false; return isWide() ? renderListKeep() : render(); }
   if (b.dataset.per) { per = b.dataset.per; return isWide() ? renderDash() : render(); }
-  if (b.dataset.nav) { if (b.dataset.nav === 'qa') { view = 'qa'; return render(); } if (b.dataset.nav === 'pros') { view = 'pros'; render(); return prDo('list'); } if (b.dataset.nav === 'kon') { view = 'kon'; render(); return koDo('list'); } if (isDesk() && b.dataset.nav !== 'dash') current = null; return go(b.dataset.nav === 'dash' ? 'dash' : 'list'); }
+  if (b.dataset.nav) { if (b.dataset.nav === 'qa') { view = 'qa'; return render(); } if (b.dataset.nav === 'mon') { closeSheet(); view = 'mon'; return render(); } if (b.dataset.nav === 'pros') { view = 'pros'; render(); return prDo('list'); } if (b.dataset.nav === 'kon') { view = 'kon'; render(); return koDo('list'); } if (isDesk() && b.dataset.nav !== 'dash') current = null; return go(b.dataset.nav === 'dash' ? 'dash' : 'list'); }
   const a = b.dataset.act;
   if (a === 'g-in') gIn(); else if (a === 'sim-new') simNew(); else if (a === 'sim-again') simAgain(); else if (a === 'solve') solve();
   else if (a === 'send') reply($('#reply').value);
@@ -2677,7 +2704,7 @@ setTimeout(bgStart, 1500);
 // Tombol Back Android (Capacitor): kembali ke daftar dulu, baru keluar app.
 (function () {
   const A = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App; if (!A) return;
-  A.addListener('backButton', () => { if ($('#ovl').classList.contains('show')) return closeSheet(); if (SELM && view === 'list') { SELM = false; return selRedraw(); } if (view === 'pros' && (PR.sel || PR.panel) && !isWide()) { PR.sel = null; PR.panel = false; prDraw(); } else if (view === 'dash' || view === 'pros' || view === 'kon' || view === 'qa' || (view === 'detail' && !isWide())) go('list'); else if (A.exitApp) A.exitApp(); });
+  A.addListener('backButton', () => { if ($('#ovl').classList.contains('show')) return closeSheet(); if (SELM && view === 'list') { SELM = false; return selRedraw(); } if (view === 'pros' && (PR.sel || PR.panel) && !isWide()) { PR.sel = null; PR.panel = false; prDraw(); } else if (view === 'dash' || view === 'pros' || view === 'kon' || view === 'qa' || view === 'mon' || (view === 'detail' && !isWide())) go('list'); else if (A.exitApp) A.exitApp(); });
 })();
 if (MODE === 'demo') { S = load() || seed(); view = 'list'; render(); }
 else if (MODE === 'live') bootLive();
@@ -2742,6 +2769,84 @@ document.addEventListener('click', async e => {
   if (a === 'copy-one') { const r = qaFor(b.dataset.id); txt = r ? r.suggestion || '' : ''; }
   if (!txt) return;
   try { await navigator.clipboard.writeText(txt); toast('Saran disalin'); } catch (er) { toast('Tidak bisa menyalin, salin manual'); }
+});
+
+
+/* ======================= MONITOR (token AI dan hit n8n, Supabase comet_monitor) ======================= */
+let MN = { data: null, at: 0, busy: false, err: '', range: 'week' };
+const MN_F = [['chat', 'Live chat', '#111111'], ['screening', 'Screening', '#2E4A3C'], ['konten', 'Konten + laporan', '#7FA650'], ['lain', 'Lainnya', '#B7F23C']];
+const MN_E = { 'Webhook Agen1': 'tiket-agen (app Comet)', 'Webhook Pelanggan1': 'chat Nuvera', 'Webhook Chat Duta Kasir1': 'chat Duta Kasir', 'Webhook Tiket': 'tiket Nuvera', 'Webhook Tiket Duta Kasir1': 'tiket Duta Kasir', 'Webhook Daftar': 'daftar Nuvera', 'Webhook Daftar Duta Kasir1': 'daftar Duta Kasir', 'Webhook Reset PIN': 'reset PIN Nuvera', 'Webhook Reset PIN Duta Kasir1': 'reset PIN Duta Kasir', 'Webhook Tebar': 'Tebar (DM dan komentar)' };
+function mnN(n) { n = Number(n) || 0; return n >= 1e6 ? (n / 1e6).toFixed(1).replace('.', ',') + ' jt' : n >= 10000 ? Math.round(n / 1000) + ' rb' : n.toLocaleString('id-ID'); }
+function mnDiff(a, b, vs) { if (!b) return 'belum ada pembanding'; const p = Math.round((a - b) / b * 100); return (p > 0 ? 'naik ' : p < 0 ? 'turun ' : 'tetap ') + Math.abs(p) + '% vs ' + vs; }
+function mnTok(d) { return MN_F.reduce((a, f) => a + (Number(d[f[0]]) || 0), 0); }
+async function monLoad(force) {
+  if (MODE !== 'live' || !CFG || !CFG.key) return;
+  if (MN.busy || (!force && Date.now() - MN.at < 55000)) return;
+  MN.busy = true;
+  try {
+    const r = await fetch(SB_URL + '/rest/v1/rpc/comet_monitor', { method: 'POST', headers: { apikey: SB_ANON, Authorization: 'Bearer ' + SB_ANON, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_key: CFG.key }) });
+    const j = r.ok ? await r.json() : null;
+    if (j && j.ok) { MN.data = j; MN.err = ''; } else MN.err = 'Data monitor belum bisa dimuat.';
+  } catch (e) { MN.err = 'Tidak tersambung ke server.'; }
+  MN.at = Date.now(); MN.busy = false;
+  if (view === 'mon') monDraw();
+}
+setInterval(() => { if (view === 'mon' && !document.hidden) monLoad(false); }, 60000);
+function mnChart(pts) {
+  const vw = ($('#mon').clientWidth || 900) - 80, W = vw < 560 ? Math.max(280, vw) : 900, H = W < 560 ? 240 : 300, L = W < 560 ? 40 : 54, R = W < 560 ? 36 : 46, T = 22, B = 28, ph = H - T - B, step = (W - L - R) / Math.max(pts.length, 1);
+  const nice = v => { const m = Math.pow(10, Math.floor(Math.log10(Math.max(v, 4)))); return Math.ceil(Math.max(v, 4) / m / 4) * 4 * m; };
+  const tm = nice(Math.max(...pts.map(p => mnTok(p)))), hm = nice(Math.max(...pts.map(p => p.hits)) * 1.1), bw = Math.min(44, step * .6);
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Token AI dan hit n8n" style="display:block">`;
+  for (let i = 0; i < 5; i++) { const y = T + ph * i / 4; s += `<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" stroke="#E8EAE6"/><text x="${L - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#5E635B">${mnN(tm * (4 - i) / 4)}</text><text x="${W - R + 8}" y="${y + 4}" font-size="11" fill="#C2410C">${mnN(hm * (4 - i) / 4)}</text>`; }
+  const xy = [];
+  pts.forEach((p, k) => {
+    const cx = L + step * k + step / 2; let y = T + ph;
+    MN_F.forEach(f => { const h = (Number(p[f[0]]) || 0) / tm * ph; if (!h) return; y -= h; s += `<rect x="${cx - bw / 2}" y="${y}" width="${bw}" height="${h}" fill="${f[2]}"><title>${f[1]}: ${mnN(p[f[0]])} token</title></rect>`; });
+    if (k % Math.max(1, Math.ceil((W < 560 ? 40 : 30) / step)) === 0) s += `<text x="${cx}" y="${H - 8}" text-anchor="middle" font-size="12" fill="#5E635B">${p.label}</text>`;
+    xy.push([cx, T + ph - p.hits / hm * ph, p.hits]);
+  });
+  const line = xy.map(a => a[0] + ',' + a[1]).join(' ');
+  if (xy.length) s += `<polygon points="${xy[0][0]},${T + ph} ${line} ${xy[xy.length - 1][0]},${T + ph}" fill="#C2410C" fill-opacity=".14"/><polyline points="${line}" fill="none" stroke="#C2410C" stroke-width="3" stroke-linejoin="round"/>`;
+  xy.forEach(a => { s += `<circle cx="${a[0]}" cy="${a[1]}" r="4" fill="#fff" stroke="#C2410C" stroke-width="2.5"/>`; if (step >= 38 && a[2]) s += `<text x="${a[0]}" y="${a[1] - 10}" text-anchor="middle" font-size="12" font-weight="800" fill="#C2410C" stroke="#fff" stroke-width="4" paint-order="stroke">${mnN(a[2])}</text>`; });
+  return s + '</svg>';
+}
+function monDraw() {
+  const el = $('#mon'); if (!el) return;
+  monLoad(false);
+  const d = MN.data;
+  const head = sub => `<div class="mn-h"><div><h1>Monitor</h1><small>${sub}</small></div><div class="mn-seg"><button type="button" data-mn="refresh">Muat ulang</button></div></div>`;
+  if (MODE !== 'live' || !d) { el.innerHTML = `<div class="mn-w">${head('Token AI dan hit n8n')}<div class="mn-c">${esc(MODE !== 'live' ? 'Tersedia di mode live setelah masuk.' : MN.err || 'Memuat data…')}</div></div>`; return; }
+  const days = d.days || [], t = days[days.length - 1] || {}, y = days[days.length - 2] || {};
+  const w1 = days.slice(-7), w0 = days.slice(0, 7), sum = a => a.reduce((n, x) => n + mnTok(x), 0);
+  const since = d.since ? new Date(d.since) : null;
+  const full0 = since && since <= new Date(Date.now() - 13 * 864e5);
+  const lastMin = d.last ? Math.round((Date.now() - new Date(d.last)) / 60000) : null;
+  const hours = d.hours || [], first = hours.findIndex(h => h.hits || h.tokens);
+  const hs = first < 0 ? [] : hours.slice(first);
+  const pts = MN.range === 'week' ? w1.map(x => Object.assign({ label: new Date(x.d + 'T00:00:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'short' }) }, x))
+    : hs.map(h => ({ label: String(h.h).padStart(2, '0'), screening: h.tokens, hits: h.hits }));
+  const errPct = t.hits ? t.errors / t.hits * 100 : 0, avgH = hs.length ? hs.reduce((n, h) => n + h.hits, 0) / hs.length : 0, peak = hs.reduce((n, h) => Math.max(n, h.hits), 0);
+  const ratio = avgH ? peak / avgH : 0, med = Number(d.avg_ms) || 0;
+  const pill = (ok, okT, badT) => `<span class="mn-p${ok ? '' : ' w'}">${ok ? okT || 'AMAN' : badT || 'CEK'}</span>`;
+  const row = (a, b, p) => `<div class="mn-r"><div><b>${a}</b><small>${b}</small></div>${p}</div>`;
+  const has = t.hits !== undefined && d.last;
+  const bars = (list, color, fmt) => { const mx = Math.max(1, ...list.map(x => x[1])); return list.length ? list.map(x => `<div class="mn-t"><b>${esc(x[0])}</b><span>${fmt(x)}</span></div><div class="mn-bar"><i style="width:${Math.max(2, x[1] / mx * 100)}%;background:${color}"></i></div>`).join('') : '<small>Belum ada data.</small>'; };
+  const kpi = (l, v, s, dk) => `<div class="mn-c${dk ? ' dk' : ''}"><small>${l}</small><b class="v">${v}</b><small>${s}</small></div>`;
+  const allTok = (d.models || []).reduce((n, m) => n + Number(m.tokens), 0);
+  el.innerHTML = `<div class="mn-w">${head(has ? 'Data terakhir ' + (lastMin < 1 ? 'baru saja' : lastMin + ' menit lalu') + (since ? ' · tercatat sejak ' + since.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' }) : '') : 'Token AI dan hit n8n')}
+    ${!d.last ? '<div class="mn-note">Belum ada data. Aktifkan workflow "Comet Monitor" di n8n (perlu credential n8n API).</div>' : lastMin > 15 ? '<div class="mn-note">Pengumpul tidak mengirim data lebih dari 15 menit. Cek workflow "Comet Monitor" di n8n.</div>' : ''}
+    <div class="mn-k">${kpi('Token hari ini', mnN(mnTok(t)), mnDiff(mnTok(t), mnTok(y), 'kemarin'), true)}${kpi('Token 7 hari', mnN(sum(w1)), full0 ? mnDiff(sum(w1), sum(w0), '7 hari sebelumnya') : 'pembanding setelah 14 hari')}${kpi('Biaya bulan ini', d.cost_month ? 'Rp ' + mnN(d.cost_month) : '–', !d.cost_month ? 'harga model belum diisi' : d.unpriced ? 'sebagian model belum ada harga' : 'estimasi')}${kpi('Panggilan AI hari ini', mnN(t.calls), 'gagal ' + (t.fail || 0))}${kpi('Hit n8n hari ini', mnN(t.hits), mnDiff(t.hits, y.hits, 'kemarin'))}${kpi('Error n8n hari ini', mnN(t.errors), errPct.toFixed(1).replace('.', ',') + '% dari hit')}</div>
+    <div class="mn-main"><div class="mn-c ch"><div class="mn-h"><h2>Token AI (batang) dan hit n8n (area)</h2><div class="mn-seg"><button type="button" data-mn="week" aria-pressed="${MN.range === 'week'}">7 hari</button> <button type="button" data-mn="today" aria-pressed="${MN.range !== 'week'}">Hari ini</button></div></div>
+      <div class="mn-lg">${MN.range === 'week' ? MN_F.map(f => `<span><i style="background:${f[2]}"></i>${f[1]}</span>`).join('') : '<span><i style="background:#2E4A3C"></i>Token AI per jam</span>'}<span><i style="background:#C2410C;border-radius:99px"></i>Hit n8n</span></div>${pts.length ? mnChart(pts) : '<small>Belum ada data.</small>'}</div>
+      <div class="mn-c up"><h2>Perlu upgrade?</h2>${has ? row('Error di atas 1%', 'hari ini ' + errPct.toFixed(1).replace('.', ',') + '%', pill(errPct <= 1)) + row('Durasi tengah di atas 3 detik', (med / 1000).toFixed(1).replace('.', ',') + ' detik', pill(med <= 3000)) + row('Jam puncak di atas 3x rata-rata', ratio ? ratio.toFixed(1).replace('.', ',') + 'x' : '–', pill(ratio <= 3)) : '<small>Menunggu data.</small>'}${row('CPU / RAM di atas 80%', 'tidak terbaca dari sini, cek panel Sumopod', pill(false, '', 'MANUAL'))}<small style="margin-top:8px">Kalau hit melonjak, kurangi dulu pengecekan berkala app Comet sebelum upgrade.</small></div></div>
+    <div class="mn-3"><div class="mn-c"><h2>Per model (7 hari)</h2>${bars((d.models || []).map(m => [m.model, Number(m.tokens)]), '#2E4A3C', x => mnN(x[1]) + ' · ' + Math.round(x[1] / (allTok || 1) * 100) + '%')}</div>
+      <div class="mn-c"><h2>Hit per entry point (hari ini)</h2>${bars((d.entries || []).slice(0, 6).map(e => [MN_E[e.entry] || e.entry, Number(e.n)]), '#C2410C', x => mnN(x[1]))}</div>
+      <div class="mn-c"><h2>Rata-rata token per panggilan</h2>${(d.features || []).map(f => row((MN_F.find(x => x[0] === f.feature) || MN_F[3])[1], mnN(f.calls) + ' panggilan, 7 hari', `<b>${mnN(f.per_call)}</b>`)).join('') || '<small>Belum ada data.</small>'}<small style="margin-top:8px">Agent QA harian belum ikut terhitung.</small></div></div></div>`;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-mn]'); if (!b) return;
+  if (b.dataset.mn === 'refresh') { MN.at = 0; return monLoad(true); }
+  MN.range = b.dataset.mn; monDraw();
 });
 
 </script>
