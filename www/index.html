@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700..900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700..900&family=JetBrains+Mono:wght@400;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#F5F6F4; --cd:#FFFFFF; --tx:#111111; --mu:#6B7068; --ln:#E8EAE6;
@@ -859,6 +859,40 @@ body.rszing,body.rszing *{cursor:col-resize!important;user-select:none!important
 .mn-qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 28px;margin:12px 0 0}
 .mn-q>div{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:5px}
 @media (max-width:1099px){#mon .db{padding-bottom:20px}.mn-v .db-c{padding:16px 14px}.mn-a,.mn-b,.mn-g,.mn-t{flex-basis:100%}.mn-st{flex-basis:100%}.mn-ms{flex-basis:100%;gap:12px}.mn-bar>span{width:116px}}
+#mon.term{background:#0a0f0c;color:#d9e7dc;font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace}
+.app:not(.desk):has(#mon.term.show),.app:not(.desk):has(#mon.term.show) :is(.list,.pane,.dbody){background:#0a0f0c}
+.tm{padding:20px 20px 28px;display:flex;flex-direction:column;gap:20px}
+.tm p{margin:0}.tm em{font-style:normal}
+.tm-m,#mon .tm-m{color:#86a08e;font-size:11.5px;font-weight:400}.tm .tm-w{color:#ffc857}
+.tm-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.tm-top>div:last-child{display:flex;gap:6px;flex-wrap:wrap}
+#mon .tm h1{margin:0 0 3px;font-size:19px}.tm h1 em{color:#b7f23c}
+.tm-chip{font-family:inherit;font-size:12px;font-weight:700;line-height:1.2;border:1px solid #24362b;border-radius:4px;background:transparent;color:#d9e7dc;padding:9px 10px;cursor:pointer}
+.tm-top .tm-chip[aria-pressed=true]{background:#b7f23c;border-color:#b7f23c;color:#0a0f0c}.tm-cmd .tm-chip[aria-pressed=true]{border-color:#b7f23c;color:#b7f23c}
+.tm-box{position:relative;border:1px solid #24362b;border-radius:6px;background:#0e1511;padding:18px 14px 13px;min-width:0}
+#mon .tm-box>h2{position:absolute;top:-8px;left:12px;margin:0;background:#0a0f0c;padding:0 8px;font-size:11px;line-height:16px;letter-spacing:.08em;color:#b7f23c}
+.tm-r{position:absolute;top:-8px;right:14px;background:#0a0f0c;padding:0 8px;font-size:11px;line-height:16px;color:#86a08e}
+.tm-row{display:flex;flex-wrap:wrap;gap:20px 16px;align-items:stretch}.tm-a{flex:3 1 620px}.tm-b{flex:2 1 400px}
+.tm-seg{display:flex;gap:2px;min-width:0}.tm-seg i{flex:1 1 0;height:10px;background:#1b2a21}
+.tm-st{display:flex;gap:14px 26px;align-items:center;flex-wrap:wrap}.tm-v{flex:0 1 330px}.tm-v b{display:block;font-size:21px;margin-bottom:4px}
+.tm-gs{display:flex;gap:20px;flex:1 1 420px}.tm-g{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:5px}.tm-g>b{font-size:20px}
+.tm-big{display:flex;align-items:baseline;gap:6px 12px;flex-wrap:wrap;margin-bottom:10px}.tm-big>b{font-size:34px}
+.tm-tr{display:grid;grid-template-columns:90px minmax(0,108px) 40px 56px 56px 62px 30px minmax(40px,1fr);gap:8px;align-items:center;font-size:12px;border-top:1px solid #24362b;padding:10px 0}
+.tm-tr>:nth-child(n+3):nth-child(-n+7){text-align:right}.tm-tr>:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tm-th{border:0;padding:0 0 6px;color:#86a08e;font-size:11px}
+.tm-foot{border-top:1px solid #24362b;padding-top:9px!important;line-height:1.7}
+.tm-fm{border-top:1px solid #24362b;padding:9px 0}.tm-fm>div{display:flex;justify-content:space-between;gap:8px;font-size:13px}.tm-fm>p{margin:3px 0 6px}
+.tm-bar{display:flex;gap:10px;align-items:center;font-size:12px;padding:5px 0}.tm-bar>span:first-child{width:136px;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tm-bar>.tm-seg{flex:1}.tm-bar>b{width:44px;text-align:right}
+.tm-lg{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;margin-bottom:8px}
+.tm-read{font-size:12px;background:#142019;border-left:3px solid #b7f23c;padding:6px 10px;margin-bottom:10px}
+.tm .mn-ch button{border-radius:0}.tm .mn-ch button[aria-pressed=true]{background:rgba(217,231,220,.09)}
+.tm-log{display:grid;grid-template-columns:66px 76px minmax(0,1fr) 52px 46px 34px;gap:8px;font-size:12px;padding:5px 0;white-space:nowrap}.tm-log>:nth-child(n+3){text-align:right}
+.tm-tip{display:flex;gap:10px;font-size:12px;padding:6px 0}.tm-tip p{line-height:1.5}
+.tm-q{padding:5px 0}.tm-q>div{display:flex;justify-content:space-between;gap:8px;font-size:12px;margin-bottom:5px}.tm-q+p{padding-top:4px}
+.tm-cmd{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tm-cmd form{display:flex;gap:8px;align-items:center;flex:1 1 260px;min-width:0}.tm-cmd label{color:#b7f23c;font-weight:800;font-size:13px}
+.tm-cmd input{flex:1;min-width:0;background:transparent;border:0;border-bottom:1px solid #24362b;border-radius:0;color:#d9e7dc;font-family:inherit;font-size:16px;padding:6px 0;caret-color:#b7f23c}.tm-cmd input::placeholder{color:#5f7566;font-size:12px}
+.tm-cmd input:focus{outline:0;border-bottom-color:#b7f23c}
+.tm pre{margin:10px 0 0;font-family:inherit;font-size:12px;line-height:1.7;white-space:pre-wrap;min-height:41px}
+.tm button:focus-visible{outline:2px solid #b7f23c;outline-offset:2px}
+@media (max-width:1099px){.tm{padding:16px 12px 20px}.tm-a,.tm-b{flex-basis:100%}.tm-v{flex-basis:100%}.tm-v b{font-size:18px}.tm-gs{flex-basis:100%;gap:12px}.tm-g>b{font-size:16px}.tm-bar>span:first-child{width:124px}.tm-log{grid-template-columns:44px 70px minmax(0,1fr) 46px 40px 30px;gap:6px;font-size:11px}}
 #qa{position:fixed;inset:0 0 calc(80px + env(safe-area-inset-bottom)) 0;z-index:5;background:var(--bg);display:none;overflow-y:auto;color:#151515}
 #qa.show{display:block}
 .app.desk #qa{inset:0 0 0 84px}
@@ -2784,7 +2818,7 @@ document.addEventListener('click', async e => {
 
 
 /* ======================= MONITOR (token AI dan hit n8n, Supabase comet_monitor) ======================= */
-let MN = { data: null, at: 0, busy: false, err: '', range: 'today' };
+let MN = { data: null, at: 0, busy: false, err: '', range: 'today', sel: null, cmd: 'help', w: 0, skin: (() => { try { return localStorage.getItem('comet-mon-skin') === 'term' ? 'term' : 'normal'; } catch (e) { return 'normal'; } })() };
 const MN_W = { chat: 'Live chat (duta apps all in)', screening: 'Screening (Comet Prospek)', konten: 'Konten + laporan' };
 const MN_F = [['chat', 'Live chat', '#b7f23c'], ['screening', 'Screening', '#2E4A3C'], ['konten', 'Konten + laporan', '#7c5cff'], ['lain', 'Lainnya', '#b5b5b0']];
 const MN_E = { 'Webhook Agen1': 'tiket-agen (app Comet)', 'Webhook Pelanggan1': 'chat Nuvera', 'Webhook Chat Duta Kasir1': 'chat Duta Kasir', 'Webhook Tiket': 'tiket Nuvera', 'Webhook Tiket Duta Kasir1': 'tiket Duta Kasir', 'Webhook Daftar': 'daftar Nuvera', 'Webhook Daftar Duta Kasir1': 'daftar Duta Kasir', 'Webhook Reset PIN': 'reset PIN Nuvera', 'Webhook Reset PIN Duta Kasir1': 'reset PIN Duta Kasir', 'Webhook Tebar': 'Tebar (DM dan komentar)' };
@@ -2826,6 +2860,115 @@ function mnRead(p) {
   const t = MN_F.filter(f => Number(p[f[0]])).map(f => mnN(p[f[0]]) + ' token ' + f[1].toLowerCase());
   return p.long + ': ' + mnN(p.hits) + ' hit, ' + (t.length ? t.join(', ') : 'tidak ada pemakaian AI');
 }
+/* ---------- tampilan Terminal ---------- */
+const MN_C = { chat: '#B7F23C', screening: '#5EE6C8', konten: '#B28CFF', lain: '#86A08E' };
+const MN_S = { chat: 'live-chat', screening: 'screening', konten: 'konten', lain: 'lainnya' };
+const mnKey = f => MN_S[f] ? f : 'lain';
+const mnFull = n => (Number(n) || 0).toLocaleString('id-ID');
+const mnSec = ms => ((Number(ms) || 0) / 1000).toFixed(1).replace('.', ',') + 's';
+function mnBox(title, body, cls, right) { return `<section class="tm-box ${cls || ''}"><h2>${title}</h2>${right ? `<span class="tm-r">${right}</span>` : ''}${body}</section>`; }
+function mnSeg(r, color, n) {
+  const on = r > 0 ? Math.max(1, Math.round(Math.min(1, r) * n)) : 0;
+  let s = '';
+  for (let i = 0; i < n; i++) s += i < on ? `<i style="background:${color}"></i>` : '<i></i>';
+  return `<span class="tm-seg" aria-hidden="true">${s}</span>`;
+}
+function mnTermChart(pts, W, pick) {
+  const m = W < 520, L = m ? 34 : 44, cw = (W - L) / Math.max(pts.length, 1), bw = Math.max(3, Math.min(cw * .7, 52)), ch = 9, gap = 2, N1 = 9, N2 = 6;
+  const unit = (max, n) => { const raw = Math.max(max, n) / n, x = Math.pow(10, Math.floor(Math.log10(raw))); return [1, 2, 2.5, 3, 4, 5, 6, 8, 10].map(k => k * x).find(v => v >= raw) || 10 * x; };
+  const u1 = unit(Math.max(0, ...pts.map(p => mnTok(p))), N1), u2 = unit(Math.max(0, ...pts.map(p => p.hits)), N2);
+  const y1 = 14 + N1 * (ch + gap), T2 = y1 + 26, y2 = T2 + N2 * (ch + gap), H = y2 + 20;
+  const short = n => n >= 1000 ? String(Math.round(n / 100) / 10).replace('.', ',') + 'rb' : String(Math.round(n));
+  const cell = (x, y, c) => `<rect x="${x}" y="${y}" width="${bw}" height="${ch}" fill="${c}"/>`;
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" aria-hidden="true" style="display:block">`;
+  s += `<text x="0" y="9" font-size="10" fill="#86A08E">token (1 kotak = ${short(u1)})</text><text x="0" y="${T2 - 6}" font-size="10" fill="#86A08E">hit n8n (1 kotak = ${short(u2)})</text>`;
+  s += `<text x="0" y="${y1 - N1 * (ch + gap) + 10}" font-size="10" fill="#86A08E">${short(u1 * N1)}</text><text x="0" y="${y2 - N2 * (ch + gap) + 10}" font-size="10" fill="#86A08E">${short(u2 * N2)}</text>`;
+  const every = Math.max(1, Math.ceil(24 / cw));
+  pts.forEach((p, k) => {
+    const x = L + cw * k + (cw - bw) / 2, cols = [];
+    let sum = 0;
+    MN_F.forEach(f => { const v = Number(p[f[0]]) || 0; if (!v) return; sum += v; const upto = Math.min(N1, Math.max(cols.length + 1, Math.round(sum / u1))); while (cols.length < upto) cols.push(MN_C[f[0]]); });
+    for (let i = 0; i < N1; i++) s += cell(x, y1 - (i + 1) * (ch + gap), cols[i] || '#14201A');
+    const n = p.hits ? Math.max(1, Math.round(p.hits / u2)) : 0;
+    for (let i = 0; i < N2; i++) s += cell(x, y2 - (i + 1) * (ch + gap), i < n ? '#FF8A4C' : '#14201A');
+    if (k % every === 0) s += `<text x="${x + bw / 2}" y="${H - 4}" text-anchor="middle" font-size="11" fill="#86A08E">${p.label}</text>`;
+  });
+  s += '</svg>';
+  return `<div class="mn-ch">${s}${pts.map((p, k) => `<button type="button" data-mnh="${k}" aria-label="Rincian ${p.long}" aria-pressed="${k === pick}" style="left:${(L + cw * k) / W * 100}%;width:${cw / W * 100}%"></button>`).join('')}</div>`;
+}
+function mnCmd(line, M) {
+  const [c, ...rest] = String(line || '').trim().toLowerCase().split(/\s+/), a = rest.join(' ');
+  const nm = f => MN_S[mnKey(f.feature)];
+  const help = '1 hari ini · 2 7 hari · r muat ulang · t tampilan biasa · ← → pindah kolom · / ketik\nperintah: top · why error|durasi|lonjakan · flow chat|screening|konten · help';
+  if (!c || c === 'help') return help;
+  if (c === 'top') {
+    if (!M.feats.length) return 'belum ada pemakaian AI di rentang ini';
+    const p = M.feats.slice().sort((x, y) => y.per_call - x.per_call)[0], t = M.feats[0];
+    return `paling boros: ${nm(t)} ${mnFull(t.tokens)} token (${Math.round(t.tokens / (M.total || 1) * 100)}%)\npaling besar per call: ${nm(p)} ${mnFull(p.per_call)} token`;
+  }
+  if (c === 'why') {
+    if (a === 'error') return `${mnFull(M.t.errors)} error dari ${mnFull(M.t.hits)} hit hari ini = ${M.checks[0][1]} (batas 1%)`;
+    if (a.startsWith('durasi')) return `durasi tengah (median) semua eksekusi hari ini = ${M.checks[1][1]} (batas 3 dtk)`;
+    if (a === 'lonjakan') return M.ratio ? `jam tersibuk ${mnFull(M.peak)} hit, rata-rata ${mnFull(Math.round(M.avgH))} hit per jam = ${M.checks[2][1]} (batas 3x)` : 'belum ada data jam hari ini';
+    return 'pakai: why error · why durasi · why lonjakan';
+  }
+  if (c === 'flow') {
+    const key = Object.keys(MN_S).find(k => k === a || MN_S[k] === a), f = M.feats.find(x => mnKey(x.feature) === key);
+    if (!key) return 'pakai: flow chat · flow screening · flow konten';
+    if (!f) return `${MN_S[key]}: belum ada panggilan di rentang ini`;
+    const last = (M.d.log || []).find(l => mnKey(l.feature) === key);
+    return `${nm(f)}  ${f.model || ''}  ${mnFull(f.calls)} call  ${mnFull(f.tokens)} token  rata-rata ${mnSec(f.ms)}` + (last ? `\nterakhir ${new Date(last.at).toTimeString().slice(0, 8)}, ${mnFull(last.tokens)} token, ${last.fail ? 'gagal' : 'ok'}` : '');
+  }
+  return `perintah tidak dikenal: ${c} — ketik help`;
+}
+function mnTerm(el, M) {
+  const { d, week, checks, verdict, feats, total, calls, fail, en, hit, errs, pts, pick, tips, sb, stale } = M, narrow = el.clientWidth < 760;
+  const now = new Date(), when = now.toLocaleDateString('id-ID', { day: '2-digit', month: 'short' }) + ' ' + now.toTimeString().slice(0, 5);
+  const tag = stale ? ['[FAIL]', '#FF6B6B'] : verdict[0] === '!' ? ['[WARN]', '#FFC857'] : ['[ OK ]', '#B7F23C'];
+  const gauges = checks.map(c => { const col = c[3] > 1 ? '#FF6B6B' : '#B7F23C'; return `<div class="tm-g"><span class="tm-m">${c[0].toLowerCase()}</span><b>${c[1]}</b>${mnSeg(c[3], col, narrow ? 10 : 20)}<span class="tm-m">maks ${c[2]}</span></div>`; }).join('');
+  const status = mnBox('STATUS', `<div class="tm-st"><div class="tm-v"><b><em style="color:${tag[1]}">${tag[0]}</em> ${verdict[1]}</b><span class="tm-m">${verdict[2]}</span></div><div class="tm-gs">${gauges}</div></div>`);
+  const input = feats.reduce((n, f) => n + Number(f.input), 0), col = f => MN_C[mnKey(f.feature)], pc = f => Math.round(f.tokens / (total || 1) * 100), warn = f => f.per_call > 5000 ? ' class="tm-w"' : '';
+  const rows = !feats.length ? '<p class="tm-m">belum ada pemakaian AI di rentang ini</p>' : narrow
+    ? feats.map(f => `<div class="tm-fm"><div><b style="color:${col(f)}">${MN_S[mnKey(f.feature)]}</b><b>${mnFull(f.tokens)} <span class="tm-m">${pc(f)}%</span></b></div><p class="tm-m">${esc(f.model || '')} · ${mnFull(f.calls)} call · <span${warn(f)}>${mnFull(f.per_call)}/call</span></p>${mnSeg(f.tokens / (total || 1), col(f), 26)}</div>`).join('')
+    : `<div class="tm-tr tm-th"><span>ALUR</span><span>MODEL</span><span>CALL</span><span>/CALL</span><span>OUT</span><span>TOTAL</span><span>%</span><span>PORSI</span></div>` + feats.map(f => `<div class="tm-tr"><b style="color:${col(f)}">${MN_S[mnKey(f.feature)]}</b><span class="tm-m">${esc(f.model || '')}</span><span>${mnFull(f.calls)}</span><span${warn(f)}>${mnFull(f.per_call)}</span><span>${mnFull(f.tokens - f.input)}</span><b>${mnFull(f.tokens)}</b><span>${pc(f)}</span>${mnSeg(f.tokens / (total || 1), col(f), 14)}</div>`).join('');
+  const token = mnBox('TOKEN AI', `<div class="tm-big"><b>${mnFull(total)}</b><span class="tm-m">in ${mnFull(input)} · out ${mnFull(total - input)} · ${mnFull(calls)} call · ${mnFull(fail)} gagal</span></div>${rows}<p class="tm-m tm-foot">${d.cost_month ? 'biaya bulan ini Rp ' + mnFull(d.cost_month) + (d.unpriced ? ' (sebagian)' : '') : 'biaya: harga model belum diisi'} · <span class="tm-w">kuning = di atas 5.000 token per call</span></p>`, 'tm-a', 'urut: total ▼');
+  const top = Math.max(1, ...en.map(e => e[1])), busy = pts.length ? pts[pick] : null;
+  const slug = s => /alur lain$/.test(s) ? s : s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const hits = mnBox('HIT N8N', `<div class="tm-big"><b>${mnFull(hit)}</b><span class="tm-m">${mnFull(errs)} error${busy ? ' · puncak ' + mnFull(busy.hits) + ' (' + busy.long + ')' : ''}</span></div>` + (en.map(e => `<div class="tm-bar"><span>${esc(slug(e[0]))}</span>${mnSeg(e[1] / top, '#FF8A4C', narrow ? 14 : 20)}<b>${mnFull(e[1])}</b></div>`).join('') || '<p class="tm-m">belum ada data</p>'), 'tm-b');
+  const used = MN_F.filter(f => pts.some(p => Number(p[f[0]])));
+  const at = MN.sel != null && pts[MN.sel] ? MN.sel : pick;
+  const graph = mnBox(week ? 'PER HARI' : 'PER JAM', `<div class="tm-lg">${used.map(f => `<span style="color:${MN_C[f[0]]}">■ ${MN_S[f[0]]}</span>`).join('')}<span style="color:#FF8A4C">■ hit n8n</span></div><div class="tm-read" id="mn-read" aria-live="polite">${pts.length ? mnRead(pts[at]) : 'belum ada data'}</div><div id="mn-ch"></div>`, 'tm-a');
+  const today = now.toDateString();
+  const logRows = (d.log || []).slice(0, narrow ? 6 : 10).map(l => { const t = new Date(l.at), k = mnKey(l.feature); return `<div class="tm-log"><span class="tm-m">${t.toDateString() === today ? t.toTimeString().slice(0, narrow ? 5 : 8) : t.toLocaleDateString('id-ID', { day: '2-digit', month: '2-digit' })}</span><span style="color:${MN_C[k]}">${MN_S[k]}</span><span>${mnFull(l.calls)} call</span><b>${mnFull(l.tokens)}</b><span class="tm-m">${mnSec(l.ms)}</span><span style="color:${l.fail ? '#FF6B6B' : '#B7F23C'}">${l.fail ? 'gagal' : 'ok'}</span></div>`; }).join('');
+  const log = mnBox('LOG AI', (logRows || '<p class="tm-m">belum ada panggilan</p>') + '<p class="tm-m"><span style="color:#B7F23C">▌</span> menunggu panggilan berikutnya</p>', 'tm-b', 'terbaru di atas');
+  const todo = mnBox('SARAN', tips.map(x => { const info = x[0] === 'Isi harga model'; return `<div class="tm-tip"><b style="color:${info ? '#5EE6C8' : '#FFC857'}">[${info ? 'i' : '!'}]</b><div><b>${esc(x[0].toLowerCase().replace(/\bai\b/g, 'AI'))}</b><p class="tm-m">${esc(x[1])}</p></div></div>`; }).join('') || '<p class="tm-m">belum ada yang mendesak</p>', 'tm-a');
+  const q = (n, v, r) => `<div class="tm-q"><div><span>${n}</span><b>${v}</b></div>${mnSeg(r, r > .8 ? '#FF6B6B' : '#B7F23C', 30)}</div>`;
+  const mb = b => mnFull(Math.round(b / 1048576));
+  const supa = d.supabase ? mnBox('SUPABASE', q('database', mb(sb.db_bytes) + ' / 500 MB', sb.db_bytes / (500 * 1048576)) + q('file', mb(sb.file_bytes) + ' / 1.024 MB', sb.file_bytes / 1073741824) + q('koneksi', sb.conn + ' / ' + sb.conn_max, sb.conn / sb.conn_max) + '<p class="tm-m">egress (5 GB): lihat dashboard Supabase</p>', 'tm-b', 'nusavera-pos · free') : '';
+  const cmd = mnBox('PERINTAH', `<div class="tm-cmd"><form id="mn-form" autocomplete="off"><label for="mn-in">comet:~$</label><input id="mn-in" type="text" autocapitalize="none" spellcheck="false" enterkeyhint="go" placeholder="ketik perintah, lalu Enter"></form>${['help', 'top', 'why lonjakan', 'flow chat'].map(c => `<button type="button" class="tm-chip" data-mnc="${c}" aria-pressed="${MN.cmd === c}">${c}</button>`).join('')}</div><pre id="mn-out" aria-live="polite"></pre>`);
+  el.innerHTML = `<div class="tm">${mnTermHead(narrow, when, stale, M.lastMin)}${status}<div class="tm-row">${token}${hits}</div><div class="tm-row">${graph}${log}</div><div class="tm-row">${todo}${supa}</div>${cmd}<p class="tm-m">token dihitung dari alur n8n · agent QA harian belum ikut</p></div>`;
+  $('#mn-out').textContent = mnCmd(MN.cmd, M);
+  const run = v => { MN.cmd = v; $('#mn-out').textContent = mnCmd(v, M); el.querySelectorAll('[data-mnc]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mnc === v)); };
+  el.querySelectorAll('[data-mnc]').forEach(b => { b.onclick = () => run(b.dataset.mnc); });
+  $('#mn-form').onsubmit = e => {
+    e.preventDefault();
+    const i = $('#mn-in'), v = i.value.trim().toLowerCase(); i.value = '';
+    const act = { '1': 'today', 'hari': 'today', '2': 'week', '7hari': 'week', 'r': 'refresh', 'reload': 'refresh', 't': 'skin', 'normal': 'skin' }[v];
+    if (act) return mnAct(act);
+    run(v || 'help');
+  };
+}
+function mnTermHead(narrow, when, stale, lastMin) {
+  const state = MODE !== 'live' || !MN.data ? '' : stale ? '<em style="color:#FF6B6B">● basi</em> · ' : '<em style="color:#B7F23C">● live</em> · ';
+  const b = (k, t, on) => `<button type="button" class="tm-chip" data-mn="${k}" aria-pressed="${!!on}">${t}</button>`;
+  return `<div class="tm-top"><div><h1><em>comet</em>@monitor</h1><span class="tm-m">${state}${when}${lastMin != null ? ' · data ' + (lastMin < 1 ? 'baru saja' : lastMin + ' mnt lalu') : ''}</span></div><div>${b('today', narrow ? 'hari ini' : '1 hari ini', MN.range === 'today')}${b('week', narrow ? '7 hari' : '2 7 hari', MN.range === 'week')}${b('refresh', narrow ? '⟳' : 'r muat ulang')}${b('skin', narrow ? 'biasa' : 't tampilan biasa')}</div></div>`;
+}
+function mnAct(k) {
+  if (k === 'refresh') { MN.at = 0; return monLoad(true); }
+  if (k === 'skin') { MN.skin = MN.skin === 'term' ? 'normal' : 'term'; try { localStorage.setItem('comet-mon-skin', MN.skin); } catch (e) {} }
+  else { MN.range = k; MN.sel = null; }
+  monDraw();
+}
 function mnTips(feats, total, costKnown) {
   const out = [], top = feats[0];
   const T = { screening: ['Saring post sebelum ke AI', 'Pakai kata kunci dulu, atau jarangkan jadwal screening.'], chat: ['Ringkas prompt bot chat', 'Pangkas instruksi dan riwayat yang ikut dikirim.'], konten: ['Hemat di konten dan laporan', 'Kurangi bahan yang ikut dikirim ke AI.'], lain: ['Cek alur yang paling boros', 'Pangkas isi prompt.'] };
@@ -2842,8 +2985,11 @@ function monDraw() {
   const since = d && d.since ? new Date(d.since) : null;
   const lastMin = d && d.last ? Math.round((Date.now() - new Date(d.last)) / 60000) : null;
   const sub = !d || !d.last ? 'Token AI, n8n, dan Supabase' : 'Diperbarui ' + (lastMin < 1 ? 'baru saja' : lastMin + ' menit lalu') + (since ? ' · tercatat sejak ' + since.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' }) : '');
-  const head = `<div class="db-r"><h1>Monitor<small>${sub}</small></h1><button type="button" class="db-chip" data-mn="today" aria-pressed="${!week}">Hari ini</button><button type="button" class="db-chip" data-mn="week" aria-pressed="${week}">7 hari</button><button type="button" class="db-chip" data-mn="refresh">Muat ulang</button></div>`;
-  if (MODE !== 'live' || !d) { el.innerHTML = `<div class="db">${head}<div class="db-c" style="margin-top:14px">${esc(MODE !== 'live' ? 'Tersedia di mode live setelah masuk.' : MN.err || 'Memuat data…')}</div></div>`; return; }
+  const head = `<div class="db-r"><h1>Monitor<small>${sub}</small></h1><button type="button" class="db-chip" data-mn="today" aria-pressed="${!week}">Hari ini</button><button type="button" class="db-chip" data-mn="week" aria-pressed="${week}">7 hari</button><button type="button" class="db-chip" data-mn="refresh">Muat ulang</button><button type="button" class="db-chip" data-mn="skin">Terminal</button></div>`;
+  const term = MN.skin === 'term';
+  el.classList.toggle('term', term);
+  MN.w = el.clientWidth;
+  if (MODE !== 'live' || !d) { const msg = MODE !== 'live' ? 'Tersedia di mode live setelah masuk.' : MN.err || 'Memuat data…'; if (term) { el.innerHTML = `<div class="tm">${mnTermHead(el.clientWidth < 760, new Date().toTimeString().slice(0, 5), false, null)}${mnBox('STATUS', `<div class="tm-v"><b><em style="color:${MN.err ? '#FF6B6B' : '#5EE6C8'}">${MN.err ? '[FAIL]' : '[ .. ]'}</em> ${esc(msg)}</b></div>`)}</div>`; return; } el.innerHTML = `<div class="db">${head}<div class="db-c" style="margin-top:14px">${esc(msg)}</div></div>`; return; }
   const days = d.days || [], t = days[days.length - 1] || {}, w1 = days.slice(-7);
   const hours = d.hours || [], first = hours.findIndex(h => h.hits || h.tokens), hs = first < 0 ? [] : hours.slice(first);
   const num = v => v.toFixed(1).replace('.', ',');
@@ -2882,21 +3028,35 @@ function monDraw() {
   const quota = (label, val, r) => `<div class="mn-q${r > .8 ? ' w' : ''}"><div><span>${label}</span><b>${val}</b></div><i><i style="width:${Math.min(100, r * 100)}%"></i></i></div>`;
   const supa = d.supabase ? `<section class="db-c"><div class="mn-h"><h2>Supabase · nusavera-pos</h2><span class="db-m">batas paket Free</span></div><div class="mn-qs">
     ${quota('Database', size(sb.db_bytes) + ' dari 500 MB', sb.db_bytes / (500 * 1048576))}${quota('Penyimpanan file', size(sb.file_bytes) + ' dari 1 GB', sb.file_bytes / 1073741824)}${quota('Koneksi database', sb.conn + ' dari ' + sb.conn_max, sb.conn / sb.conn_max)}</div><p class="db-m">Egress (batas 5 GB) dilihat di dashboard Supabase.</p></section>` : '';
-  el.innerHTML = `<div class="db">${head}<div class="mn-v">
+  const keep = el.scrollTop, typed = $('#mn-in') ? [$('#mn-in').value, document.activeElement === $('#mn-in')] : null;
+  if (term) mnTerm(el, { d, week, t, checks, verdict, stale, lastMin, ratio, peak, avgH, feats, total, calls, fail, en, hit, errs, pts, pick, tips, sb });
+  else el.innerHTML = `<div class="db">${head}<div class="mn-v">
     <section class="db-c mn-ok${verdict[0] === '!' ? ' w' : ''}"><div class="mn-st"><i>${verdict[0]}</i><div><b>${verdict[1]}</b><span class="db-m">${verdict[2]}</span></div></div><div class="mn-ms">${checks.map(c => meter(...c)).join('')}</div></section>
     <div class="mn-row">${token}${hits}</div><div class="mn-row">${graph}${todo}</div>${supa}
     <p class="db-m">Token dihitung dari alur n8n. Agent QA harian belum ikut.</p></div></div>`;
   const box = $('#mn-ch');
   if (box && pts.length) {
-    box.innerHTML = mnChart(pts, Math.max(280, box.clientWidth), pick);
-    box.querySelectorAll('[data-mnh]').forEach(b => { b.onclick = b.onmouseenter = b.onfocus = () => { $('#mn-read').textContent = mnRead(pts[b.dataset.mnh]); box.querySelectorAll('[data-mnh]').forEach(x => x.setAttribute('aria-pressed', x === b)); }; });
+    const at = MN.sel != null && pts[MN.sel] ? MN.sel : pick;
+    box.innerHTML = (term ? mnTermChart : mnChart)(pts, Math.max(280, box.clientWidth), at);
+    $('#mn-read').textContent = mnRead(pts[at]);
+    box.querySelectorAll('[data-mnh]').forEach(b => { b.onclick = b.onmouseenter = b.onfocus = () => { MN.sel = +b.dataset.mnh; $('#mn-read').textContent = mnRead(pts[MN.sel]); box.querySelectorAll('[data-mnh]').forEach(x => x.setAttribute('aria-pressed', x === b)); }; });
   }
+  el.scrollTop = keep;
+  if (typed && $('#mn-in')) { $('#mn-in').value = typed[0]; if (typed[1]) $('#mn-in').focus({ preventScroll: true }); }
 }
-window.addEventListener('resize', () => { if (view === 'mon') monDraw(); });
-document.addEventListener('click', e => {
-  const b = e.target.closest('[data-mn]'); if (!b) return;
-  if (b.dataset.mn === 'refresh') { MN.at = 0; return monLoad(true); }
-  MN.range = b.dataset.mn; monDraw();
+window.addEventListener('resize', () => { if (view === 'mon' && $('#mon').clientWidth !== MN.w) monDraw(); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-mn]'); if (b) mnAct(b.dataset.mn); });
+document.addEventListener('keydown', e => {
+  if (view !== 'mon' || e.ctrlKey || e.metaKey || e.altKey || $('#ovl').classList.contains('show')) return;
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) { if (e.key === 'Escape') e.target.blur(); return; }
+  const act = { '1': 'today', '2': 'week', r: 'refresh', t: 'skin' }[e.key];
+  if (act) { e.preventDefault(); return mnAct(act); }
+  if (e.key === '/' && $('#mn-in')) { e.preventDefault(); return $('#mn-in').focus(); }
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+    const all = [...document.querySelectorAll('#mon [data-mnh]')]; if (!all.length) return;
+    const cur = all.findIndex(x => x.getAttribute('aria-pressed') === 'true');
+    e.preventDefault(); all[Math.min(all.length - 1, Math.max(0, cur + (e.key === 'ArrowLeft' ? -1 : 1)))].click();
+  }
 });
 
 </script>
