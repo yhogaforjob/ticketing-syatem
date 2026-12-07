@@ -825,29 +825,20 @@ body.rszing,body.rszing *{cursor:col-resize!important;user-select:none!important
 .srcw .src.solo{background:transparent;border:0;padding:0;box-shadow:none}
 .srcw .src.solo .sic{width:22px;height:22px}
 /* Audit QA */
-#mon{position:fixed;inset:0 0 calc(80px + env(safe-area-inset-bottom)) 0;z-index:5;background:var(--bg);display:none;overflow-y:auto;color:#151515}
+#mon{position:fixed;inset:0 0 calc(80px + env(safe-area-inset-bottom)) 0;z-index:5;background:#f7f7f4;display:none;overflow-y:auto;color:#151515}
 #mon.show{display:block}
 .app.desk #mon{inset:0 0 0 84px}
-.mn-w{max-width:1500px;margin:0 auto;padding:18px 22px 28px;display:flex;flex-direction:column;gap:14px}
-.mn-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.mn-h h1{margin:0;font:800 28px 'Fraunces',Georgia,serif}.mn-h small{color:var(--mu);font-size:12px}
-.mn-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.mn-c{background:#fff;border:1px solid var(--ln);border-radius:18px;padding:13px 16px;min-width:0}
-.mn-c h2{margin:0 0 8px;font-size:15px}.mn-c small{color:#5E635B;font-size:11px;display:block}
-.mn-c b.v{display:block;font:800 26px 'Fraunces',Georgia,serif;margin:2px 0}
-.mn-c.dk{background:#27302E;border-color:#27302E;color:#fff}.mn-c.dk small{color:#C3C8C0}
-.mn-main{display:flex;flex-wrap:wrap;gap:14px}.mn-main>.ch{flex:999 1 560px}.mn-main>.up{flex:1 1 270px}
-.mn-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
-.mn-seg button{min-height:36px;padding:0 15px;border-radius:99px;border:1px solid var(--ln);background:#fff;color:#111;font-size:12px;font-weight:800;cursor:pointer}
-.mn-seg button[aria-pressed=true]{background:#111;color:#fff;border-color:#111}
-.mn-lg{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;margin:8px 0}.mn-lg span{display:flex;align-items:center;gap:5px}.mn-lg i{width:10px;height:10px;border-radius:3px;display:inline-block}
-.mn-r{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--ln);font-size:12px}
-.mn-r:first-of-type{border-top:0}
-.mn-bar{height:7px;border-radius:99px;background:#F2F3F0;margin:3px 0 9px}.mn-bar i{display:block;height:7px;border-radius:99px}
-.mn-t{display:flex;justify-content:space-between;gap:8px;font-size:12px}
-.mn-p{padding:3px 9px;border-radius:99px;font-size:11px;font-weight:800;white-space:nowrap;background:#DCFCE7;color:#14532D}
-.mn-p.w{background:#FEF3C7;color:#92400E}
-.mn-note{background:#FEF3C7;color:#92400E;border-radius:12px;padding:11px 14px;font-size:13px;font-weight:700}
+@media (min-width:1100px){.app.desk #mon{inset:8px 8px 8px 64px;border-radius:22px}}
+#mon .db{overflow:visible;padding-bottom:28px;width:100%}
+#mon .db-k{grid-template-columns:repeat(6,minmax(0,1fr))}
+#mon .db-2{grid-template-columns:minmax(0,4fr) minmax(0,1fr)}
+.mn-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mn-lg{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0}.mn-lg i{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+.mn-p{padding:2px 8px;border-radius:99px;font-size:11px;font-weight:700;white-space:nowrap;background:#e3efc8;color:#2e4a3c}
+.mn-p.w{background:#fef3c7;color:#92400e}
+.mn-note{background:#fef3c7;color:#92400e;border-radius:12px;padding:11px 14px;font-size:12.5px;font-weight:700;margin-top:14px}
+#mon small{color:#777;font-size:12px}
+@media (max-width:1099px){#mon .db{padding-bottom:20px}#mon .db-k{grid-template-columns:1fr 1fr}#mon .db-2,.mn-3{grid-template-columns:minmax(0,1fr)}}
 #qa{position:fixed;inset:0 0 calc(80px + env(safe-area-inset-bottom)) 0;z-index:5;background:var(--bg);display:none;overflow-y:auto;color:#151515}
 #qa.show{display:block}
 .app.desk #qa{inset:0 0 0 84px}
@@ -2774,7 +2765,7 @@ document.addEventListener('click', async e => {
 
 /* ======================= MONITOR (token AI dan hit n8n, Supabase comet_monitor) ======================= */
 let MN = { data: null, at: 0, busy: false, err: '', range: 'week' };
-const MN_F = [['chat', 'Live chat', '#111111'], ['screening', 'Screening', '#2E4A3C'], ['konten', 'Konten + laporan', '#7FA650'], ['lain', 'Lainnya', '#B7F23C']];
+const MN_F = [['chat', 'Live chat', '#b7f23c'], ['screening', 'Screening', '#2E4A3C'], ['konten', 'Konten + laporan', '#7c5cff'], ['lain', 'Lainnya', '#b5b5b0']];
 const MN_E = { 'Webhook Agen1': 'tiket-agen (app Comet)', 'Webhook Pelanggan1': 'chat Nuvera', 'Webhook Chat Duta Kasir1': 'chat Duta Kasir', 'Webhook Tiket': 'tiket Nuvera', 'Webhook Tiket Duta Kasir1': 'tiket Duta Kasir', 'Webhook Daftar': 'daftar Nuvera', 'Webhook Daftar Duta Kasir1': 'daftar Duta Kasir', 'Webhook Reset PIN': 'reset PIN Nuvera', 'Webhook Reset PIN Duta Kasir1': 'reset PIN Duta Kasir', 'Webhook Tebar': 'Tebar (DM dan komentar)' };
 function mnN(n) { n = Number(n) || 0; return n >= 1e6 ? (n / 1e6).toFixed(1).replace('.', ',') + ' jt' : n >= 10000 ? Math.round(n / 1000) + ' rb' : n.toLocaleString('id-ID'); }
 function mnDiff(a, b, vs) { if (!b) return 'belum ada pembanding'; const p = Math.round((a - b) / b * 100); return (p > 0 ? 'naik ' : p < 0 ? 'turun ' : 'tetap ') + Math.abs(p) + '% vs ' + vs; }
@@ -2792,8 +2783,8 @@ async function monLoad(force) {
   if (view === 'mon') monDraw();
 }
 setInterval(() => { if (view === 'mon' && !document.hidden) monLoad(false); }, 60000);
-function mnChart(pts) {
-  const vw = ($('#mon').clientWidth || 900) - 80, W = vw < 560 ? Math.max(280, vw) : 900, H = W < 560 ? 240 : 300, L = W < 560 ? 40 : 54, R = W < 560 ? 36 : 46, T = 22, B = 28, ph = H - T - B, step = (W - L - R) / Math.max(pts.length, 1);
+function mnChart(pts, W) {
+  const H = W < 560 ? 240 : 300, L = W < 560 ? 40 : 54, R = W < 560 ? 36 : 46, T = 22, B = 28, ph = H - T - B, step = (W - L - R) / Math.max(pts.length, 1);
   const nice = v => { const m = Math.pow(10, Math.floor(Math.log10(Math.max(v, 4)))); return Math.ceil(Math.max(v, 4) / m / 4) * 4 * m; };
   const tm = nice(Math.max(...pts.map(p => mnTok(p)))), hm = nice(Math.max(...pts.map(p => p.hits)) * 1.1), bw = Math.min(44, step * .6);
   let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Token AI dan hit n8n" style="display:block">`;
@@ -2801,7 +2792,7 @@ function mnChart(pts) {
   const xy = [];
   pts.forEach((p, k) => {
     const cx = L + step * k + step / 2; let y = T + ph;
-    MN_F.forEach(f => { const h = (Number(p[f[0]]) || 0) / tm * ph; if (!h) return; y -= h; s += `<rect x="${cx - bw / 2}" y="${y}" width="${bw}" height="${h}" fill="${f[2]}"><title>${f[1]}: ${mnN(p[f[0]])} token</title></rect>`; });
+    MN_F.forEach(f => { const h = (Number(p[f[0]]) || 0) / tm * ph; if (!h) return; y -= h; s += `<rect x="${cx - bw / 2}" y="${y}" width="${bw}" height="${h}" rx="4" fill="${f[2]}"><title>${f[1]}: ${mnN(p[f[0]])} token</title></rect>`; });
     if (k % Math.max(1, Math.ceil((W < 560 ? 40 : 30) / step)) === 0) s += `<text x="${cx}" y="${H - 8}" text-anchor="middle" font-size="12" fill="#5E635B">${p.label}</text>`;
     xy.push([cx, T + ph - p.hits / hm * ph, p.hits]);
   });
@@ -2814,8 +2805,8 @@ function monDraw() {
   const el = $('#mon'); if (!el) return;
   monLoad(false);
   const d = MN.data;
-  const head = sub => `<div class="mn-h"><div><h1>Monitor</h1><small>${sub}</small></div><div class="mn-seg"><button type="button" data-mn="refresh">Muat ulang</button></div></div>`;
-  if (MODE !== 'live' || !d) { el.innerHTML = `<div class="mn-w">${head('Token AI dan hit n8n')}<div class="mn-c">${esc(MODE !== 'live' ? 'Tersedia di mode live setelah masuk.' : MN.err || 'Memuat data…')}</div></div>`; return; }
+  const head = sub => `<div class="db-r"><h1>Monitor</h1><button type="button" class="db-chip" data-mn="week" aria-pressed="${MN.range === 'week'}">7 hari</button><button type="button" class="db-chip" data-mn="today" aria-pressed="${MN.range !== 'week'}">Hari ini</button><button type="button" class="db-chip" data-mn="refresh">Muat ulang</button></div><div class="db-m">${sub}</div>`;
+  if (MODE !== 'live' || !d) { el.innerHTML = `<div class="db">${head('Token AI dan hit n8n')}<div class="db-c" style="margin-top:14px">${esc(MODE !== 'live' ? 'Tersedia di mode live setelah masuk.' : MN.err || 'Memuat data…')}</div></div>`; return; }
   const days = d.days || [], t = days[days.length - 1] || {}, y = days[days.length - 2] || {};
   const w1 = days.slice(-7), w0 = days.slice(0, 7), sum = a => a.reduce((n, x) => n + mnTok(x), 0);
   const since = d.since ? new Date(d.since) : null;
@@ -2826,23 +2817,27 @@ function monDraw() {
   const pts = MN.range === 'week' ? w1.map(x => Object.assign({ label: new Date(x.d + 'T00:00:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'short' }) }, x))
     : hs.map(h => ({ label: String(h.h).padStart(2, '0'), screening: h.tokens, hits: h.hits }));
   const errPct = t.hits ? t.errors / t.hits * 100 : 0, avgH = hs.length ? hs.reduce((n, h) => n + h.hits, 0) / hs.length : 0, peak = hs.reduce((n, h) => Math.max(n, h.hits), 0);
-  const ratio = avgH ? peak / avgH : 0, med = Number(d.avg_ms) || 0;
-  const pill = (ok, okT, badT) => `<span class="mn-p${ok ? '' : ' w'}">${ok ? okT || 'AMAN' : badT || 'CEK'}</span>`;
-  const row = (a, b, p) => `<div class="mn-r"><div><b>${a}</b><small>${b}</small></div>${p}</div>`;
-  const has = t.hits !== undefined && d.last;
-  const bars = (list, color, fmt) => { const mx = Math.max(1, ...list.map(x => x[1])); return list.length ? list.map(x => `<div class="mn-t"><b>${esc(x[0])}</b><span>${fmt(x)}</span></div><div class="mn-bar"><i style="width:${Math.max(2, x[1] / mx * 100)}%;background:${color}"></i></div>`).join('') : '<small>Belum ada data.</small>'; };
-  const kpi = (l, v, s, dk) => `<div class="mn-c${dk ? ' dk' : ''}"><small>${l}</small><b class="v">${v}</b><small>${s}</small></div>`;
-  const allTok = (d.models || []).reduce((n, m) => n + Number(m.tokens), 0);
-  el.innerHTML = `<div class="mn-w">${head(has ? 'Data terakhir ' + (lastMin < 1 ? 'baru saja' : lastMin + ' menit lalu') + (since ? ' · tercatat sejak ' + since.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' }) : '') : 'Token AI dan hit n8n')}
-    ${!d.last ? '<div class="mn-note">Belum ada data. Aktifkan workflow "Comet Monitor" di n8n (perlu credential n8n API).</div>' : lastMin > 15 ? '<div class="mn-note">Pengumpul tidak mengirim data lebih dari 15 menit. Cek workflow "Comet Monitor" di n8n.</div>' : ''}
-    <div class="mn-k">${kpi('Token hari ini', mnN(mnTok(t)), mnDiff(mnTok(t), mnTok(y), 'kemarin'), true)}${kpi('Token 7 hari', mnN(sum(w1)), full0 ? mnDiff(sum(w1), sum(w0), '7 hari sebelumnya') : 'pembanding setelah 14 hari')}${kpi('Biaya bulan ini', d.cost_month ? 'Rp ' + mnN(d.cost_month) : '–', !d.cost_month ? 'harga model belum diisi' : d.unpriced ? 'sebagian model belum ada harga' : 'estimasi')}${kpi('Panggilan AI hari ini', mnN(t.calls), 'gagal ' + (t.fail || 0))}${kpi('Hit n8n hari ini', mnN(t.hits), mnDiff(t.hits, y.hits, 'kemarin'))}${kpi('Error n8n hari ini', mnN(t.errors), errPct.toFixed(1).replace('.', ',') + '% dari hit')}</div>
-    <div class="mn-main"><div class="mn-c ch"><div class="mn-h"><h2>Token AI (batang) dan hit n8n (area)</h2><div class="mn-seg"><button type="button" data-mn="week" aria-pressed="${MN.range === 'week'}">7 hari</button> <button type="button" data-mn="today" aria-pressed="${MN.range !== 'week'}">Hari ini</button></div></div>
-      <div class="mn-lg">${MN.range === 'week' ? MN_F.map(f => `<span><i style="background:${f[2]}"></i>${f[1]}</span>`).join('') : '<span><i style="background:#2E4A3C"></i>Token AI per jam</span>'}<span><i style="background:#C2410C;border-radius:99px"></i>Hit n8n</span></div>${pts.length ? mnChart(pts) : '<small>Belum ada data.</small>'}</div>
-      <div class="mn-c up"><h2>Perlu upgrade?</h2>${has ? row('Error di atas 1%', 'hari ini ' + errPct.toFixed(1).replace('.', ',') + '%', pill(errPct <= 1)) + row('Durasi tengah di atas 3 detik', (med / 1000).toFixed(1).replace('.', ',') + ' detik', pill(med <= 3000)) + row('Jam puncak di atas 3x rata-rata', ratio ? ratio.toFixed(1).replace('.', ',') + 'x' : '–', pill(ratio <= 3)) : '<small>Menunggu data.</small>'}${row('CPU / RAM di atas 80%', 'tidak terbaca dari sini, cek panel Sumopod', pill(false, '', 'MANUAL'))}<small style="margin-top:8px">Kalau hit melonjak, kurangi dulu pengecekan berkala app Comet sebelum upgrade.</small></div></div>
-    <div class="mn-3"><div class="mn-c"><h2>Per model (7 hari)</h2>${bars((d.models || []).map(m => [m.model, Number(m.tokens)]), '#2E4A3C', x => mnN(x[1]) + ' · ' + Math.round(x[1] / (allTok || 1) * 100) + '%')}</div>
-      <div class="mn-c"><h2>Hit per entry point (hari ini)</h2>${bars((d.entries || []).slice(0, 6).map(e => [MN_E[e.entry] || e.entry, Number(e.n)]), '#C2410C', x => mnN(x[1]))}</div>
-      <div class="mn-c"><h2>Rata-rata token per panggilan</h2>${(d.features || []).map(f => row((MN_F.find(x => x[0] === f.feature) || MN_F[3])[1], mnN(f.calls) + ' panggilan, 7 hari', `<b>${mnN(f.per_call)}</b>`)).join('') || '<small>Belum ada data.</small>'}<small style="margin-top:8px">Agent QA harian belum ikut terhitung.</small></div></div></div>`;
+  const ratio = avgH ? peak / avgH : 0, med = Number(d.avg_ms) || 0, has = !!d.last;
+  const num = v => v.toFixed(1).replace('.', ',');
+  const pill = (ok, bad) => `<span class="mn-p${ok ? '' : ' w'}">${ok ? 'Aman' : bad || 'Cek'}</span>`;
+  const chk = (a, b, p) => `<tr><td><b>${a}</b><br><small>${b}</small></td><td>${p}</td></tr>`;
+  const kpi = (l, v, s) => `<div class="db-c"><div class="db-m">${l}</div><b>${v}</b><div class="db-m">${s}</div></div>`;
+  const table = (title, cols, rows) => `<div class="db-c"><b>${title}</b>${rows.length ? `<table><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr>${rows.join('')}</table>` : '<p class="db-m">Belum ada data.</p>'}</div>`;
+  const allTok = (d.models || []).reduce((n, m) => n + Number(m.tokens), 0), allHit = (d.entries || []).reduce((n, e) => n + Number(e.n), 0);
+  const dot = c => `<i class="db-dot" style="background:${c}"></i>`;
+  const note = !d.last ? 'Belum ada data. Aktifkan workflow "Comet Monitor" di n8n (perlu credential n8n API).' : lastMin > 15 ? 'Pengumpul tidak mengirim data lebih dari 15 menit. Cek workflow "Comet Monitor" di n8n.' : '';
+  el.innerHTML = `<div class="db">${head(has ? 'Data terakhir ' + (lastMin < 1 ? 'baru saja' : lastMin + ' menit lalu') + (since ? ' · tercatat sejak ' + since.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' }) : '') : 'Token AI dan hit n8n')}
+    ${note ? `<div class="mn-note">${note}</div>` : ''}
+    <div class="db-k">${kpi('Token hari ini', mnN(mnTok(t)), mnDiff(mnTok(t), mnTok(y), 'kemarin'))}${kpi('Token 7 hari', mnN(sum(w1)), full0 ? mnDiff(sum(w1), sum(w0), '7 hari sebelumnya') : 'pembanding setelah 14 hari')}${kpi('Biaya bulan ini', d.cost_month ? 'Rp ' + mnN(d.cost_month) : '—', !d.cost_month ? 'harga model belum diisi' : d.unpriced ? 'sebagian model belum ada harga' : 'estimasi')}${kpi('Panggilan AI hari ini', mnN(t.calls), 'gagal ' + (t.fail || 0))}${kpi('Hit n8n hari ini', mnN(t.hits), mnDiff(t.hits, y.hits, 'kemarin'))}${kpi('Error n8n hari ini', mnN(t.errors), num(errPct) + '% dari hit')}</div>
+    <div class="db-2"><div class="db-c"><b>Token AI dan hit n8n ${MN.range === 'week' ? 'per hari' : 'per jam'}</b><div class="db-m mn-lg">${(MN.range === 'week' ? MN_F : [['', 'Token AI', '#2E4A3C']]).map(f => `<span><i style="background:${f[2]}"></i>${f[1]}</span>`).join('')}<span><i style="background:#C2410C"></i>Hit n8n</span></div><div id="mn-ch">${pts.length ? '' : '<p class="db-m">Belum ada data.</p>'}</div></div>
+      <div class="db-c"><b>Perlu upgrade?</b><table>${(has ? chk('Error di atas 1%', 'hari ini ' + num(errPct) + '%', pill(errPct <= 1)) + chk('Durasi di atas 3 detik', 'nilai tengah ' + num(med / 1000) + ' detik', pill(med <= 3000)) + chk('Lonjakan di atas 3x', ratio ? 'jam puncak ' + num(ratio) + 'x rata-rata' : '—', pill(ratio <= 3)) : '') + chk('CPU / RAM di atas 80%', 'cek di panel Sumopod', pill(false, 'Manual'))}</table><p class="db-m">Kalau hit melonjak, kurangi dulu pengecekan berkala app Comet sebelum upgrade.</p></div></div>
+    <div class="mn-3">${table('Per model (7 hari)', ['Model', 'Token', 'Porsi', 'Panggilan'], (d.models || []).map(m => `<tr><td>${esc(m.model)}</td><td><b>${mnN(m.tokens)}</b></td><td>${Math.round(m.tokens / (allTok || 1) * 100)}%</td><td>${mnN(m.calls)}</td></tr>`))}
+      ${table('Hit per entry point (hari ini)', ['Entry point', 'Hit', 'Porsi'], (d.entries || []).slice(0, 8).map(e => `<tr><td>${dot('#C2410C')}${esc(MN_E[e.entry] || e.entry)}</td><td><b>${mnN(e.n)}</b></td><td>${Math.round(e.n / (allHit || 1) * 100)}%</td></tr>`))}
+      ${table('Per fitur (7 hari)', ['Fitur', 'Panggilan', 'Rata-rata token'], (d.features || []).map(f => { const F = MN_F.find(x => x[0] === f.feature) || MN_F[3]; return `<tr><td>${dot(F[2])}${F[1]}</td><td>${mnN(f.calls)}</td><td><b>${mnN(f.per_call)}</b></td></tr>`; }))}</div>
+    <p class="db-m">Agent QA harian belum ikut terhitung.</p></div>`;
+  const box = $('#mn-ch'); if (box && pts.length) box.innerHTML = mnChart(pts, Math.max(280, box.clientWidth));
 }
+window.addEventListener('resize', () => { if (view === 'mon') monDraw(); });
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-mn]'); if (!b) return;
   if (b.dataset.mn === 'refresh') { MN.at = 0; return monLoad(true); }
