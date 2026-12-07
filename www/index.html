@@ -974,6 +974,34 @@ body.rszing,body.rszing *{cursor:col-resize!important;user-select:none!important
 #selbar button{border-radius:99px;padding:8px 14px;font-weight:800;background:#f1f1ed;color:#111}
 #selbar .go{background:#b7f23c}#selbar button[disabled]{opacity:.5}
 .app.desk #selbar{left:auto;right:24px;bottom:24px;width:380px}
+
+/* Portal Toko */
+#toko{position:fixed;inset:0 0 calc(80px + env(safe-area-inset-bottom)) 0;z-index:5;background:var(--bg);display:none;overflow-y:auto;color:#151515}
+#toko.show{display:block}
+.app.desk #toko{inset:0 0 0 84px}
+@media (min-width:1100px){.app.desk #toko{inset:8px 8px 8px 64px;border-radius:22px}}
+.pt{max-width:900px;margin:0 auto;padding:20px 16px 48px;display:flex;flex-direction:column;gap:14px}
+.pt h1{margin:0;font-size:23px;font-family:'Fraunces',Georgia,serif}.pt h2{margin:0;font-size:15px}
+.pt-m{color:var(--mu);font-size:12.5px;line-height:1.55;margin:0}
+.pt-c{background:#fff;border:1px solid var(--ln);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.pt-r{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pt-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;width:100%;text-align:left;background:#fff;border:1px solid var(--ln);border-radius:16px;padding:13px 14px;cursor:pointer;font:inherit;color:inherit}
+.pt-b{flex:none;width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:12.5px}
+.pt-tag{font-size:11.5px;font-weight:800;border-radius:999px;padding:5px 10px;background:#F2F3F0;color:#5F655C;white-space:nowrap}
+.pt-tag.auto{background:#EDE9FE;color:#5B21B6}.pt-tag.draft{background:#FEF3C7;color:#92400E}
+.pt-btn{min-height:44px;padding:0 15px;border-radius:12px;border:1.5px solid var(--ln);background:#fff;color:#151515;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.pt-btn.p{background:#111;border-color:#111;color:#fff}.pt-btn.d{color:#B42318}
+.pt-btn:disabled{opacity:.5}
+.pt-modes{display:flex;gap:8px;flex-wrap:wrap}
+.pt-mode{flex:1 1 150px;text-align:left;border:1.5px solid var(--ln);border-radius:13px;padding:11px 13px;background:#fff;cursor:pointer;font:inherit;color:#151515}
+.pt-mode b{display:block;font-size:14px}.pt-mode span{font-size:12px;color:var(--mu)}
+.pt-mode[aria-pressed=true]{border-color:#111;background:#EEFBD2}
+.pt label{display:flex;flex-direction:column;gap:6px;font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--mu);min-width:0}
+.pt input,.pt textarea{font:inherit;font-size:16px;font-weight:500;letter-spacing:normal;text-transform:none;border:1.5px solid var(--ln);border-radius:12px;padding:11px 13px;background:var(--bg);color:#151515;width:100%;min-width:0}
+.pt textarea{resize:vertical;line-height:1.5}
+.pt code{display:block;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;background:var(--bg);border-radius:10px;padding:11px 12px;overflow-wrap:anywhere}
+.pt-sw{width:40px;height:40px;border-radius:12px;border:3px solid #fff;cursor:pointer}.pt-sw[aria-pressed=true]{border-color:#B7F23C;box-shadow:0 0 0 1.5px #111}
+.pt-warn{font-size:13px;line-height:1.5;border-radius:12px;padding:11px 13px;background:#FEF3C7;color:#92400E;margin:0}
 </style>
 </head>
 <body>
@@ -985,6 +1013,7 @@ body.rszing,body.rszing *{cursor:col-resize!important;user-select:none!important
     <button class="rb" data-nav="qa" title="Audit QA" aria-label="Audit QA"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><span>Audit QA</span></button>
     <button class="rb" data-nav="pros" title="Prospek" aria-label="Prospek"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg><span>Prospek</span></button>
     <button class="rb" data-nav="kon" title="Konten" aria-label="Konten"><svg class="i" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><span>Konten</span></button>
+    <button class="rb" data-nav="toko" title="Portal Toko" aria-label="Portal Toko"><svg class="i" viewBox="0 0 24 24"><path d="M4 9l1-5h14l1 5M4 9v11h16V9M4 9h16M9 20v-6h6v6"/></svg><span>Toko</span></button>
     <button class="rb" data-nav="mon" title="Monitor" aria-label="Monitor"><svg class="i" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span>Monitor</span></button>
     <button class="rb" data-act="soon" data-what="Halaman Agen" title="Agen" aria-label="Agen"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6"/></svg><span>Agen</span></button>
     <button class="rb" data-act="conn" title="Penghubung Shopee" aria-label="Penghubung Shopee"><svg class="i" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span>Penghubung</span></button>
@@ -1008,6 +1037,7 @@ body.rszing,body.rszing *{cursor:col-resize!important;user-select:none!important
   <section id="pros" aria-label="Prospek"></section>
   <section id="kon" aria-label="Konten"></section>
   <section id="qa" aria-label="Audit QA"></section>
+  <section id="toko" aria-label="Portal Toko"></section>
   <section id="mon" class="term" aria-label="Monitor"></section>
   <div id="selbar" role="region" aria-label="Aksi tiket terpilih"></div>
   <div class="ovl" id="ovl"><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t"></div></div>
@@ -1383,6 +1413,7 @@ function applyMeta(m) {
   if (!CATS.lain) CATS.lain = { n: 'Lainnya', k: [] };
   CAT_ORDER = Object.keys(CATS);
   if (!APPS.shopee) APPS.shopee = { name: 'Shopee', c: '#D73211', b: '#FFE9E3' };
+  ptApply();
 }
 function initLive(m) {
   applyMeta(m);
@@ -1393,7 +1424,16 @@ function initLive(m) {
    lalu disegarkan di belakang. Tidak ada lagi layar "Menyambung ke server…" yang menutupi inbox. */
 const cacheGet = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
 const cacheSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
-function cacheClear() { try { ['comet-meta', 'comet-cache'].forEach(k => localStorage.removeItem(k)); } catch (e) {} }
+function cacheClear() { try { ['comet-meta', 'comet-cache', 'comet-stores'].forEach(k => localStorage.removeItem(k)); } catch (e) {} }
+/* Portal Toko: status dibuat di sini karena sudah dipakai saat aplikasi mulai */
+const PT_HOOK = API.replace(/tiket-agen$/, 'comet-masuk'), PT_CHAT = API.replace(/tiket-agen$/, 'nuvera-chat');
+const PT_MODE = { auto: ['Otomatis', 'AI langsung membalas'], draft: ['Draf dulu', 'AI menyiapkan, kamu yang kirim'], off: ['Mati', 'Hanya manusia'] };
+const PT_COL = ['#166534', '#1D4ED8', '#B45309', '#6D28D9', '#B42318', '#0F766E'];
+let PT = { stores: cacheGet('comet-stores') || [], shops: [], sel: null, edit: {}, err: '', loaded: false, busy: false, ask: '', show: false, adding: false };
+const ptRpc = (fn, body) => sbRpc(fn, Object.assign({ p_key: CFG.key }, body || {}));
+function ptApply() {
+  PT.stores.filter(x => !x.builtin).forEach(x => (x.sources || []).forEach(a => { APPS[a] = { name: x.name, c: x.color, b: x.color + '1f' }; }));
+}
 async function bootLive() {
   const cm = cacheGet('comet-meta'), cr = cacheGet('comet-cache');
   if (cm && cm.ok && cr && cr.email === CFG.email) {
@@ -1402,7 +1442,7 @@ async function bootLive() {
     go('list');
     api('meta').then(m => {
       if (!m || !m.ok) return;
-      applyMeta(m); cacheSet('comet-meta', m);
+      applyMeta(m); cacheSet('comet-meta', m); ptLoad();
       if (isWide()) renderListKeep(); else if (view === 'list' || view === 'dash') renderKeepScroll();
     }).catch(() => {});
     return;
@@ -1577,7 +1617,7 @@ function aiFmt(t) {
 function msgHtml(m) { return `<div class="msg ${m.f}${m.ai ? ' ai' : ''}">${m.ai ? `<div class="aib">${AI_LOGO}Dibalas Nebula AI · otomatis</div>` : ''}${esc(m.t)}<time>${hhmm(m.at)}${m.pending ? ' · mengirim…' : ''}${m.fail ? ' · GAGAL terkirim' : ''}</time></div>`; }
 const isAiLast = t => { const m = t.msgs[t.msgs.length - 1]; return m ? !!m.ai : !!t.lastAi; };
 /* Tiket yang masih ditangani Nebula AI (assigned_to = Duta Agent di n8n): manusia hanya melihat sampai menekan Ambil alih */
-const aiOwned = t => (['nv', 'web', 'ig_dm', 'fb_dm'].includes(t.app) || /_comment$/.test(t.app)) && t.status !== 'resolved' && t.assigned === 'Duta Agent';
+const aiOwned = t => (['nv', 'web', 'ig_dm', 'fb_dm'].includes(t.app) || /_comment$/.test(t.app) || /^s[0-9a-f]{6}$/.test(t.app)) && t.status !== 'resolved' && t.assigned === 'Duta Agent';
 const isAiT = t => aiOwned(t) || isAiLast(t);
 /* Tiket nv/web yang dipegang manusia boleh dikembalikan ke Nebula AI */
 const canHand = t => MODE === 'live' && ['nv', 'web', 'ig_dm', 'fb_dm'].includes(t.app) && t.status === 'progress' && !aiOwned(t);
@@ -2187,7 +2227,7 @@ document.addEventListener('pointerdown', e => {
 document.addEventListener('contextmenu', e => { if (SELM && e.target.closest('.kc,.card,.trow')) e.preventDefault(); });
 
 function openMenu() {
-  $('#sheet').innerHTML = `<h3 id="sh-t">Pengaturan</h3><p>Masuk sebagai <b>${esc((CFG && CFG.email) || '')}</b>${CFG && CFG.agent ? ' · ' + esc(CFG.agent) : ''}.</p><button class="btn pri" data-nav="mon">Monitor AI dan n8n</button><button class="btn sec" data-act="bell">Cek pembaruan aplikasi</button><button class="btn sec" data-act="logout" style="color:#B42318">Keluar</button><button class="btn sec" data-act="upd-close">Tutup</button>`;
+  $('#sheet').innerHTML = `<h3 id="sh-t">Pengaturan</h3><p>Masuk sebagai <b>${esc((CFG && CFG.email) || '')}</b>${CFG && CFG.agent ? ' · ' + esc(CFG.agent) : ''}.</p><button class="btn pri" data-nav="toko">Portal Toko (toko dan AI)</button><button class="btn sec" data-nav="mon">Monitor AI dan n8n</button><button class="btn sec" data-act="bell">Cek pembaruan aplikasi</button><button class="btn sec" data-act="logout" style="color:#B42318">Keluar</button><button class="btn sec" data-act="upd-close">Tutup</button>`;
   $('#ovl').classList.add('show');
 }
 function renderListKeep() {
@@ -2203,17 +2243,18 @@ function render() {
   $('#kon').classList.toggle('show', view === 'kon');
   $('#qa').classList.toggle('show', view === 'qa');
   $('#mon').classList.toggle('show', view === 'mon');
+  $('#toko').classList.toggle('show', view === 'toko');
   const w = !full && window.matchMedia('(min-width:768px)').matches;
   $('#app').classList.toggle('wide', w);
   $('#app').classList.toggle('lgm', full);
   $('#app').classList.toggle('desk', w && window.matchMedia('(min-width:1100px)').matches);
-  $('#app').classList.toggle('gm', w && window.matchMedia('(min-width:1100px)').matches && (view === 'dash' || view === 'pros' || view === 'kon' || view === 'qa' || view === 'mon' || !detailVisible()));
+  $('#app').classList.toggle('gm', w && window.matchMedia('(min-width:1100px)').matches && (view === 'dash' || view === 'pros' || view === 'kon' || view === 'qa' || view === 'mon' || view === 'toko' || !detailVisible()));
   $('#nav').style.display = (full || (!w && view === 'detail')) ? 'none' : 'flex';
   document.querySelectorAll('#nav button,#rail [data-nav]').forEach(b => b.removeAttribute('aria-current'));
-  if (!full) document.querySelectorAll(`#nav [data-nav="${['dash', 'pros', 'kon', 'qa', 'mon'].includes(view) ? view : 'list'}"],#rail [data-nav="${['dash', 'pros', 'kon', 'qa', 'mon'].includes(view) ? view : 'list'}"]`).forEach(b => b.setAttribute('aria-current', 'page'));
+  if (!full) document.querySelectorAll(`#nav [data-nav="${['dash', 'pros', 'kon', 'qa', 'mon', 'toko'].includes(view) ? view : 'list'}"],#rail [data-nav="${['dash', 'pros', 'kon', 'qa', 'mon', 'toko'].includes(view) ? view : 'list'}"]`).forEach(b => b.setAttribute('aria-current', 'page'));
   document.querySelectorAll('#nav [data-nav="list"],#rail [data-nav="list"]').forEach(b => b.classList.toggle('wt', !full && anyWait()));
   $('#rail-ava').textContent = initials(); refreshBell();
-  $('#nfab').style.display = full || view === 'pros' || view === 'kon' || view === 'dash' || view === 'qa' || view === 'mon' ? 'none' : '';
+  $('#nfab').style.display = full || view === 'pros' || view === 'kon' || view === 'dash' || view === 'qa' || view === 'mon' || view === 'toko' ? 'none' : '';
   $('#app').classList.toggle('dt', !full && !w && view === 'detail');
   $('#app').classList.toggle('dv', !full && w && view !== 'dash' && !!current && !!find(current));
   applyLW(); setTitle();
@@ -2224,6 +2265,7 @@ function render() {
   if (view === 'kon') return koDraw();
   if (view === 'qa') return qaDraw();
   if (view === 'mon') return monDraw();
+  if (view === 'toko') return ptDraw();
   if (w) { renderListKeep(); if (view === 'dash') renderDash(); else if (!gridMode()) renderDetail(); return; }
   if (view === 'list') renderList(); else if (view === 'dash') renderDash(); else renderDetail();
 }
@@ -2671,7 +2713,7 @@ document.addEventListener('click', e => {
   if (b.dataset.ch) { CH = b.dataset.ch; src = 'all'; SRC_OPEN = false; return isWide() ? renderListKeep() : render(); }
   if (b.dataset.src) { LATE = false; src = b.dataset.src; SRC_OPEN = false; return isWide() ? renderListKeep() : render(); }
   if (b.dataset.per) { per = b.dataset.per; return isWide() ? renderDash() : render(); }
-  if (b.dataset.nav) { if (b.dataset.nav === 'qa') { view = 'qa'; return render(); } if (b.dataset.nav === 'mon') { closeSheet(); view = 'mon'; return render(); } if (b.dataset.nav === 'pros') { view = 'pros'; render(); return prDo('list'); } if (b.dataset.nav === 'kon') { view = 'kon'; render(); return koDo('list'); } if (isDesk() && b.dataset.nav !== 'dash') current = null; return go(b.dataset.nav === 'dash' ? 'dash' : 'list'); }
+  if (b.dataset.nav) { if (b.dataset.nav === 'qa') { view = 'qa'; return render(); } if (b.dataset.nav === 'mon') { closeSheet(); view = 'mon'; return render(); } if (b.dataset.nav === 'toko') { closeSheet(); view = 'toko'; PT.sel = null; render(); return ptLoad(); } if (b.dataset.nav === 'pros') { view = 'pros'; render(); return prDo('list'); } if (b.dataset.nav === 'kon') { view = 'kon'; render(); return koDo('list'); } if (isDesk() && b.dataset.nav !== 'dash') current = null; return go(b.dataset.nav === 'dash' ? 'dash' : 'list'); }
   const a = b.dataset.act;
   if (a === 'g-in') gIn(); else if (a === 'sim-new') simNew(); else if (a === 'sim-again') simAgain(); else if (a === 'solve') solve();
   else if (a === 'send') reply($('#reply').value);
@@ -2724,12 +2766,104 @@ setTimeout(bgStart, 1500);
 // Tombol Back Android (Capacitor): kembali ke daftar dulu, baru keluar app.
 (function () {
   const A = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App; if (!A) return;
-  A.addListener('backButton', () => { if ($('#ovl').classList.contains('show')) return closeSheet(); if (SELM && view === 'list') { SELM = false; return selRedraw(); } if (view === 'pros' && (PR.sel || PR.panel) && !isWide()) { PR.sel = null; PR.panel = false; prDraw(); } else if (view === 'dash' || view === 'pros' || view === 'kon' || view === 'qa' || view === 'mon' || (view === 'detail' && !isWide())) go('list'); else if (A.exitApp) A.exitApp(); });
+  A.addListener('backButton', () => { if ($('#ovl').classList.contains('show')) return closeSheet(); if (SELM && view === 'list') { SELM = false; return selRedraw(); } if (view === 'pros' && (PR.sel || PR.panel) && !isWide()) { PR.sel = null; PR.panel = false; prDraw(); } else if (view === 'dash' || view === 'pros' || view === 'kon' || view === 'qa' || view === 'mon' || view === 'toko' || (view === 'detail' && !isWide())) go('list'); else if (A.exitApp) A.exitApp(); });
 })();
 if (MODE === 'demo') { S = load() || seed(); view = 'list'; render(); }
 else if (MODE === 'live') bootLive();
 else { view = 'login'; render(); }
 tick();
+
+/* ======================= PORTAL TOKO (pengaturan per toko: sambungan, AI, tampilan; data Supabase comet_stores) ======================= */
+function ptKeep() { try { localStorage.setItem('comet-stores', JSON.stringify(PT.stores.map(x => Object.assign({}, x, { ingest_key: '' })))); } catch (e) {} ptApply(); }
+async function ptLoad() {
+  if (MODE !== 'live' || !CFG || !CFG.key) { PT.err = 'Portal Toko hanya tersedia setelah masuk dengan akun tim.'; if (view === 'toko') ptDraw(); return; }
+  try {
+    const j = await ptRpc('comet_stores_list');
+    if (!j || !j.ok) throw new Error('akses');
+    PT.stores = j.stores; PT.shops = j.shops || []; PT.err = ''; PT.loaded = true; ptKeep();
+  } catch (e) { PT.err = 'Daftar toko gagal dimuat. Periksa internet, lalu coba lagi.'; }
+  if (view === 'toko') ptDraw();
+}
+async function ptSave(body, msg) {
+  if (PT.busy) return null;
+  PT.busy = true; ptDraw();
+  let j = null;
+  try { j = await ptRpc('comet_store_save', { p: body }); } catch (e) {}
+  PT.busy = false;
+  if (!j || !j.ok) { toast('Gagal disimpan, coba lagi'); ptDraw(); return null; }
+  if (j.store) { const i = PT.stores.findIndex(x => x.id === j.store.id); if (i < 0) PT.stores.push(j.store); else PT.stores[i] = j.store; }
+  ptKeep(); toast(msg); ptDraw();
+  return j;
+}
+const ptBadge = x => `<span class="pt-b" style="background:${esc(x.color)}">${esc(x.code)}</span>`;
+const ptChan = x => x.builtin ? 'App kasir, website, sosmed' : 'Webhook toko';
+function ptGuide(x) {
+  return `Hubungkan widget chat website "${x.name}" ke sistem tiket Comet. Pertahankan tampilan widget.\n\n1) Pesan pertama: POST ${PT_HOOK} (application/x-www-form-urlencoded). Field: k=${x.ingest_key}, cid=crypto.randomUUID() (simpan), msg=pesan (maks 1000), biz=nama pengunjung, contact=WA/email (opsional), dev=ID pengunjung acak 12 karakter (simpan permanen), ver=Website. Balasan: {ok:true,ticket} atau {ok:false,code:"key"|"invalid"|"rate"}.\n2) Chat berikutnya: POST ${PT_CHAT} (JSON). Ambil: {action:"ambil",ticket,cid,v} -> {ok,same,v} atau {ok,status,messages:[{id,sender,name,text,at}],v}. Kirim: {action:"kirim",ticket,cid,msg}.\n3) Polling ambil tiap 3 detik saat widget terbuka, 15 detik saat tertutup, berhenti saat tab tersembunyi. Kalau status "resolved", tutup percakapan dan tawarkan chat baru. Tampilkan teks dengan textContent.\nJangan tulis kunci di console log atau repo publik.`;
+}
+function ptDraw() {
+  const el = $('#toko'); if (!el) return;
+  const y = el.scrollTop, cur = PT.stores.find(x => x.id === PT.sel);
+  const err = PT.err ? `<p class="pt-warn">${esc(PT.err)} <button class="pt-btn" data-pt="reload">Coba lagi</button></p>` : '';
+  if (!cur) {
+    el.innerHTML = `<div class="pt"><div><h1>Portal Toko</h1><p class="pt-m">Tiap toko punya sambungan dan AI sendiri. Ketuk toko untuk mengaturnya.</p></div>${err}
+      ${PT.stores.map(x => `<button class="pt-row" data-pt="open" data-v="${esc(x.id)}">${ptBadge(x)}<span style="flex:1;min-width:130px"><b style="display:block">${esc(x.name)}</b><span class="pt-m">${ptChan(x)}${x.product ? ' · ' + esc(x.product) : ''}</span></span>${!x.builtin && !String(x.knowledge || '').trim() ? '<span class="pt-tag">info produk kosong</span>' : ''}<span class="pt-tag ${esc(x.ai_mode)}">AI ${PT_MODE[x.ai_mode][0].toLowerCase()}</span></button>`).join('')}
+      ${!PT.loaded && !PT.err ? '<p class="pt-m">Memuat daftar toko…</p>' : ''}
+      ${PT.loaded ? (PT.adding ? `<form class="pt-c" id="pt-new"><label>Nama toko baru<input id="pt-name" maxlength="40" required></label><div class="pt-r"><button class="pt-btn p" type="submit">Buat toko</button><button class="pt-btn" type="button" data-pt="cancel">Batal</button></div></form>` : '<button class="pt-btn" data-pt="add" style="border-style:dashed">+ Tambah toko</button>') : ''}
+      ${PT.shops.length ? `<p class="pt-m">Chat Shopee (${esc(PT.shops.join(', '))}) masuk lewat penghubung Duoke. Balasan AI untuk Shopee belum tersedia.</p>` : ''}</div>`;
+    if (PT.adding && $('#pt-name')) $('#pt-name').focus();
+  } else {
+    const d = Object.assign({}, cur, PT.edit[cur.id] || {}), b = cur.builtin;
+    const dirty = !!PT.edit[cur.id];
+    const f = (k, label, rows, ph, max) => `<label>${label}${rows ? `<textarea data-ptf="${k}" rows="${rows}" maxlength="${max}" placeholder="${esc(ph)}">${esc(d[k] || '')}</textarea>` : `<input data-ptf="${k}" maxlength="${max}" placeholder="${esc(ph)}" value="${esc(d[k] || '')}">`}</label>`;
+    el.innerHTML = `<div class="pt"><div class="pt-r"><button class="pt-btn" data-pt="back">‹ Semua toko</button></div>
+      <div class="pt-r">${ptBadge(d)}<h1 style="flex:1;min-width:140px">${esc(d.name)}</h1><button class="pt-btn p" data-pt="save"${PT.busy ? ' disabled' : ''}>${PT.busy ? 'Menyimpan…' : 'Simpan'}</button></div>
+      <p class="pt-warn" id="pt-dirty"${dirty ? '' : ' hidden'}>Ada perubahan yang belum disimpan.</p>
+      <div class="pt-c"><h2>AI Chat</h2><div class="pt-modes">${Object.keys(PT_MODE).map(m => `<button type="button" class="pt-mode" data-pt="mode" data-v="${m}" aria-pressed="${d.ai_mode === m}"><b>${PT_MODE[m][0]}</b><span>${PT_MODE[m][1]}</span></button>`).join('')}</div>
+        ${b ? '<p class="pt-m">Duta Kasir memakai aturan dan pengetahuan bawaan. Isian di bawah hanya <b>tambahan</b>. Mengubah mode berlaku untuk chat app, website, dan sosmed Duta Kasir.</p>' : f('ai_name', 'Nama AI', 0, 'Contoh: Sari', 40)}
+        ${f('tone', b ? 'Gaya tambahan' : 'Gaya bicara', 0, 'Contoh: santai, panggil Kak', 200)}
+        ${f('knowledge', b ? 'Pengetahuan tambahan' : 'Info produk toko ini', 8, 'Daftar produk, harga, cara pakai, ongkir, jam kirim, aturan retur…', 12000)}
+        ${!b && !String(d.knowledge || '').trim() ? '<p class="pt-warn">Info produk masih kosong, jadi AI akan meneruskan semua pertanyaan ke tim.</p>' : ''}
+        ${f('handover', b ? 'Tambahan: serahkan ke manusia kalau' : 'Serahkan ke manusia kalau', 2, 'Komplain dan refund sudah otomatis. Tambahkan hal lain bila perlu.', 600)}</div>
+      <div class="pt-c"><h2>Toko dan tampilan</h2>${f('name', 'Nama toko', 0, '', 40)}${f('product', 'Produk yang dijual', 0, 'Contoh: kue kering rumahan', 200)}${f('hours', 'Jam layanan tim', 0, 'Contoh: Senin-Sabtu 09.00-17.00', 100)}${f('code', 'Kode singkat (2-3 huruf)', 0, '', 3)}
+        <div class="pt-r">${PT_COL.map(c => `<button type="button" class="pt-sw" data-pt="color" data-v="${c}" aria-label="Warna ${c}" aria-pressed="${d.color === c}" style="background:${c}"></button>`).join('')}</div></div>
+      <div class="pt-c"><h2>Sambungan</h2>${b ? '<p class="pt-m">Duta Kasir tetap memakai alamat dan kunci yang sudah terpasang di app dan website. Tidak perlu diubah.</p>' : `
+        <div><p class="pt-m">Alamat pesan masuk (sama untuk semua toko)</p><code>${esc(PT_HOOK)}</code></div>
+        <div><p class="pt-m">Kunci toko ini</p><code>${PT.show ? esc(cur.ingest_key) : 'tk_••••••••••••'}</code></div>
+        <div class="pt-r"><button class="pt-btn" data-pt="show">${PT.show ? 'Sembunyikan' : 'Lihat kunci'}</button><button class="pt-btn" data-pt="copy">Salin petunjuk pasang</button><button class="pt-btn d" data-pt="rotate">${PT.ask === 'rotate' ? 'Ketuk lagi: kunci lama mati' : 'Ganti kunci'}</button></div>
+        <p class="pt-m">"Salin petunjuk pasang" berisi alamat, kunci, dan cara kerja widget. Tempel ke pembuat website toko ini.</p>`}</div>
+      ${b ? '' : `<button class="pt-btn d" data-pt="remove">${PT.ask === 'remove' ? 'Ketuk lagi untuk menghapus toko ini' : 'Hapus toko'}</button>`}</div>`;
+  }
+  el.scrollTop = y;
+}
+document.addEventListener('input', e => {
+  const k = e.target.dataset && e.target.dataset.ptf; if (!k || !PT.sel) return;
+  (PT.edit[PT.sel] = PT.edit[PT.sel] || {})[k] = e.target.value;
+  const w = $('#pt-dirty'); if (w) w.hidden = false;
+});
+document.addEventListener('submit', async e => {
+  if (e.target.id !== 'pt-new') return;
+  e.preventDefault();
+  const name = $('#pt-name').value.trim(); if (!name) return;
+  const j = await ptSave({ action: 'create', name }, 'Toko dibuat. AI mulai dari "Draf dulu"');
+  if (j) { PT.adding = false; PT.sel = j.store.id; $('#toko').scrollTop = 0; ptDraw(); }
+});
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-pt]'); if (!b) return;
+  const a = b.dataset.pt, v = b.dataset.v, cur = PT.stores.find(x => x.id === PT.sel);
+  const ask = a === 'rotate' || a === 'remove' ? PT.ask === a : false;
+  PT.ask = '';
+  if (a === 'open') { PT.sel = v; PT.show = false; ptDraw(); $('#toko').scrollTop = 0; return; }
+  if (a === 'back') { PT.sel = null; return ptDraw(); }
+  if (a === 'add' || a === 'cancel') { PT.adding = a === 'add'; return ptDraw(); }
+  if (a === 'reload') return ptLoad();
+  if (!cur) return;
+  if (a === 'mode' || a === 'color') { (PT.edit[cur.id] = PT.edit[cur.id] || {})[a === 'mode' ? 'ai_mode' : 'color'] = v; return ptDraw(); }
+  if (a === 'show') { PT.show = !PT.show; return ptDraw(); }
+  if (a === 'copy') { try { await navigator.clipboard.writeText(ptGuide(cur)); toast('Petunjuk pasang disalin'); } catch (err) { PT.show = true; ptDraw(); toast('Tidak bisa menyalin otomatis. Salin kunci secara manual'); } return; }
+  if (a === 'save') { const j = await ptSave(Object.assign({}, PT.edit[cur.id] || {}, { id: cur.id }), 'Tersimpan. Berlaku di pesan berikutnya'); if (j) { delete PT.edit[cur.id]; ptDraw(); } return; }
+  if (a === 'rotate') { if (!ask) { PT.ask = a; return ptDraw(); } return ptSave({ id: cur.id, action: 'rotate' }, 'Kunci diganti. Pasang yang baru di website toko'); }
+  if (a === 'remove') { if (!ask) { PT.ask = a; return ptDraw(); } const j = await ptSave({ id: cur.id, action: 'remove' }, 'Toko dihapus'); if (j) { PT.stores = PT.stores.filter(x => x.id !== cur.id); PT.sel = null; delete PT.edit[cur.id]; ptKeep(); ptDraw(); } }
+});
 
 /* ======================= AUDIT QA (agen QA Nebula AI, data dari Supabase comet_qa_*) ======================= */
 let QA = { data: null, at: 0, busy: false, err: '' };
