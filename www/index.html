@@ -1020,7 +1020,7 @@ body:has(#toko.show) .rsz{display:none!important}
 .al-canvas{flex:1 1 826px;min-width:0;overflow-x:auto;border:1px solid var(--ln);border-radius:20px;background:#fff radial-gradient(var(--ln) 1.2px,transparent 1.2px);background-size:18px 18px;padding:18px}
 .al-head{display:flex;width:790px;font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--mu);margin-bottom:10px}.al-head span:first-child{width:520px}
 .al-map{position:relative;width:790px}
-.al-w{position:absolute;border-radius:3px}
+.al-wires{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;fill:none;stroke-linecap:round}
 .al-dot{position:absolute;left:0;top:0;width:11px;height:11px;box-sizing:border-box;border-radius:50%;background:#fff;border:3px solid;z-index:1;pointer-events:none;offset-rotate:0deg;animation:al-run 3.6s linear infinite}
 @keyframes al-run{from{offset-distance:0%}to{offset-distance:100%}}
 @media (prefers-reduced-motion:reduce){.al-dot{display:none}}
@@ -1031,7 +1031,7 @@ body:has(#toko.show) .rsz{display:none!important}
 .al-pill{font:inherit;font-size:11.5px;font-weight:800;border:0;border-radius:999px;min-height:34px;min-width:76px;padding:0 10px;cursor:pointer;background:#ECEEE9;color:#5F655C}
 .al-pill.auto{background:#EDE9FE;color:#5B21B6}.al-pill.draft{background:#FEF3C7;color:#92400E}
 .al-map .al-pill{position:absolute;left:190px;z-index:2}
-.al-port{position:absolute;width:14px;height:14px;border-radius:50%;border:2px solid #fff;z-index:2;pointer-events:none}
+.al-port{position:absolute;width:12px;height:12px;box-sizing:border-box;border-radius:2px;border:2px solid #fff;transform:rotate(45deg);z-index:2;pointer-events:none}
 .al-kb{left:520px;width:270px;height:128px;padding:14px 16px;border-radius:16px}
 .al-kb.empty{border-style:dashed}
 .al-kb .pt-r{flex-wrap:nowrap;gap:9px}.al-kb b{font-size:14px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
@@ -3013,25 +3013,25 @@ function ptAlurTab() {
   PT.door = sel.key;
   const H = Math.max(rows.length * 96 - 14, PT.knowledge.length * 144 - 16);
   const at = id => PT.knowledge.findIndex(k => k.id === id);
-  let wires = '', doors = '';
+  let wires = '', top = '', dots = '', doors = '';
   rows.forEach((r, i) => {
     const n = r.kb ? at(r.kb) : -1, on = r.key === sel.key, color = n < 0 ? '#C9CDC4' : PT.knowledge[n].color, y = i * 96 + 41;
     if (n >= 0) {
-      // garis siku: keluar pintu, belok di jalur milik knowledge-nya, masuk ke kartu
-      const t = on ? 5 : 3, mx = 340 + n * 44, ky = n * 144 + 64;
-      const seg = (l, top, w, ht) => `<i class="al-w" aria-hidden="true" style="left:${l}px;top:${top}px;width:${w}px;height:${ht}px;background:${esc(color)};z-index:${on ? 1 : 0}"></i>`;
-      wires += seg(280, y - t / 2, mx - 280, t) + seg(mx - t / 2, Math.min(y, ky) - t / 2, t, Math.abs(ky - y) + t) + seg(mx, ky - t / 2, 520 - mx, t);
+      // garis lengkung putus-putus seperti n8n; garis pintu terpilih digambar paling atas
+      const d = `M280 ${y} C400 ${y} 400 ${n * 144 + 64} 520 ${n * 144 + 64}`;
+      const line = `<path d="${d}" stroke="${esc(color)}" stroke-width="${on ? 3.5 : 2}" stroke-dasharray="7 7" opacity="${on ? 1 : .6}"/>`;
+      if (on) top += line; else wires += line;
       // titik berjalan = pintu ini aktif; pintu yang Mati garisnya diam
-      if (r.mode !== 'off') wires += [0, 1, 2].map(j => `<i class="al-dot" aria-hidden="true" style="offset-path:path('M280 ${y} H${mx} V${ky} H520');border-color:${esc(color)};animation-delay:-${(j * 1.2 + i * .17).toFixed(2)}s"></i>`).join('');
+      if (r.mode !== 'off') dots += [0, 1, 2].map(j => `<i class="al-dot" aria-hidden="true" style="offset-path:path('${d}');border-color:${esc(color)};animation-delay:-${(j * 1.2 + i * .17).toFixed(2)}s"></i>`).join('');
     }
-    doors += `<button type="button" class="al-door" data-pt="pickdoor" data-d="${esc(r.key)}" aria-pressed="${on}" style="top:${i * 96}px"><b>${esc(r.n)}</b><span>${esc(r.sub)}</span></button>${ptPill(r, i * 96 + 24)}<i class="al-port" aria-hidden="true" style="left:273px;top:${y - 7}px;background:${esc(color)}"></i>`;
+    doors += `<button type="button" class="al-door" data-pt="pickdoor" data-d="${esc(r.key)}" aria-pressed="${on}" style="top:${i * 96}px"><b>${esc(r.n)}</b><span>${esc(r.sub)}</span></button>${ptPill(r, i * 96 + 24)}<i class="al-port" aria-hidden="true" style="left:274px;top:${y - 6}px;background:${esc(color)}"></i>`;
   });
   const cards = PT.knowledge.map((k, n) => {
     const used = rows.filter(r => r.kb === k.id).length;
-    return `<button type="button" class="al-kb${k.knowledge.trim() ? '' : ' empty'}" data-pt="wire" data-v="${k.id}" data-d="${esc(sel.key)}" aria-label="Sambungkan ${esc(sel.n)} ke ${esc(k.name)}" style="top:${n * 144}px${sel.kb === k.id ? ';border-color:' + esc(k.color) : ''}"${PT.busy ? ' disabled' : ''}><span class="pt-r">${ptNum(k)}<b>${esc(k.name)}</b></span><small>${ptCount(k)}</small><strong>${used ? 'Dipakai ' + used + ' pintu' : 'Belum dipakai'}</strong></button><i class="al-port" aria-hidden="true" style="left:513px;top:${n * 144 + 57}px;background:${used ? esc(k.color) : '#C9CDC4'}"></i>`;
+    return `<button type="button" class="al-kb${k.knowledge.trim() ? '' : ' empty'}" data-pt="wire" data-v="${k.id}" data-d="${esc(sel.key)}" aria-label="Sambungkan ${esc(sel.n)} ke ${esc(k.name)}" style="top:${n * 144}px${sel.kb === k.id ? ';border-color:' + esc(k.color) : ''}"${PT.busy ? ' disabled' : ''}><span class="pt-r">${ptNum(k)}<b>${esc(k.name)}</b></span><small>${ptCount(k)}</small><strong>${used ? 'Dipakai ' + used + ' pintu' : 'Belum dipakai'}</strong></button><i class="al-port" aria-hidden="true" style="left:514px;top:${n * 144 + 58}px;background:${used ? esc(k.color) : '#C9CDC4'}"></i>`;
   }).join('');
   return `<p class="pt-m">Ketuk satu pintu masuk, lalu ketuk knowledge yang dipakainya. Label di kanan pintu mengatur cara balasnya. Perubahan langsung tersimpan.</p>
-    <div class="al"><div class="al-canvas"><div class="al-head"><span>PINTU MASUK</span><span>KNOWLEDGE (4 SLOT)</span></div><div class="al-map" style="height:${H}px">${wires}${doors}${cards}</div></div>${ptSide(sel)}</div>`;
+    <div class="al"><div class="al-canvas"><div class="al-head"><span>PINTU MASUK</span><span>KNOWLEDGE (4 SLOT)</span></div><div class="al-map" style="height:${H}px"><svg class="al-wires" width="790" height="${H}" aria-hidden="true">${wires}${top}</svg>${dots}${doors}${cards}</div></div>${ptSide(sel)}</div>`;
 }
 function ptBranchTab() {
   const doors = `<p class="pt-m">Ketuk nama branch di tiap pintu. Branch menentukan chat tampil di inbox mana. Knowledge dan cara balas diatur di tab Alur knowledge.</p>
