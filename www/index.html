@@ -1021,6 +1021,9 @@ body:has(#toko.show) .rsz{display:none!important}
 .al-head{display:flex;width:790px;font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--mu);margin-bottom:10px}.al-head span:first-child{width:520px}
 .al-map{position:relative;width:790px}
 .al-w{position:absolute;border-radius:3px}
+.al-dot{position:absolute;left:0;top:0;width:11px;height:11px;box-sizing:border-box;border-radius:50%;background:#fff;border:3px solid;z-index:1;pointer-events:none;offset-rotate:0deg;animation:al-run 3.6s linear infinite}
+@keyframes al-run{from{offset-distance:0%}to{offset-distance:100%}}
+@media (prefers-reduced-motion:reduce){.al-dot{display:none}}
 .al-door,.al-kb{position:absolute;font:inherit;color:#151515;cursor:pointer;text-align:left;background:#fff;border:2px solid var(--ln)}
 .al-door{left:0;width:280px;height:82px;padding:10px 100px 10px 14px;border-radius:14px;overflow:hidden}
 .al-door[aria-pressed=true]{border-color:#111;box-shadow:0 6px 18px rgba(0,0,0,.12)}
@@ -1743,12 +1746,13 @@ function updLock() {
 }
 setInterval(updLock, 15000);
 // Draf Nebula AI (komentar sosmed dan chat Shopee): diisikan ke kotak balas, manusia yang mengirim.
+function flatDraft(s) { return String(s || '').replace(/\s*\n\s*/g, ' ').trim(); }
 function fillDraft(t) {
   const i = $('#reply'); if (!i || i.disabled) return;
   // draf lama yang belum diubah dibuang kalau ada pesan baru atau draf pengganti
-  if (t.draftUsed && i.value === t.draftUsed && t.draft !== t.draftUsed) { i.value = ''; t.draftUsed = ''; }
+  if (t.draftUsed && i.value === flatDraft(t.draftUsed) && t.draft !== t.draftUsed) { i.value = ''; t.draftUsed = ''; }
   if (!t.draft || i.value || t.draftUsed === t.draft) return;
-  i.value = t.draft; t.draftUsed = t.draft; toast('Draf Nebula AI siap dicek, belum terkirim');
+  i.value = flatDraft(t.draft); t.draftUsed = t.draft; toast('Draf Nebula AI siap dicek, belum terkirim');
 }
 function drawThread(force) {
   const t = find(current), th = $('#thread'); if (!t || !th) return;
@@ -2740,6 +2744,8 @@ function solve() {
 function reply(text) {
   const t = find(current); if (!t || t.status !== 'progress' || !text.trim()) return;
   if (dmLeft(t) != null && dmLeft(t) <= 0) return toast('Batas balas DM 24 jam sudah habis');
+  // draf yang tidak diubah dikirim dengan susunan baris aslinya
+  if (t.draftUsed && text.trim() === flatDraft(t.draftUsed)) text = t.draftUsed;
   if (MODE === 'live') return replyLive(t, text.trim());
   t.msgs.push({ f: 'a', t: text.trim(), at: Date.now() }); save(); renderDetail(); if (isWide()) renderListKeep(); const i = $('#reply'); if (i) i.focus();
 }
@@ -2923,7 +2929,7 @@ function ptDoors() {
   [['ig', 'Instagram'], ['fb', 'Facebook'], ['threads', 'Threads'], ['yt', 'YouTube'], ['tiktok', 'TikTok']].forEach(([k, n]) => { const d = k === 'yt' ? ['yt_comment'] : [k + '_dm', k + '_comment']; if (d.some(has)) out.push({ n, s: k === 'yt' ? 'Komentar' : 'DM dan komentar', d }); });
   const shops = new Set(PT.shops);
   [...seen, ...mapped].forEach(d => { if (d.startsWith('shopee:')) shops.add(d.slice(7)); });
-  const shp = n => { const w = PT.doors['shopee:' + n], k = w && ptKbOf(w.kb); return !k ? 'Belum tersambung ke knowledge' : w.mode === 'off' ? 'Balasan AI mati' : !k.base && !String(k.knowledge || '').trim() ? 'Isi knowledge dulu agar ada draf' : 'Nebula menyusun draf, kamu yang kirim'; };
+  const shp = n => { const w = PT.doors['shopee:' + n], k = w && ptKbOf(w.kb); return !k ? 'Belum tersambung ke knowledge' : w.mode === 'off' ? 'Balasan AI mati' : !k.base && !String(k.knowledge || '').trim() ? 'Isi knowledge dulu agar Nebula bisa membalas' : w.mode === 'auto' ? 'Nebula membalas otomatis' : 'Nebula menyusun draf, kamu yang kirim'; };
   [...shops].sort().forEach(n => out.push({ n: 'Shopee ' + n, s: shp(n), d: ['shopee:' + n] }));
   if (seen.has('dk')) out.push({ n: 'Shopee (jalur lama)', d: ['dk'] });
   PT.stores.filter(x => !x.builtin).forEach(x => out.push({ n: 'Website ' + x.name, s: 'Webhook, kunci ada di pengaturan branch', d: [x.id] }));
@@ -2961,7 +2967,7 @@ const ptShopee = keys => keys[0].startsWith('shopee:');
 function ptRows() {
   return ptDoors().map(r => {
     const own = r.d.map(d => (brOfDoor(d) || {}).name || ''), br = own.every(v => v === own[0]) ? own[0] : '';
-    return Object.assign({}, r, { key: r.d.join('|'), sub: (br ? 'Branch ' + br : 'Belum dipetakan') + (ptShopee(r.d) ? ' · paling jauh draf' : r.s ? ' · ' + r.s.replace('Webhook, kunci ada di pengaturan branch', 'webhook') : '') }, ptWireOf(r.d));
+    return Object.assign({}, r, { key: r.d.join('|'), sub: (br ? 'Branch ' + br : 'Belum dipetakan') + (r.s && !ptShopee(r.d) ? ' · ' + r.s.replace('Webhook, kunci ada di pengaturan branch', 'webhook') : '') }, ptWireOf(r.d));
   });
 }
 async function ptWire(keys, patch, msg) {
@@ -2986,11 +2992,11 @@ function ptAlurWide() { const el = $('#toko'); return !!el && el.clientWidth >= 
 function ptSide(r) {
   const k = r.kb ? ptKbOf(r.kb) : null;
   const topics = k ? ptSplit(k.knowledge).filter(x => x.t !== null && x.b.trim()).map(x => x.t) : [];
-  const modes = ptShopee(r.d) ? ['draft', 'off'] : ['auto', 'draft', 'off'];
+  const modes = ['auto', 'draft', 'off'];
   return `<aside class="pt-c al-side">
     <p class="al-hint" role="status">Terpilih: ${esc(r.n)}. Ketuk kartu knowledge untuk menyambungkan.</p>
     <h2>${esc(r.n)}${k ? ' → ' + esc(k.name) : r.kb === null ? ': sambungannya berbeda' : ': belum tersambung'}</h2>
-    ${r.kb === '' ? '<p class="pt-m">Pintu ini tidak dibalas AI. Sambungan baru mulai dari mode Draf, kecuali pintunya pernah diatur Otomatis.</p>' : `<div class="al-opts" role="group" aria-label="Cara balas">${modes.map(m => `<button type="button" class="pt-chip" data-pt="setmode" data-v="${m}" data-d="${esc(r.key)}" aria-pressed="${r.mode === m}"${PT.busy ? ' disabled' : ''}>${ptModeName[m]}</button>`).join('')}</div><p class="pt-m">${r.mode ? PT_MODE[r.mode][1] : 'DM dan komentar memakai mode berbeda. Pilih satu untuk menyamakan.'}</p>`}
+    ${r.kb === '' ? '<p class="pt-m">Pintu ini tidak dibalas AI. Sambungan baru mulai dari mode Draf, kecuali pintunya pernah diatur Otomatis.</p>' : `<div class="al-opts" role="group" aria-label="Cara balas">${modes.map(m => `<button type="button" class="pt-chip" data-pt="setmode" data-v="${m}" data-d="${esc(r.key)}" aria-pressed="${r.mode === m}"${PT.busy ? ' disabled' : ''}>${ptModeName[m]}</button>`).join('')}</div><p class="pt-m">${r.mode ? PT_MODE[r.mode][1] : 'DM dan komentar memakai mode berbeda. Pilih satu untuk menyamakan.'}${r.mode === 'auto' && ptShopee(r.d) ? '. Di Shopee, pertanyaan yang butuh manusia tetap jadi draf, dan maksimal 5 balasan otomatis per pembeli per jam.' : ''}</p>`}
     ${k ? `${topics.map(t => `<div class="al-t">${esc(t)}</div>`).join('')}${k.knowledge.trim() ? '' : `<p class="pt-warn">Knowledge ini masih kosong. ${ptShopee(r.d) && !k.base ? 'Draf tidak dibuat sampai diisi.' : 'Bot belum punya fakta untuk menjawab.'}</p>`}
     <button type="button" class="pt-btn p" data-pt="editkb" data-v="${k.id}">Edit isi knowledge</button>
     <button type="button" class="pt-btn" data-pt="unplug" data-d="${esc(r.key)}"${PT.busy ? ' disabled' : ''}>Putuskan sambungan</button>` : ''}</aside>`;
@@ -3015,6 +3021,8 @@ function ptAlurTab() {
       const t = on ? 5 : 3, mx = 340 + n * 44, ky = n * 144 + 64;
       const seg = (l, top, w, ht) => `<i class="al-w" aria-hidden="true" style="left:${l}px;top:${top}px;width:${w}px;height:${ht}px;background:${esc(color)};z-index:${on ? 1 : 0}"></i>`;
       wires += seg(280, y - t / 2, mx - 280, t) + seg(mx - t / 2, Math.min(y, ky) - t / 2, t, Math.abs(ky - y) + t) + seg(mx, ky - t / 2, 520 - mx, t);
+      // titik berjalan = pintu ini aktif; pintu yang Mati garisnya diam
+      if (r.mode !== 'off') wires += [0, 1, 2].map(j => `<i class="al-dot" aria-hidden="true" style="offset-path:path('M280 ${y} H${mx} V${ky} H520');border-color:${esc(color)};animation-delay:-${(j * 1.2 + i * .17).toFixed(2)}s"></i>`).join('');
     }
     doors += `<button type="button" class="al-door" data-pt="pickdoor" data-d="${esc(r.key)}" aria-pressed="${on}" style="top:${i * 96}px"><b>${esc(r.n)}</b><span>${esc(r.sub)}</span></button>${ptPill(r, i * 96 + 24)}<i class="al-port" aria-hidden="true" style="left:273px;top:${y - 7}px;background:${esc(color)}"></i>`;
   });
@@ -3150,7 +3158,7 @@ document.addEventListener('click', async e => {
     PT.door = b.dataset.d;
     const w = ptWireOf(keys);
     if (w.kb === '') { toast('Sambungkan dulu ke knowledge'); return ptDraw(); }
-    const list = ptShopee(keys) ? ['draft', 'off'] : ['auto', 'draft', 'off'];
+    const list = ['auto', 'draft', 'off'];
     const m = a === 'setmode' ? v : list[(list.indexOf(w.mode) + 1) % list.length];
     return ptWire(keys, { mode: m }, 'Cara balas: ' + ptModeName[m]);
   }
