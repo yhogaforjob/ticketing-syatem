@@ -968,6 +968,10 @@ body.rszing,body.rszing *{cursor:col-resize!important;user-select:none!important
 .brp em{font-style:normal;font-size:11px;background:#D92D20;color:#fff;border-radius:9px;padding:1px 6px}
 .app.wide .brp{display:none}
 .brs{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:0 14px;margin-top:8px;border-radius:14px;border:1.5px solid var(--ln);background:#fff;color:#151515;font:inherit;font-weight:700;cursor:pointer;text-align:left}
+.brb img,.brp img,.brs img,.pt-b img{display:block;object-fit:cover;border-radius:inherit}
+.brb img,.pt-b img{width:100%;height:100%}.brp img,.brs img{flex:none;width:24px;height:24px;border-radius:8px}
+.brb.pic{background:#fff!important;padding:0}.pt-b.pic{background:#fff!important;border:1px solid var(--ln);box-sizing:border-box;overflow:hidden}
+.pt-b.pt-av{width:72px;height:72px;border-radius:20px;font-size:20px}
 .brs span{flex:1}.brs small{color:var(--mu);font-weight:600}.brs[aria-pressed=true]{border-color:#111;background:#EEFBD2}
 .brt{display:inline-block;font-size:10px;font-weight:800;color:#fff;border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:middle}
 .brn{font-size:12px;border-radius:8px;padding:6px 10px;background:#F2F3F0;color:#3F433C}
@@ -1714,9 +1718,12 @@ function updLock() {
   const ct = current && find(current); if (ct && $('#reply')) syncLock(ct);
 }
 setInterval(updLock, 15000);
-// Draf Nebula AI untuk komentar sosmed: diisikan ke kotak balas, manusia yang mengirim.
+// Draf Nebula AI (komentar sosmed dan chat Shopee): diisikan ke kotak balas, manusia yang mengirim.
 function fillDraft(t) {
-  const i = $('#reply'); if (!i || !t.draft || i.value || i.disabled || t.draftUsed === t.draft) return;
+  const i = $('#reply'); if (!i || i.disabled) return;
+  // draf lama yang belum diubah dibuang kalau ada pesan baru atau draf pengganti
+  if (t.draftUsed && i.value === t.draftUsed && t.draft !== t.draftUsed) { i.value = ''; t.draftUsed = ''; }
+  if (!t.draft || i.value || t.draftUsed === t.draft) return;
   i.value = t.draft; t.draftUsed = t.draft; toast('Draf Nebula AI siap dicek, belum terkirim');
 }
 function drawThread(force) {
@@ -2788,11 +2795,13 @@ tick();
 /* ======================= BRANCH (pemilih + Portal Branch; data Supabase comet_stores) ======================= */
 function brWait(s) { return S && S.tickets ? S.tickets.filter(t => inBr(t, s) && needReply(t)).length : 0; }
 function brNone() { return curBr() === 'none' || (S && S.tickets || []).some(t => !brOf(t)); }
+function brImg(x) { return x && /^data:image\/(png|jpeg|webp);base64,/.test(x.avatar || '') ? `<img src="${esc(x.avatar)}" alt="">` : ''; }
+function brDot(s) { return brImg(PT.stores.find(x => x.id === s)) || `<i style="background:${esc(brColor(s))}"></i>`; }
 function brList() { return ['all', ...PT.stores.map(x => x.id), ...(brNone() ? ['none'] : [])]; }
 function brPill() {
   if (!PT.stores.length) return '';
   const s = curBr(), other = s === 'all' ? 0 : brWait('all') - brWait(s);
-  return `<button class="brp" data-br="menu" aria-label="Pilih branch, sekarang ${esc(brName(s))}"><i style="background:${esc(brColor(s))}"></i><b>${esc(brName(s))}</b> ▾${other > 0 ? `<em title="Belum dibalas di branch lain">+${other}</em>` : ''}</button>`;
+  return `<button class="brp" data-br="menu" aria-label="Pilih branch, sekarang ${esc(brName(s))}">${brDot(s)}<b>${esc(brName(s))}</b> ▾${other > 0 ? `<em title="Belum dibalas di branch lain">+${other}</em>` : ''}</button>`;
 }
 function brailDraw() {
   const el = $('#brail'); if (!el) return;
@@ -2802,12 +2811,12 @@ function brailDraw() {
   const s = curBr();
   el.innerHTML = brList().map(k => {
     const x = PT.stores.find(y => y.id === k), n = brWait(k), label = k === 'all' ? 'All' : k === 'none' ? '?' : x.code;
-    return `<button class="brb" data-br="${esc(k)}" aria-pressed="${s === k}" title="${esc(brName(k))}" aria-label="${esc(brName(k))}${n ? ', ' + n + ' belum dibalas' : ''}"${x ? ` style="background:${esc(x.color)}"` : ''}>${esc(label)}${n ? `<i>${n > 99 ? '99+' : n}</i>` : ''}</button>`;
+    return `<button class="brb${brImg(x) ? ' pic' : ''}" data-br="${esc(k)}" aria-pressed="${s === k}" title="${esc(brName(k))}" aria-label="${esc(brName(k))}${n ? ', ' + n + ' belum dibalas' : ''}"${x ? ` style="background:${esc(x.color)}"` : ''}>${brImg(x) || esc(label)}${n ? `<i>${n > 99 ? '99+' : n}</i>` : ''}</button>`;
   }).join('') + '<button class="brb cfg" data-nav="toko" title="Atur branch" aria-label="Atur branch">⚙</button>';
 }
 function brSheet() {
   const s = curBr();
-  $('#sheet').innerHTML = `<h3 id="sh-t">Pilih branch</h3>${brList().map(k => { const n = brWait(k); return `<button class="brs" data-br="${esc(k)}" aria-pressed="${s === k}"><i style="background:${esc(brColor(k))}"></i><span>${esc(brName(k))}</span><small>${n ? n + ' belum dibalas' : ''}</small></button>`; }).join('')}<button class="brs" data-nav="toko"><span>⚙ Atur branch</span></button><button class="btn sec" data-act="upd-close">Tutup</button>`;
+  $('#sheet').innerHTML = `<h3 id="sh-t">Pilih branch</h3>${brList().map(k => { const n = brWait(k); return `<button class="brs" data-br="${esc(k)}" aria-pressed="${s === k}">${brDot(k)}<span>${esc(brName(k))}</span><small>${n ? n + ' belum dibalas' : ''}</small></button>`; }).join('')}<button class="brs" data-nav="toko"><span>⚙ Atur branch</span></button><button class="btn sec" data-act="upd-close">Tutup</button>`;
   $('#ovl').classList.add('show');
 }
 function brPick(k) {
@@ -2857,7 +2866,31 @@ async function ptMove(doors, id) {
   if (ok) { ptKeep(); toast(id ? 'Dipindah ke ' + brName(id) : 'Dilepas dari branch'); ptDraw(); }
   else { toast('Gagal disimpan, coba lagi'); ptLoad(); }
 }
-const ptBadge = x => `<span class="pt-b" style="background:${esc(x.color)}">${esc(x.code)}</span>`;
+const ptBadge = (x, big) => `<span class="pt-b${brImg(x) ? ' pic' : ''}${big ? ' pt-av' : ''}" style="background:${esc(x.color)}">${brImg(x) || esc(x.code)}</span>`;
+// Foto branch: dipotong persegi di HP/laptop, disimpan kecil (192px) supaya ringan.
+async function ptPhoto(cur, file) {
+  if (!/^image\/(png|jpeg|webp)$/.test(file.type)) return toast('Pilih berkas PNG, JPG, atau WebP');
+  if (file.size > 8e6) return toast('Berkas terlalu besar (maks 8 MB)');
+  let data = '';
+  try {
+    const url = URL.createObjectURL(file), img = new Image();
+    await new Promise((ok, no) => { img.onload = ok; img.onerror = no; img.src = url; });
+    const c = document.createElement('canvas'), n = 192, m = Math.min(img.width, img.height);
+    c.width = c.height = n;
+    c.getContext('2d').drawImage(img, (img.width - m) / 2, (img.height - m) / 2, m, m, 0, 0, n, n);
+    URL.revokeObjectURL(url);
+    data = c.toDataURL('image/png');
+    if (data.length > 180000) data = c.toDataURL('image/webp', 0.85);
+  } catch (e) {}
+  if (!data) return toast('Gambar tidak bisa dibaca');
+  if (await ptSave({ action: 'save', id: cur.id, avatar: data }, 'Foto branch disimpan')) brailDraw();
+}
+document.addEventListener('change', e => {
+  if (e.target.id !== 'pt-photo') return;
+  const f = e.target.files && e.target.files[0], c = PT.stores.find(x => x.id === PT.sel);
+  e.target.value = '';
+  if (f && c) ptPhoto(c, f);
+});
 function ptDoors() {
   const seen = new Set((S && S.tickets || []).map(doorOf)), mapped = new Set([].concat(...PT.stores.map(x => x.sources || [])));
   const has = d => seen.has(d) || mapped.has(d);
@@ -2865,7 +2898,8 @@ function ptDoors() {
   [['ig', 'Instagram'], ['fb', 'Facebook'], ['threads', 'Threads'], ['yt', 'YouTube'], ['tiktok', 'TikTok']].forEach(([k, n]) => { const d = k === 'yt' ? ['yt_comment'] : [k + '_dm', k + '_comment']; if (d.some(has)) out.push({ n, s: k === 'yt' ? 'Komentar' : 'DM dan komentar', d }); });
   const shops = new Set(PT.shops);
   [...seen, ...mapped].forEach(d => { if (d.startsWith('shopee:')) shops.add(d.slice(7)); });
-  [...shops].sort().forEach(n => out.push({ n: 'Shopee ' + n, s: 'Belum ada balasan AI untuk Shopee', d: ['shopee:' + n] }));
+  const shp = n => { const b = brOfDoor('shopee:' + n); return !b ? 'Belum dipetakan, belum ada draf AI' : b.ai_mode === 'off' ? 'Balasan AI mati untuk branch ini' : !b.builtin && !String(b.knowledge || '').trim() ? 'Isi knowledge dulu agar ada draf' : 'Nebula menyusun draf, kamu yang kirim'; };
+  [...shops].sort().forEach(n => out.push({ n: 'Shopee ' + n, s: shp(n), d: ['shopee:' + n] }));
   if (seen.has('dk')) out.push({ n: 'Shopee (jalur lama)', d: ['dk'] });
   PT.stores.filter(x => !x.builtin).forEach(x => out.push({ n: 'Website ' + x.name, s: 'Webhook, kunci ada di tab Knowledge bot', d: [x.id] }));
   return out;
@@ -2917,7 +2951,8 @@ function ptBotTab() {
     <div class="pt-c"><h2>Coba tanya</h2><p class="pt-m">Menjawab memakai pengaturan yang sudah disimpan. Tidak membuat tiket dan tidak terkirim ke pelanggan.</p>
       <form class="pt-r" id="pt-try"><input id="pt-q" maxlength="500" placeholder="Contoh: berapa harganya?" value="${esc(PT.q)}" aria-label="Pertanyaan percobaan" style="flex:1 1 200px;width:auto"><button class="pt-btn p" type="submit"${ans && ans.busy ? ' disabled' : ''}>${ans && ans.busy ? 'Menjawab…' : 'Tanya'}</button></form>
       ${ans && !ans.busy ? `<div class="pt-ans">${esc(ans.text)}</div>${ans.escalate ? '<p class="pt-warn">Untuk pertanyaan ini bot akan menyerahkan ke tim.</p>' : ''}` : ''}</div>
-    <div class="pt-c"><h2>Branch dan tampilan</h2>${f('name', 'Nama branch', 0, '', 40)}${f('code', 'Kode singkat (2-3 huruf)', 0, '', 3)}
+    <div class="pt-c"><h2>Branch dan tampilan</h2>
+      <div class="pt-r">${ptBadge(cur, true)}<div style="flex:1;min-width:180px"><div class="pt-r"><button type="button" class="pt-btn" data-pt="photo">${cur.avatar ? 'Ganti foto' : 'Unggah foto'}</button><input type="file" id="pt-photo" accept="image/png,image/jpeg,image/webp" hidden>${cur.avatar ? '<button type="button" class="pt-btn d" data-pt="nophoto">Hapus foto</button>' : ''}</div><p class="pt-m" style="margin-top:8px">PNG/JPG, paling bagus persegi. Langsung tersimpan.</p></div></div>${f('name', 'Nama branch', 0, '', 40)}${f('code', 'Kode singkat (2-3 huruf)', 0, '', 3)}
       <div class="pt-r">${PT_COL.map(c => `<button type="button" class="pt-sw" data-pt="color" data-v="${c}" aria-label="Warna ${c}" aria-pressed="${d.color === c}" style="background:${c}"></button>`).join('')}</div>
       ${b ? '' : f('product', 'Produk yang dijual', 0, 'Contoh: kue kering rumahan', 200) + f('hours', 'Jam layanan tim', 0, 'Contoh: Senin-Sabtu 09.00-17.00', 100) + f('ai_name', 'Nama AI', 0, 'Contoh: Sari', 40)}
       ${f('tone', b ? 'Gaya tambahan' : 'Gaya bicara', 0, 'Contoh: santai, panggil Kak', 200)}</div>
@@ -2973,6 +3008,8 @@ document.addEventListener('click', async e => {
   const br = e.target.closest('[data-br]');
   if (br) return br.dataset.br === 'menu' ? brSheet() : brPick(br.dataset.br);
   const b = e.target.closest('[data-pt]'); if (!b) return;
+  if (b.dataset.pt === 'photo') return $('#pt-photo').click();
+  if (b.dataset.pt === 'nophoto') { const c = PT.stores.find(x => x.id === PT.sel); if (c && await ptSave({ action: 'save', id: c.id, avatar: '' }, 'Foto dihapus')) brailDraw(); return; }
   const a = b.dataset.pt, v = b.dataset.v, cur = PT.stores.find(x => x.id === PT.sel);
   const key = a === 'deltopic' ? a + v : a, ask = PT.ask === key;
   PT.ask = '';
