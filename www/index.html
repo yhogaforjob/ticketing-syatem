@@ -396,22 +396,8 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke
 @keyframes gb{0%,66%,86%,92%,100%{transform:none;clip-path:none;opacity:1}68%{transform:translate(-10px,0);clip-path:inset(0 0 52% 0);opacity:.9}70%{transform:translate(12px,0);clip-path:inset(48% 0 0 0);opacity:.55}72%{transform:translate(-6px,0);clip-path:inset(0 0 30% 0)}74%{transform:translate(16px,0);clip-path:inset(35% 0 25% 0);opacity:.4}76%{transform:translate(-14px,0);clip-path:inset(60% 0 0 0)}78%{transform:translate(8px,0);clip-path:none;opacity:.7}80%{transform:translate(-18px,0);clip-path:inset(0 0 60% 0)}82%{transform:translate(10px,0);clip-path:inset(20% 0 40% 0);opacity:.5}84%{transform:none;clip-path:none;opacity:1}94%{transform:translate(8px,0);clip-path:inset(40% 0 0 0)}96%{transform:translate(-8px,0);clip-path:inset(0 0 45% 0)}}
 @keyframes gj{0%,66%,86%,92%,100%{transform:none;filter:none}68%{transform:translate(-8px,0) skewX(-12deg);filter:contrast(1.6) saturate(1.8)}72%{transform:translate(10px,2px) skewX(9deg)}76%{transform:translate(-12px,-2px) skewX(-8deg);filter:hue-rotate(40deg) contrast(1.8)}80%{transform:translate(8px,0) skewX(11deg)}84%{transform:none;filter:none}94%{transform:translate(6px,0) skewX(-6deg)}96%{transform:none}}
 .gj{animation:gj 3s linear infinite}
-/* Nebula AI */
-.nfab{position:absolute;right:14px;bottom:86px;z-index:12;display:flex;align-items:center;gap:10px}
-.app.dt .nfab{bottom:150px}
-.nbub{background:#26302B;color:#fff;border-radius:16px;padding:9px 13px;font-size:14px;font-weight:700;display:flex;gap:8px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.2)}
-.nbub i{font-style:normal;background:var(--lime);color:var(--dk);font-size:12px;font-weight:800;padding:3px 8px;border-radius:99px}
-.nbub .nl{display:none}
-.nor{position:relative;width:56px;height:56px;flex:none}
-.nr1,.nr2{position:absolute;inset:0;border-radius:50%}
-.nr1{background:#7A3FE0;animation:np 2.6s ease-out infinite}
 .nr2{background:#FF8A00;animation:np 2.6s ease-out 1.3s infinite}
-.nimg{position:relative;width:56px;height:56px;border-radius:50%;box-shadow:0 8px 24px rgba(42,36,200,.45);animation:nb 2.6s ease-in-out infinite}
-@keyframes np{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.9);opacity:0}}
-@keyframes nb{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-@media (min-width:768px){.nfab{bottom:24px;right:16px}.app.dv .nfab{bottom:100px}}
-@media (min-width:1100px){.nfab{right:24px;bottom:24px}.app.dv .nfab{right:364px;bottom:100px}.nbub .nl{display:inline}.nbub .ns{display:none}}
-@media (prefers-reduced-motion:reduce){.mt,.st,.gl::before,.gl::after,.gb,.gj,.nr1,.nr2,.nimg{animation:none!important}.mt{opacity:0}.st{opacity:.4}.nr1,.nr2{opacity:0}}
+@media (prefers-reduced-motion:reduce){.mt,.st,.gl::before,.gl::after,.gb,.gj{animation:none!important}.mt{opacity:0}.st{opacity:.4}}
 
 /* ===== Comet: layout desain (grid, 3 lapis, bento) ===== */
 .bnr{display:flex;gap:10px;align-items:center;padding:12px 16px;border-radius:14px;background:#FBEEEB;color:#A8392E;font-weight:700;font-size:13px;line-height:1.4}
@@ -573,7 +559,6 @@ body{background:#EEF0EC;color:#111}
 .card.sel,.app.wide .card.sel,.app.desk .card.sel{outline:2px solid #111}
 .card.wait,.app.desk .card.wait{background:#111;border-color:#111}
 .trow.wait{background:#111}
-.nbub{background:#111}
 .rail .rb[aria-current=page]{background:var(--lime);color:#111}
 /* kartu canvas */
 .kc{display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid var(--ln);border-radius:18px;padding:8px;text-align:left;width:100%;transition:border-color .12s,transform .12s}
@@ -604,7 +589,6 @@ body{background:#EEF0EC;color:#111}
 .nav button[aria-current=page]{background:var(--lime);color:#111}
 .nav button.wt::after{position:absolute;top:8px;right:calc(50% - 18px);margin:0;background:var(--lime);box-shadow:0 0 0 2px #111}
 .nav button[aria-current=page].wt::after{background:#111;box-shadow:0 0 0 2px var(--lime)}
-.nfab{bottom:96px}
 /* login sesuai canvas */
 .lg{background:#fff}
 .lgl .glow{background:radial-gradient(closest-side,rgba(232,90,43,.30),rgba(232,90,43,0))}
@@ -657,7 +641,6 @@ body{background:#EEF0EC;color:#111}
   .app.desk:not(.gm) .left .mh1 .cpill,.app.desk:not(.gm) .left .mh1 .bell{display:none}
   .app.desk .list.compact .card{border-radius:14px;background:#fff}
   .app.desk .list.compact .card.wait{background:#111}
-  .nfab{right:28px;bottom:28px}
 }
 /* dashboard tetap lembut (disetujui) */
 .dashv{--lime:#C4DD8C;--pri:#2E4A3C}
@@ -763,9 +746,6 @@ body.rszing,body.rszing *{cursor:col-resize!important;user-select:none!important
 #aistrip:empty{display:none}
 .aistrip{display:flex;align-items:center;gap:8px;background:#EEEDFE;color:#3C3489;border-radius:12px;padding:8px 12px;font-size:12.5px;font-weight:700}
 .aistrip img{width:20px;height:20px;border-radius:50%;flex:none}
-.nfab.live .nr1,.nfab.live .nr2{background:#22C55E}
-.nfab.live .nimg{box-shadow:0 8px 24px rgba(34,197,94,.45)}
-.nfab.live .nbub i{background:#22C55E;color:#fff}
 /* Comet: teks balasan rapi dan filter sumber satu baris */
 .msg{white-space:pre-wrap}.msg time,.msg .aib{white-space:normal}
 .chips{flex-wrap:wrap;overflow-x:visible;gap:8px}
@@ -991,7 +971,6 @@ body.rszing,body.rszing *{cursor:col-resize!important;user-select:none!important
 .brs span{flex:1}.brs small{color:var(--mu);font-weight:600}.brs[aria-pressed=true]{border-color:#111;background:#EEFBD2}
 .brt{display:inline-block;font-size:10px;font-weight:800;color:#fff;border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:middle}
 .brn{font-size:12px;border-radius:8px;padding:6px 10px;background:#F2F3F0;color:#3F433C}
-.app.dt .nfab{display:none}
 .app.desk .composer:has(.brn){flex-wrap:wrap}.app.desk .brn{flex:1 0 100%;box-sizing:border-box}
 .app:not(.desk) .composer:has(.socnote){flex-wrap:nowrap}.app:not(.desk) .composer .socnote{flex:none}
 /* Portal Branch */
@@ -1070,7 +1049,6 @@ body.rszing,body.rszing *{cursor:col-resize!important;user-select:none!important
   <div id="selbar" role="region" aria-label="Aksi tiket terpilih"></div>
   <div class="ovl" id="ovl"><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t"></div></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <button class="nfab" id="nfab" data-act="nebula" aria-label="Nebula AI, segera hadir"><span class="nbub"><span class="nl">Nebula AI akan membalas chat otomatis</span><span class="ns">Nebula AI</span><i>SOON</i></span><span class="nor"><span class="nr1"></span><span class="nr2"></span><img class="nimg" src="nebula.png" alt=""></span></button>
 </div>
 
 <script>
@@ -1731,18 +1709,11 @@ function ppHtml(t) {
     return `<span class="pa" title="${esc(n)}" style="background:${c[0]};color:${c[1]}">${esc(n.charAt(0).toUpperCase())}</span>`;
   }).join('')}${more > 0 ? `<span class="pa mo" title="${esc(a.slice(4).join(', '))}">+${more}</span>` : ''}</span>`;
 }
-function updNebula() {
+// Kunci kotak balas mengikuti siapa yang memegang tiket (Nebula AI atau tim).
+function updLock() {
   const ct = current && find(current); if (ct && $('#reply')) syncLock(ct);
-  const f = $('#nfab'); if (!f || MODE !== 'live') return;
-  const live = S.tickets.some(t => t.status !== 'resolved' && (t.msgs.some(m => m.ai && Date.now() - m.at < 6 * 3600e3) || (t.lastAi && Date.now() - (t.lastAt || 0) < 6 * 3600e3)));
-  if (f.classList.contains('live') === live) return;
-  f.classList.toggle('live', live);
-  f.setAttribute('aria-label', live ? 'Nebula AI aktif, membalas chat otomatis' : 'Nebula AI, segera hadir');
-  const nl = f.querySelector('.nl'), ns = f.querySelector('.ns'), i = f.querySelector('.nbub i');
-  if (nl) nl.textContent = live ? 'Nebula AI sedang membalas chat otomatis' : 'Nebula AI akan membalas chat otomatis';
-  if (i) i.textContent = live ? 'LIVE' : 'SOON';
 }
-setInterval(updNebula, 15000);
+setInterval(updLock, 15000);
 // Draf Nebula AI untuk komentar sosmed: diisikan ke kotak balas, manusia yang mengirim.
 function fillDraft(t) {
   const i = $('#reply'); if (!i || !t.draft || i.value || i.disabled || t.draftUsed === t.draft) return;
@@ -1755,7 +1726,7 @@ function drawThread(force) {
   syncLock(t);
   fillDraft(t);
   const pd = $('#ppd'); if (pd) pd.innerHTML = ppHtml(t);
-  updNebula();
+  updLock();
   if (near || force) th.scrollTop = th.scrollHeight;
 }
 /* Peringatan pesan baru saat tab tidak dilihat: judul tab berangka, bunyi singkat, dan notifikasi desktop */
@@ -1949,7 +1920,7 @@ function card(t) {
 
 /* ======================= LAYAR ======================= */
 function renderList() {
-  updNebula();
+  updLock();
   const pool = TK().filter(t => (src === 'all' || t.app === src) && inCh(t));
   const cnt = k => pool.filter(t => t.status === k).length;
   let items = pool.filter(t => t.status === tab && (!LATE || slaInfo(t).cls === 'bad') && (!AIF || isAiT(t)) && picOk(t));
@@ -2213,7 +2184,6 @@ function selDecorate() {
     cards.forEach(c => c.classList.toggle('picked', SEL.has(c.dataset.open)));
   } else if (!SELM) SEL.clear();
   bar.classList.toggle('show', on);
-  if (view !== 'pros' && view !== 'kon' && view !== 'dash' && view !== 'login' && view !== 'boot') $('#nfab').style.display = on ? 'none' : '';
   bar.innerHTML = on ? `<span>${SEL_BUSY ? 'Menyelesaikan…' : SEL.size + ' dipilih'}</span><button data-sel="off" ${SEL_BUSY ? 'disabled' : ''}>Batal</button><button class="go" data-sel="ask" ${SEL.size && !SEL_BUSY ? '' : 'disabled'}>Selesaikan ${SEL.size || ''}</button>` : '';
 }
 function selRedraw() { if (isWide()) renderListKeep(); else if (view === 'list') renderKeepScroll(); selDecorate(); }
@@ -2297,7 +2267,6 @@ function render() {
   if (!full) document.querySelectorAll(`#nav [data-nav="${['dash', 'pros', 'kon', 'qa', 'mon', 'toko'].includes(view) ? view : 'list'}"],#rail [data-nav="${['dash', 'pros', 'kon', 'qa', 'mon', 'toko'].includes(view) ? view : 'list'}"]`).forEach(b => b.setAttribute('aria-current', 'page'));
   document.querySelectorAll('#nav [data-nav="list"],#rail [data-nav="list"]').forEach(b => b.classList.toggle('wt', !full && anyWait()));
   $('#rail-ava').textContent = initials(); refreshBell();
-  $('#nfab').style.display = full || view === 'pros' || view === 'kon' || view === 'dash' || view === 'qa' || view === 'mon' || view === 'toko' ? 'none' : '';
   $('#app').classList.toggle('dt', !full && !w && view === 'detail');
   $('#app').classList.toggle('dv', !full && w && view !== 'dash' && !!current && !!find(current));
   applyLW(); setTitle(); brailDraw();
@@ -2764,7 +2733,7 @@ document.addEventListener('click', e => {
   else if (a === 'takeover') { const tk = find(current); if (tk && !busy.has(tk.id)) takeoverLive(tk); }
   else if (a === 'rs-open') rsOpen(); else if (a === 'rs-go') rsGo(); else if (a === 'rs-copy') rsCopy(); else if (a === 'rs-send') rsSend();
   else if (a === 'cust-retry') { const t = find(current); if (t) { CUST[t.id] = { loading: true }; const el = $('#cust'); if (el) el.outerHTML = custHtml(t); delete CUST[t.id]; loadCust(t, true); } }
-  else if (a === 'upd-retry') updSheet('wait'); else if (a === 'soon') toast((b.dataset.what || 'Fitur ini') + ' segera hadir'); else if (a === 'conn') toast(bridgeTxt().replace(/<[^>]+>/g, '').replace(/^ · /, '') || 'Status penghubung Shopee belum tersedia'); else if (a === 'menu') openMenu(); else if (a === 'all') { current = null; go('list'); } else if (a === 'nebula') toast('Nebula AI segera hadir: membalas chat otomatis'); else if (a === 'bell') openSheet(); else if (a === 'upd-close') closeSheet(); else if (a === 'upd-install') installUpdate(); else if (a === 'login') login(); else if (a === 'lg-mode') { LG_MODE = LG_MODE === 'up' ? 'in' : 'up'; LG_ERR = ''; renderLogin(); } else if (a === 'demo-start') startDemo(); else if (a === 'logout') logout(); else if (a === 'retry') bootLive();
+  else if (a === 'upd-retry') updSheet('wait'); else if (a === 'soon') toast((b.dataset.what || 'Fitur ini') + ' segera hadir'); else if (a === 'conn') toast(bridgeTxt().replace(/<[^>]+>/g, '').replace(/^ · /, '') || 'Status penghubung Shopee belum tersedia'); else if (a === 'menu') openMenu(); else if (a === 'all') { current = null; go('list'); } else if (a === 'bell') openSheet(); else if (a === 'upd-close') closeSheet(); else if (a === 'upd-install') installUpdate(); else if (a === 'login') login(); else if (a === 'lg-mode') { LG_MODE = LG_MODE === 'up' ? 'in' : 'up'; LG_ERR = ''; renderLogin(); } else if (a === 'demo-start') startDemo(); else if (a === 'logout') logout(); else if (a === 'retry') bootLive();
   else if (a === 'reset') { S = seed(); save(); tab = 'open'; src = 'all'; toast('Data demo direset'); render(); }
 });
 document.addEventListener('change', e => {
