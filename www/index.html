@@ -975,7 +975,26 @@ body.rszing,body.rszing *{cursor:col-resize!important;user-select:none!important
 #selbar .go{background:#b7f23c}#selbar button[disabled]{opacity:.5}
 .app.desk #selbar{left:auto;right:24px;bottom:24px;width:380px}
 
-/* Portal Toko */
+/* Branch */
+#brail{display:none}
+.app.wide #brail.show{display:flex;flex:none;width:62px;flex-direction:column;align-items:center;gap:10px;padding:12px 0;overflow-y:auto;background:#111;color:#fff;border-radius:18px;margin-right:8px;min-height:0}
+.brb{position:relative;flex:none;width:44px;height:44px;border-radius:50%;border:2px solid transparent;color:#fff;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;background:#2A2A27}
+.brb[aria-pressed=true]{border-radius:15px;border-color:#B7F23C}
+.brb i{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#D92D20;font-size:10.5px;font-style:normal;line-height:18px;text-align:center}
+.brb.cfg{margin-top:auto;font-size:18px}
+.brp{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;min-height:40px;max-width:100%;margin:6px 0 0;padding:0 14px;border-radius:999px;border:1.5px solid var(--ln);background:#fff;color:#151515;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.brp b{overflow:hidden;text-overflow:ellipsis}
+.brp i,.brs i{flex:none;width:10px;height:10px;border-radius:50%}
+.brp em{font-style:normal;font-size:11px;background:#D92D20;color:#fff;border-radius:9px;padding:1px 6px}
+.app.wide .brp{display:none}
+.brs{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:0 14px;margin-top:8px;border-radius:14px;border:1.5px solid var(--ln);background:#fff;color:#151515;font:inherit;font-weight:700;cursor:pointer;text-align:left}
+.brs span{flex:1}.brs small{color:var(--mu);font-weight:600}.brs[aria-pressed=true]{border-color:#111;background:#EEFBD2}
+.brt{display:inline-block;font-size:10px;font-weight:800;color:#fff;border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:middle}
+.brn{font-size:12px;border-radius:8px;padding:6px 10px;background:#F2F3F0;color:#3F433C}
+.app.dt .nfab{display:none}
+.app.desk .composer:has(.brn){flex-wrap:wrap}.app.desk .brn{flex:1 0 100%;box-sizing:border-box}
+.app:not(.desk) .composer:has(.socnote){flex-wrap:nowrap}.app:not(.desk) .composer .socnote{flex:none}
+/* Portal Branch */
 #toko{position:fixed;inset:0 0 calc(80px + env(safe-area-inset-bottom)) 0;z-index:5;background:var(--bg);display:none;overflow-y:auto;color:#151515}
 #toko.show{display:block}
 .app.desk #toko{inset:0 0 0 84px}
@@ -1001,6 +1020,16 @@ body.rszing,body.rszing *{cursor:col-resize!important;user-select:none!important
 .pt textarea{resize:vertical;line-height:1.5}
 .pt code{display:block;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;background:var(--bg);border-radius:10px;padding:11px 12px;overflow-wrap:anywhere}
 .pt-sw{width:40px;height:40px;border-radius:12px;border:3px solid #fff;cursor:pointer}.pt-sw[aria-pressed=true]{border-color:#B7F23C;box-shadow:0 0 0 1.5px #111}
+.pt-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.pt-chip{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--ln);background:#fff;color:#151515;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.pt-chip[aria-pressed=true]{background:#111;border-color:#111;color:#fff}
+.pt-door{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--ln);padding-top:12px}.pt-door:first-of-type{border-top:0;padding-top:0}
+.pt-top{border:1px solid var(--ln);border-radius:14px;overflow:hidden}
+.pt-th{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;padding:0 13px;border:0;background:#fff;color:#151515;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;text-align:left}
+.pt-th span:first-child{flex:1;min-width:0}
+.pt-tb{display:flex;flex-direction:column;gap:10px;padding:0 13px 13px}
+.pt-ans{background:var(--bg);border-radius:12px;padding:11px 13px;font-size:13.5px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.pt-save{position:sticky;bottom:8px;z-index:2}
 .pt-warn{font-size:13px;line-height:1.5;border-radius:12px;padding:11px 13px;background:#FEF3C7;color:#92400E;margin:0}
 </style>
 </head>
@@ -1013,15 +1042,14 @@ body.rszing,body.rszing *{cursor:col-resize!important;user-select:none!important
     <button class="rb" data-nav="qa" title="Audit QA" aria-label="Audit QA"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><span>Audit QA</span></button>
     <button class="rb" data-nav="pros" title="Prospek" aria-label="Prospek"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg><span>Prospek</span></button>
     <button class="rb" data-nav="kon" title="Konten" aria-label="Konten"><svg class="i" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><span>Konten</span></button>
-    <button class="rb" data-nav="toko" title="Portal Toko" aria-label="Portal Toko"><svg class="i" viewBox="0 0 24 24"><path d="M4 9l1-5h14l1 5M4 9v11h16V9M4 9h16M9 20v-6h6v6"/></svg><span>Toko</span></button>
+    <button class="rb" data-nav="toko" title="Portal Branch" aria-label="Portal Branch"><svg class="i" viewBox="0 0 24 24"><path d="M4 9l1-5h14l1 5M4 9v11h16V9M4 9h16M9 20v-6h6v6"/></svg><span>Branch</span></button>
     <button class="rb" data-nav="mon" title="Monitor" aria-label="Monitor"><svg class="i" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span>Monitor</span></button>
-    <button class="rb" data-act="soon" data-what="Halaman Agen" title="Agen" aria-label="Agen"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6"/></svg><span>Agen</span></button>
-    <button class="rb" data-act="conn" title="Penghubung Shopee" aria-label="Penghubung Shopee"><svg class="i" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span>Penghubung</span></button>
     <button class="rb" data-act="soon" data-what="Pengaturan" title="Pengaturan" aria-label="Pengaturan"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><span>Pengaturan</span></button>
     <div class="sp"></div>
     <button class="rb out" data-act="logout" title="Keluar" aria-label="Keluar"><svg class="i" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span>Keluar</span></button>
     <div class="ava" id="rail-ava" aria-hidden="true" style="display:none"></div>
   </aside>
+  <aside id="brail" aria-label="Pilih branch"></aside>
   <div class="left">
   <div id="view"></div>
   <nav class="nav" id="nav" aria-label="Navigasi utama">
@@ -1037,7 +1065,7 @@ body.rszing,body.rszing *{cursor:col-resize!important;user-select:none!important
   <section id="pros" aria-label="Prospek"></section>
   <section id="kon" aria-label="Konten"></section>
   <section id="qa" aria-label="Audit QA"></section>
-  <section id="toko" aria-label="Portal Toko"></section>
+  <section id="toko" aria-label="Portal Branch"></section>
   <section id="mon" class="term" aria-label="Monitor"></section>
   <div id="selbar" role="region" aria-label="Aksi tiket terpilih"></div>
   <div class="ovl" id="ovl"><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t"></div></div>
@@ -1379,7 +1407,7 @@ function fromRow(r) {
   return { id: r.ticket_id, app: r.source_app, cust: r.customer_name || r.business_name || r.contact || 'Customer',
     status: ['open', 'progress', 'resolved'].includes(r.status) ? r.status : 'open', cat, tags: [cat], manual: r.category_manual === 'TRUE',
     createdAt: ts(r.created_at) || Date.now(), inProgressAt: ts(r.in_progress_at), resolvedAt: ts(r.resolved_at),
-    assigned: r.assigned_to || '', agent: r.agent_name || '', msgs: [], snip: aiClean(r.last_text), lastAi: r.last_sender !== 'customer' && aiMark(r.last_text), lastAt: ts(r.last_message_at), lastFrom: r.last_sender ? (r.last_sender === 'customer' ? 'c' : 'a') : '', account: r.channel_account || '', post: r.post_caption || '', postUrl: r.post_url || '', custAt: ts(r.last_customer_at), contact: r.contact, biz: r.business_name, plan: r.plan, ver: r.app_version, os: r.os };
+    assigned: r.assigned_to || '', agent: r.agent_name || '', msgs: [], snip: aiClean(r.last_text), lastAi: r.last_sender !== 'customer' && aiMark(r.last_text), lastAt: ts(r.last_message_at), lastFrom: r.last_sender ? (r.last_sender === 'customer' ? 'c' : 'a') : '', account: r.channel_account || '', shop: r.shop_name || '', post: r.post_caption || '', postUrl: r.post_url || '', custAt: ts(r.last_customer_at), contact: r.contact, biz: r.business_name, plan: r.plan, ver: r.app_version, os: r.os };
 }
 function lastInfo(t) {
   const m = t.msgs[t.msgs.length - 1];
@@ -1418,6 +1446,7 @@ function applyMeta(m) {
 function initLive(m) {
   applyMeta(m);
   S = { next: 0, tickets: [] }; loaded = false; listSig = ''; seen.clear(); tab = 'open'; src = 'all';
+  setTimeout(() => ptLoad(), 0);
 }
 
 /* Cache lokal: saat tab dibuka lagi (atau dimuat ulang browser), daftar langsung tampil dari data terakhir
@@ -1425,14 +1454,25 @@ function initLive(m) {
 const cacheGet = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
 const cacheSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 function cacheClear() { try { ['comet-meta', 'comet-cache', 'comet-stores'].forEach(k => localStorage.removeItem(k)); } catch (e) {} }
-/* Portal Toko: status dibuat di sini karena sudah dipakai saat aplikasi mulai */
-const PT_HOOK = API.replace(/tiket-agen$/, 'comet-masuk'), PT_CHAT = API.replace(/tiket-agen$/, 'nuvera-chat');
+/* Branch: status dibuat di sini karena sudah dipakai saat aplikasi mulai */
+const PT_HOOK = API.replace(/tiket-agen$/, 'comet-masuk'), PT_CHAT = API.replace(/tiket-agen$/, 'nuvera-chat'), PT_UJI = API.replace(/tiket-agen$/, 'comet-uji');
 const PT_MODE = { auto: ['Otomatis', 'AI langsung membalas'], draft: ['Draf dulu', 'AI menyiapkan, kamu yang kirim'], off: ['Mati', 'Hanya manusia'] };
 const PT_COL = ['#166534', '#1D4ED8', '#B45309', '#6D28D9', '#B42318', '#0F766E'];
-let PT = { stores: cacheGet('comet-stores') || [], shops: [], sel: null, edit: {}, err: '', loaded: false, busy: false, ask: '', show: false, adding: false };
+let PT = { stores: cacheGet('comet-stores') || [], shops: [], tab: 'door', sel: null, edit: {}, err: '', loaded: false, busy: false, ask: '', show: false, adding: false, open: {}, q: '', ans: null };
+let BR = (() => { try { return localStorage.getItem('comet-branch') || 'all'; } catch (e) { return 'all'; } })();
 const ptRpc = (fn, body) => sbRpc(fn, Object.assign({ p_key: CFG.key }, body || {}));
+// Pintu masuk = sumber tiket; chat Shopee dibedakan per toko. Satu pintu hanya milik satu branch.
+const doorOf = t => t.app === 'shopee' && t.shop ? 'shopee:' + t.shop : t.app;
+const brOfDoor = d => PT.stores.find(x => (x.sources || []).includes(d)) || null;
+const brOf = t => brOfDoor(doorOf(t));
+const curBr = () => !PT.stores.length ? 'all' : (BR === 'all' || BR === 'none' || PT.stores.some(x => x.id === BR)) ? BR : 'all';
+const inBr = (t, s) => { s = s || curBr(); if (s === 'all') return true; const b = brOf(t); return s === 'none' ? !b : !!b && b.id === s; };
+const TK = () => { const s = curBr(); return s === 'all' ? S.tickets : S.tickets.filter(t => inBr(t, s)); };
+const brName = s => s === 'all' ? 'Semua branch' : s === 'none' ? 'Belum dipetakan' : (PT.stores.find(x => x.id === s) || {}).name || '';
+const brColor = s => s === 'all' ? '#111111' : s === 'none' ? '#8A8F84' : (PT.stores.find(x => x.id === s) || {}).color || '#111111';
+const brTag = t => { if (curBr() !== 'all' || PT.stores.length < 2) return ''; const b = brOf(t); return b ? `<span class="brt" style="background:${esc(b.color)}">${esc(b.code)}</span>` : ''; };
 function ptApply() {
-  PT.stores.filter(x => !x.builtin).forEach(x => (x.sources || []).forEach(a => { APPS[a] = { name: x.name, c: x.color, b: x.color + '1f' }; }));
+  PT.stores.filter(x => !x.builtin).forEach(x => { const o = brOfDoor(x.id) || x; APPS[x.id] = { name: 'Website ' + o.name, c: o.color, b: o.color + '1f' }; });
 }
 async function bootLive() {
   const cm = cacheGet('comet-meta'), cr = cacheGet('comet-cache');
@@ -1442,7 +1482,7 @@ async function bootLive() {
     go('list');
     api('meta').then(m => {
       if (!m || !m.ok) return;
-      applyMeta(m); cacheSet('comet-meta', m); ptLoad();
+      applyMeta(m); cacheSet('comet-meta', m);
       if (isWide()) renderListKeep(); else if (view === 'list' || view === 'dash') renderKeepScroll();
     }).catch(() => {});
     return;
@@ -1888,7 +1928,7 @@ const dmTxt = l => l <= 0 ? 'Batas balas DM habis' : 'Sisa balas ' + (l >= 36e5 
 const socMeta = t => { if (!socOf(t.app)) return ''; const l = dmLeft(t), bits = [t.account && `<span>ke ${esc(t.account)}</span>`, t.post && `<span class="post">di: ${esc(t.post)}</span>`, l != null && `<span class="dml${l < 4 * 36e5 ? ' low' : ''}">${dmTxt(l)}</span>`].filter(Boolean); return bits.length ? `<span class="socm">${bits.join('')}</span>` : ''; };
 const needReply = t => t.status !== 'resolved' && !aiOwned(t) && (t.status === 'open' || waiting(t));
 const inCh = t => CH === 'all' || (CH === 'sos') === !!socOf(t.app);
-const chSeg = () => `<span class="chseg" role="group" aria-label="Jenis pesan">${[['all', 'Semua'], ['chat', 'Chat'], ['sos', 'Sosmed']].map(([k, l]) => { const n = S.tickets.filter(t => t.status === tab && (k === 'all' || (k === 'sos') === !!socOf(t.app))).length; return `<button data-ch="${k}" aria-pressed="${CH === k}" aria-label="${l}, ${n} tiket">${l}<span class="cn">${n}</span></button>`; }).join('')}</span>`;
+const chSeg = () => `<span class="chseg" role="group" aria-label="Jenis pesan">${[['all', 'Semua'], ['chat', 'Chat'], ['sos', 'Sosmed']].map(([k, l]) => { const n = TK().filter(t => t.status === tab && (k === 'all' || (k === 'sos') === !!socOf(t.app))).length; return `<button data-ch="${k}" aria-pressed="${CH === k}" aria-label="${l}, ${n} tiket">${l}<span class="cn">${n}</span></button>`; }).join('')}</span>`;
 const srcPill = a => `<span class="srcw"><span class="src${socOf(a) ? ' solo' : ''}" style="--c:${appOf(a).c};--b:${appOf(a).b}">${srcIcon(a)}${socOf(a) ? '' : esc(appOf(a).name)}</span>${typePill(a)}</span>`;
 const badge = s => `<span class="badge b-${s}"><i></i>${STATUS[s]}</span>`;
 const flags = t => `<span class="flags">${t.tags.map(k => `<span class="flag">${FLAG}${catN(k)}</span>`).join('')}</span>`;
@@ -1900,7 +1940,7 @@ function card(t) {
   const w = waiting(t), pd = w ? pend(t) : null, un = w && unread(t);
   const ribbon = w ? `<div class="ribbon" data-w="${t.id}"><span class="l"><svg class="i" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Menunggu balasan Anda</span><span class="v" data-t="${t.id}:wait">${fmt(Date.now() - pd.since)}</span></div>` : '';
   return `<button class="card${w ? ' wait' : ''}${isWide() && view !== 'dash' && t.id === current ? ' sel' : ''}" data-open="${t.id}" aria-label="Tiket ${t.id} dari ${esc(t.cust)}, sumber ${esc(appOf(t.app).name)}, ${STATUS[t.status]}${w ? ', customer membalas' + (un ? ', ' + pd.n + ' pesan baru' : '') : ''}">
-    <div class="r1">${srcPill(t.app)}<span style="display:flex;align-items:center">${isAiT(t) ? `<span class="aichip">${AI_LOGO}Nebula AI</span>` : ''}${un ? `<span class="cnt">${pd.n > 99 ? '99+' : pd.n}</span>` : ''}${badge(t.status)}</span></div>
+    <div class="r1"><span style="display:flex;align-items:center">${srcPill(t.app)}${brTag(t)}</span><span style="display:flex;align-items:center">${isAiT(t) ? `<span class="aichip">${AI_LOGO}Nebula AI</span>` : ''}${un ? `<span class="cnt">${pd.n > 99 ? '99+' : pd.n}</span>` : ''}${badge(t.status)}</span></div>
     <div class="name">${esc(t.cust)}</div><div class="meta">${t.id} · masuk ${when(t.createdAt)}</div>
     <p class="snip">${esc(last ? last.t : (t.snip || ''))}</p>${socMeta(t)}
     <div class="r3"><span class="r3l">${flags(t)}${ppHtml(t)}</span><span class="timer" data-t="${t.id}:${kind}" data-sla="${t.status === 'open' ? t.id : ''}"><small>${lbl}</small><span class="v">${fmt(d[kind])}</span></span></div>${ribbon}
@@ -1910,7 +1950,7 @@ function card(t) {
 /* ======================= LAYAR ======================= */
 function renderList() {
   updNebula();
-  const pool = S.tickets.filter(t => (src === 'all' || t.app === src) && inCh(t));
+  const pool = TK().filter(t => (src === 'all' || t.app === src) && inCh(t));
   const cnt = k => pool.filter(t => t.status === k).length;
   let items = pool.filter(t => t.status === tab && (!LATE || slaInfo(t).cls === 'bad') && (!AIF || isAiT(t)) && picOk(t));
   items.sort((a, b) => tab === 'resolved' ? b.resolvedAt - a.resolvedAt : (tab === 'progress' ? (lastInfo(b).at || 0) - (lastInfo(a).at || 0) : a.createdAt - b.createdAt));
@@ -1926,7 +1966,7 @@ function renderList() {
   }
   const emptyTxt = { open: 'Tidak ada tiket baru.<br>Chat masuk dari semua aplikasi akan muncul di sini.', progress: 'Belum ada tiket yang sedang ditangani.', resolved: 'Belum ada tiket yang selesai.' }[tab];
   $('#view').innerHTML = `<div class="screen">
-    <header class="mh"><div class="mh1">${COMET}<h1>Inbox</h1>${connPill()}<button class="bell${upd ? ' has' : ''}" data-act="bell" aria-label="${upd ? 'Notifikasi: versi baru tersedia' : 'Notifikasi: tidak ada pembaruan'}"><svg class="i" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><i class="dot"></i></button></div>${isDesk() && detailVisible() ? '<button class="alltk" data-act="all">← Semua tiket</button>' : ''}<p class="mh2">${cnt('open')} menunggu · ${cnt('progress')} ditangani${src === 'all' ? '' : ' · ' + esc(appOf(src).name)}</p></header>
+    <header class="mh">${brPill()}<div class="mh1">${COMET}<h1>Inbox</h1>${connPill()}<button class="bell${upd ? ' has' : ''}" data-act="bell" aria-label="${upd ? 'Notifikasi: versi baru tersedia' : 'Notifikasi: tidak ada pembaruan'}"><svg class="i" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><i class="dot"></i></button></div>${isDesk() && detailVisible() ? '<button class="alltk" data-act="all">← Semua tiket</button>' : ''}<p class="mh2">${cnt('open')} menunggu · ${cnt('progress')} ditangani${src === 'all' ? '' : ' · ' + esc(appOf(src).name)}</p></header>
     <div class="pull"><div class="tabs" role="tablist">${['open', 'progress', 'resolved'].map(k => `<button class="tab" role="tab" data-tab="${k}" aria-selected="${tab === k}">${STATUS[k]}<span class="n">${cnt(k)}</span>${k === 'progress' ? `<i class="wd${pool.some(waiting) ? ' on' : ''}" aria-hidden="true"></i>` : ''}</button>`).join('')}</div></div>
     <div class="chips" aria-label="Filter aplikasi sumber">${srcChips()}</div>
     ${bridgeBanner() ? `<div style="padding:12px 16px 0">${bridgeBanner()}</div>` : ''}
@@ -1952,6 +1992,8 @@ function renderDetail() {
   const opts = CAT_ORDER.map(k => `<option value="${esc(k)}"${k === t.cat ? ' selected' : ''}>${esc(catN(k))}</option>`).join('');
   const bits = MODE === 'live' ? [t.contact && 'Kontak ' + t.contact, t.biz, t.plan && '(' + t.plan + ')', t.ver && 'v' + t.ver, t.os].filter(Boolean) : [];
   const so = socOf(t.app);
+  const bb = t.status === 'progress' && brOf(t);
+  if (bb) foot = foot.replace('<div class="cin">', `<div class="brn">Membalas sebagai <b>${esc(bb.name)}</b> · lewat ${esc(t.app === 'shopee' && t.shop ? 'Shopee ' + t.shop : appOf(t.app).name)}</div><div class="cin">`);
   const safeUrl = /^https:\/\//.test(t.postUrl || '') ? t.postUrl : '';
   const left = dmLeft(t), locked = left != null && left <= 0;
   if (so && t.status === 'progress') foot = foot.replace('<div class="cin">', `<div class="socnote${so.dm ? '' : ' pub'}">${so.dm ? (left != null ? dmTxt(left) + '. DM hanya bisa dibalas 24 jam sejak pesan terakhir customer.' : 'DM hanya bisa dibalas 24 jam sejak pesan terakhir customer.') : 'Balasan ini terlihat oleh semua orang. Jangan tulis data pribadi.'}</div><div class="cin">`);
@@ -1984,9 +2026,9 @@ const pkey = n => String(n).toLowerCase();
 const picOk = t => !PIC || (PIC === '__none' ? !people(t).length : people(t).some(n => pkey(n) === PIC));
 const ageSort = a => { if (AGE) a.sort((x, y) => AGE === 'old' ? x.createdAt - y.createdAt : y.createdAt - x.createdAt); return a; };
 function srcChips() {
-  const n = k => S.tickets.filter(t => t.status === tab && inCh(t) && (k === 'all' || t.app === k)).length;
+  const n = k => TK().filter(t => t.status === tab && inCh(t) && (k === 'all' || t.app === k)).length;
   const keys = Object.keys(APPS).filter(k => n(k) > 0 || k === src);
-  const base = S.tickets.filter(t => t.status === tab && inCh(t) && (src === 'all' || t.app === src));
+  const base = TK().filter(t => t.status === tab && inCh(t) && (src === 'all' || t.app === src));
   const late = base.filter(t => slaInfo(t).cls === 'bad').length, ai = base.filter(isAiT).length;
   const cur = src === 'all' ? 'Semua' : appOf(src).name;
   const pc = new Map(); base.forEach(t => { const seen = new Set(); people(t).forEach(n => { const k = pkey(n); if (seen.has(k)) return; seen.add(k); const e = pc.get(k) || { n: n === AI_NAME ? n : n.charAt(0).toUpperCase() + n.slice(1), c: 0 }; e.c++; pc.set(k, e); }); });
@@ -2023,7 +2065,7 @@ function kcard(t) {
     : `<span class="kw" data-t="${t.id}:${kind}" data-sla="${t.status === 'open' ? t.id : ''}"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>${t.status === 'open' ? 'menunggu' : t.status === 'progress' ? 'ditangani' : 'selesai'} <span class="v">${fmt(d[kind])}</span></span>`;
   return `<button class="kc${w ? ' wait' : ''}" data-open="${t.id}" aria-label="Tiket ${t.id} dari ${esc(t.cust)}, ${esc(a.name)}, ${STATUS[t.status]}">
     <div class="kp">${(sl => `<span class="ktag sl-${sl.cls}" data-sl="${t.id}">${sl.txt}</span>`)(slaInfo(t))}${un ? `<span class="kun">${pd.n > 99 ? '99+' : pd.n}</span>` : ''}<div class="km"><span class="kav">${ini}</span><div class="kb">${esc(last ? last.t : (t.snip || ''))}</div></div></div>
-    <div class="kn"><b>${esc(t.cust)}</b><small>${srcIcon(t.app)}${socOf(t.app) ? '' : esc(a.name) + ' · '}${esc(catN(t.cat))}</small>${typePill(t.app)}${socMeta(t)}${ppHtml(t)}</div>${tm}<span class="kbtn">Buka chat</span></button>`;
+    <div class="kn"><b>${esc(t.cust)}${brTag(t)}</b><small>${srcIcon(t.app)}${socOf(t.app) ? '' : esc(a.name) + ' · '}${esc(catN(t.cat))}</small>${typePill(t.app)}${socMeta(t)}${ppHtml(t)}</div>${tm}<span class="kbtn">Buka chat</span></button>`;
 }
 const gridMode = () => isDesk() && view !== 'dash' && !detailVisible();
 const isShp = t => t.app === 'shopee' || t.app === 'dk' || isSB(t.id);
@@ -2041,17 +2083,17 @@ const timerOf = t => {
 };
 function trow(t) {
   const last = t.msgs[t.msgs.length - 1], w = waiting(t);
-  return `<button class="trow${w ? ' wait' : ''}${isWide() && t.id === current ? ' sel' : ''}" data-open="${t.id}"><span class="tc1"><b>${esc(t.cust)}</b><small>${t.id}</small>${ppHtml(t)}</span><span>${srcPill(t.app)}</span><span class="tsn">${esc(last ? last.t : (t.snip || ''))}${socMeta(t)}</span><span>${badge(t.status)}</span>${timerOf(t)}</button>`;
+  return `<button class="trow${w ? ' wait' : ''}${isWide() && t.id === current ? ' sel' : ''}" data-open="${t.id}"><span class="tc1"><b>${esc(t.cust)}</b><small>${t.id}</small>${ppHtml(t)}</span><span>${srcPill(t.app)}${brTag(t)}</span><span class="tsn">${esc(last ? last.t : (t.snip || ''))}${socMeta(t)}</span><span>${badge(t.status)}</span>${timerOf(t)}</button>`;
 }
 function renderGrid() {
-  const pool = S.tickets.filter(t => (src === 'all' || t.app === src) && inCh(t));
+  const pool = TK().filter(t => (src === 'all' || t.app === src) && inCh(t));
   const cnt = k => pool.filter(t => t.status === k).length;
   let items = pool.filter(t => t.status === tab && (!LATE || slaInfo(t).cls === 'bad') && (!AIF || isAiT(t)) && picOk(t));
   items.sort((x, y) => tab === 'resolved' ? y.resolvedAt - x.resolvedAt : (tab === 'progress' ? (lastInfo(y).at || 0) - (lastInfo(x).at || 0) : x.createdAt - y.createdAt));
   if (tab === 'progress') items.sort((x, y) => waiting(y) - waiting(x));
   ageSort(items);
   const total = items.length; if (tab === 'resolved') items = items.slice(0, 30);
-  const now = Date.now(), opens = S.tickets.filter(t => t.status === 'open').sort((x, y) => x.createdAt - y.createdAt), oldest = opens[0];
+  const now = Date.now(), opens = TK().filter(t => t.status === 'open').sort((x, y) => x.createdAt - y.createdAt), oldest = opens[0];
   const late = opens.filter(t => now - t.createdAt > SLA_CRIT);
   const emptyTxt = { open: 'Tidak ada tiket baru.<br>Chat masuk dari semua aplikasi akan muncul di sini.', progress: 'Belum ada tiket yang sedang ditangani.', resolved: 'Belum ada tiket yang selesai.' }[tab];
   const body = items.length ? (LAYOUT === 'list'
@@ -2059,7 +2101,7 @@ function renderGrid() {
     : `<div class="ggrid">${items.map(kcard).join('')}</div>`) : `<div class="empty">${MODE === 'live' && !loaded ? 'Memuat tiket…' : emptyTxt}</div>`;
   const sc = $('#pane .screen'), y0 = sc ? sc.scrollTop : 0;
   $('#pane').innerHTML = `<div class="screen gridv">
-    <header class="gh"><div class="grow"><h1>Inbox</h1><span class="gs">${cnt('open')} menunggu · ${cnt('progress')} ditangani${src === 'all' ? '' : ' · ' + esc(appOf(src).name)}</span></div>${connPill()}
+    <header class="gh"><div class="grow"><h1>Inbox</h1><span class="gs">${cnt('open')} menunggu · ${cnt('progress')} ditangani${curBr() === 'all' ? '' : ' · ' + esc(brName(curBr()))}${src === 'all' ? '' : ' · ' + esc(appOf(src).name)}</span></div>${connPill()}
       <button class="bell${upd ? ' has' : ''}" data-act="bell" aria-label="${upd ? 'Notifikasi: versi baru tersedia' : 'Notifikasi: tidak ada pembaruan'}"><svg class="i" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><i class="dot"></i></button><div class="ava" aria-hidden="true">${esc(initials())}</div></header>
     ${bridgeBanner()}
     <div class="gbody"><div class="gmain">
@@ -2115,7 +2157,7 @@ function dbSankey(L, chans, col, agents, agCol) {
   return `<svg class="sk" viewBox="0 -16 ${W} ${H + 32}" font-size="${fs}" role="img" aria-label="Alur tiket masuk ke channel lalu agen">${bands}${nodes}</svg>`;
 }
 function renderDash() {
-  const [from, to] = dbRange(), len = to - from, all = S.tickets;
+  const [from, to] = dbRange(), len = to - from, all = TK();
   const L = all.filter(t => t.createdAt >= from && t.createdAt < to), prev = all.filter(t => t.createdAt >= from - len && t.createdAt < from);
   const done = L.filter(t => t.status === 'resolved'), idle = L.filter(t => t.status !== 'resolved' && dbAgent(t) === 'Tanpa agen');
   const group = f => { const m = new Map(); L.forEach(t => m.set(f(t), (m.get(f(t)) || 0) + 1)); return [...m].sort((a, b) => b[1] - a[1]).map(x => x[0]); };
@@ -2130,7 +2172,7 @@ function renderDash() {
   const rows = chans.map(c => { const g = L.filter(t => dbChan(t) === c); return `<tr><td><i class="db-dot" style="background:${col[c]}"></i>${esc(dbName(c))}</td><td><b>${g.length}</b></td><td>${Math.round(g.length / L.length * 100)}%</td><td>${dbDur(dbAvg(g))}</td></tr>`; }).join('');
   const el = rightEl(), old = el.querySelector('.db'), y = old ? old.scrollTop : 0;
   el.innerHTML = `<div class="screen db">
-    <div class="db-r"><h1>Dashboard</h1>${[['1', 'Hari ini'], ['7', '7 hari'], ['30', '30 hari'], ['x', 'Pilih tanggal']].map(([v, l]) => `<button class="db-chip" data-db="${v}" aria-pressed="${DB_P === v}">${l}</button>`).join('')}
+    ${brPill()}<div class="db-r"><h1>Dashboard${curBr() === 'all' ? '' : ' · ' + esc(brName(curBr()))}</h1>${[['1', 'Hari ini'], ['7', '7 hari'], ['30', '30 hari'], ['x', 'Pilih tanggal']].map(([v, l]) => `<button class="db-chip" data-db="${v}" aria-pressed="${DB_P === v}">${l}</button>`).join('')}
       ${DB_P === 'x' ? `<input type="date" class="db-date" data-dbd="from" value="${esc(DB_FROM)}" aria-label="Dari tanggal"><input type="date" class="db-date" data-dbd="to" value="${esc(DB_TO)}" aria-label="Sampai tanggal">` : ''}</div>
     ${MODE === 'demo' ? '<div class="db-m">Data contoh</div>' : !loaded ? '<div class="db-m">Memuat tiket…</div>' : ''}${bridgeBanner()}
     <div class="db-k">${kpi('Tiket masuk', L.length, diff == null ? 'belum ada pembanding' : (diff >= 0 ? '+' : '') + diff + '% vs periode sebelumnya')}${kpi('Selesai', done.length, L.length ? Math.round(done.length / L.length * 100) + '% dari masuk' : '—')}${kpi('Rata-rata resolusi', dbDur(dbAvg(L)), 'dari masuk sampai selesai')}${kpi('Belum ditangani', idle.length, 'ketuk untuk lihat', 'data-sk="idle" role="button" tabindex="0"')}</div>
@@ -2227,10 +2269,11 @@ document.addEventListener('pointerdown', e => {
 document.addEventListener('contextmenu', e => { if (SELM && e.target.closest('.kc,.card,.trow')) e.preventDefault(); });
 
 function openMenu() {
-  $('#sheet').innerHTML = `<h3 id="sh-t">Pengaturan</h3><p>Masuk sebagai <b>${esc((CFG && CFG.email) || '')}</b>${CFG && CFG.agent ? ' · ' + esc(CFG.agent) : ''}.</p><button class="btn pri" data-nav="toko">Portal Toko (toko dan AI)</button><button class="btn sec" data-nav="mon">Monitor AI dan n8n</button><button class="btn sec" data-act="bell">Cek pembaruan aplikasi</button><button class="btn sec" data-act="logout" style="color:#B42318">Keluar</button><button class="btn sec" data-act="upd-close">Tutup</button>`;
+  $('#sheet').innerHTML = `<h3 id="sh-t">Pengaturan</h3><p>Masuk sebagai <b>${esc((CFG && CFG.email) || '')}</b>${CFG && CFG.agent ? ' · ' + esc(CFG.agent) : ''}.</p><button class="btn pri" data-nav="toko">Portal Branch (pintu masuk dan bot)</button><button class="btn sec" data-nav="mon">Monitor AI dan n8n</button><button class="btn sec" data-act="bell">Cek pembaruan aplikasi</button><button class="btn sec" data-act="logout" style="color:#B42318">Keluar</button><button class="btn sec" data-act="upd-close">Tutup</button>`;
   $('#ovl').classList.add('show');
 }
 function renderListKeep() {
+  brailDraw();
   if (gridMode()) { renderGrid(); return; }
   const sc = $('#view .screen'), y = sc ? sc.scrollTop : 0;
   renderList();
@@ -2257,7 +2300,7 @@ function render() {
   $('#nfab').style.display = full || view === 'pros' || view === 'kon' || view === 'dash' || view === 'qa' || view === 'mon' || view === 'toko' ? 'none' : '';
   $('#app').classList.toggle('dt', !full && !w && view === 'detail');
   $('#app').classList.toggle('dv', !full && w && view !== 'dash' && !!current && !!find(current));
-  applyLW(); setTitle();
+  applyLW(); setTitle(); brailDraw();
   if (view !== 'list') $('#selbar').classList.remove('show');
   if (view === 'login') return renderLogin();
   if (view === 'boot') return renderBoot('Menyambung ke server…', false);
@@ -2749,7 +2792,7 @@ function tick() {
   });
   document.querySelectorAll('[data-sl]').forEach(el => { const t = find(el.dataset.sl); if (!t) return; const i = slaInfo(t, now), c = 'ktag sl-' + i.cls; if (el.className !== c) el.className = c; if (el.textContent !== i.txt) el.textContent = i.txt; });
   const lg = document.querySelector('[data-longest]');
-  if (lg) { const o = S.tickets.filter(t => t.status === 'open').map(t => now - t.createdAt).sort((a, b) => b - a)[0]; lg.textContent = o == null ? '—' : fmtLong(o); }
+  if (lg) { const o = TK().filter(t => t.status === 'open').map(t => now - t.createdAt).sort((a, b) => b - a)[0]; lg.textContent = o == null ? '—' : fmtLong(o); }
 }
 setInterval(tick, 1000);
 setInterval(() => { if (MODE === 'live' && detailVisible()) pollDetail(); }, POLL_MSG);
@@ -2773,97 +2816,218 @@ else if (MODE === 'live') bootLive();
 else { view = 'login'; render(); }
 tick();
 
-/* ======================= PORTAL TOKO (pengaturan per toko: sambungan, AI, tampilan; data Supabase comet_stores) ======================= */
-function ptKeep() { try { localStorage.setItem('comet-stores', JSON.stringify(PT.stores.map(x => Object.assign({}, x, { ingest_key: '' })))); } catch (e) {} ptApply(); }
+/* ======================= BRANCH (pemilih + Portal Branch; data Supabase comet_stores) ======================= */
+function brWait(s) { return S && S.tickets ? S.tickets.filter(t => inBr(t, s) && needReply(t)).length : 0; }
+function brNone() { return curBr() === 'none' || (S && S.tickets || []).some(t => !brOf(t)); }
+function brList() { return ['all', ...PT.stores.map(x => x.id), ...(brNone() ? ['none'] : [])]; }
+function brPill() {
+  if (!PT.stores.length) return '';
+  const s = curBr(), other = s === 'all' ? 0 : brWait('all') - brWait(s);
+  return `<button class="brp" data-br="menu" aria-label="Pilih branch, sekarang ${esc(brName(s))}"><i style="background:${esc(brColor(s))}"></i><b>${esc(brName(s))}</b> ▾${other > 0 ? `<em title="Belum dibalas di branch lain">+${other}</em>` : ''}</button>`;
+}
+function brailDraw() {
+  const el = $('#brail'); if (!el) return;
+  const on = !!PT.stores.length && ['list', 'detail', 'dash'].includes(view);
+  el.classList.toggle('show', on);
+  if (!on) return;
+  const s = curBr();
+  el.innerHTML = brList().map(k => {
+    const x = PT.stores.find(y => y.id === k), n = brWait(k), label = k === 'all' ? 'All' : k === 'none' ? '?' : x.code;
+    return `<button class="brb" data-br="${esc(k)}" aria-pressed="${s === k}" title="${esc(brName(k))}" aria-label="${esc(brName(k))}${n ? ', ' + n + ' belum dibalas' : ''}"${x ? ` style="background:${esc(x.color)}"` : ''}>${esc(label)}${n ? `<i>${n > 99 ? '99+' : n}</i>` : ''}</button>`;
+  }).join('') + '<button class="brb cfg" data-nav="toko" title="Atur branch" aria-label="Atur branch">⚙</button>';
+}
+function brSheet() {
+  const s = curBr();
+  $('#sheet').innerHTML = `<h3 id="sh-t">Pilih branch</h3>${brList().map(k => { const n = brWait(k); return `<button class="brs" data-br="${esc(k)}" aria-pressed="${s === k}"><i style="background:${esc(brColor(k))}"></i><span>${esc(brName(k))}</span><small>${n ? n + ' belum dibalas' : ''}</small></button>`; }).join('')}<button class="brs" data-nav="toko"><span>⚙ Atur branch</span></button><button class="btn sec" data-act="upd-close">Tutup</button>`;
+  $('#ovl').classList.add('show');
+}
+function brPick(k) {
+  BR = k; try { localStorage.setItem('comet-branch', k); } catch (e) {}
+  src = 'all'; PIC = ''; SRC_OPEN = false;
+  closeSheet();
+  if (isWide() && current && find(current) && !inBr(find(current))) { current = null; view = view === 'detail' ? 'list' : view; }
+  render();
+}
+
+function ptKeep() { try { localStorage.setItem('comet-stores', JSON.stringify(PT.stores.map(x => Object.assign({}, x, { ingest_key: '', knowledge: '' })))); } catch (e) {} ptApply(); }
+function ptRefresh() { if (view === 'toko') return ptDraw(); brailDraw(); if (view === 'list' || (view === 'detail' && isWide())) renderListKeep(); else if (view === 'dash') render(); }
 async function ptLoad() {
-  if (MODE !== 'live' || !CFG || !CFG.key) { PT.err = 'Portal Toko hanya tersedia setelah masuk dengan akun tim.'; if (view === 'toko') ptDraw(); return; }
+  if (MODE !== 'live' || !CFG || !CFG.key) { PT.err = 'Portal Branch hanya tersedia setelah masuk dengan akun tim.'; if (view === 'toko') ptDraw(); return; }
   try {
     const j = await ptRpc('comet_stores_list');
     if (!j || !j.ok) throw new Error('akses');
     PT.stores = j.stores; PT.shops = j.shops || []; PT.err = ''; PT.loaded = true; ptKeep();
-  } catch (e) { PT.err = 'Daftar toko gagal dimuat. Periksa internet, lalu coba lagi.'; }
-  if (view === 'toko') ptDraw();
+  } catch (e) { PT.err = 'Daftar branch gagal dimuat. Periksa internet, lalu coba lagi.'; }
+  ptRefresh();
+}
+async function ptCall(body) {
+  let j = null;
+  try { j = await ptRpc('comet_store_save', { p: body }); } catch (e) {}
+  return j;
 }
 async function ptSave(body, msg) {
   if (PT.busy) return null;
   PT.busy = true; ptDraw();
-  let j = null;
-  try { j = await ptRpc('comet_store_save', { p: body }); } catch (e) {}
+  const j = await ptCall(body);
   PT.busy = false;
-  if (!j || !j.ok) { toast('Gagal disimpan, coba lagi'); ptDraw(); return null; }
+  if (!j || !j.ok) { toast(j && j.code === 'long' ? 'Pengetahuan terlalu panjang (maks 60.000 huruf)' : 'Gagal disimpan, coba lagi'); ptDraw(); return null; }
   if (j.store) { const i = PT.stores.findIndex(x => x.id === j.store.id); if (i < 0) PT.stores.push(j.store); else PT.stores[i] = j.store; }
   ptKeep(); toast(msg); ptDraw();
   return j;
 }
+async function ptMove(doors, id) {
+  if (PT.busy) return;
+  PT.busy = true; ptDraw();
+  let ok = true;
+  for (const d of doors) {
+    const j = await ptCall({ action: 'door', id, door: d });
+    if (!j || !j.ok) { ok = false; break; }
+    PT.stores.forEach(x => { x.sources = (x.sources || []).filter(a => a !== d); if (x.id === id) x.sources.push(d); });
+  }
+  PT.busy = false;
+  if (ok) { ptKeep(); toast(id ? 'Dipindah ke ' + brName(id) : 'Dilepas dari branch'); ptDraw(); }
+  else { toast('Gagal disimpan, coba lagi'); ptLoad(); }
+}
 const ptBadge = x => `<span class="pt-b" style="background:${esc(x.color)}">${esc(x.code)}</span>`;
-const ptChan = x => x.builtin ? 'App kasir, website, sosmed' : 'Webhook toko';
+function ptDoors() {
+  const seen = new Set((S && S.tickets || []).map(doorOf)), mapped = new Set([].concat(...PT.stores.map(x => x.sources || [])));
+  const has = d => seen.has(d) || mapped.has(d);
+  const out = [{ n: 'App Kasir', d: ['nv'] }, { n: 'Website Duta Apps', d: ['web'] }];
+  [['ig', 'Instagram'], ['fb', 'Facebook'], ['threads', 'Threads'], ['yt', 'YouTube'], ['tiktok', 'TikTok']].forEach(([k, n]) => { const d = [k + '_dm', k + '_comment']; if (d.some(has)) out.push({ n, s: 'DM dan komentar', d }); });
+  const shops = new Set(PT.shops);
+  [...seen, ...mapped].forEach(d => { if (d.startsWith('shopee:')) shops.add(d.slice(7)); });
+  [...shops].sort().forEach(n => out.push({ n: 'Shopee ' + n, s: 'Belum ada balasan AI untuk Shopee', d: ['shopee:' + n] }));
+  if (seen.has('dk')) out.push({ n: 'Shopee (jalur lama)', d: ['dk'] });
+  PT.stores.filter(x => !x.builtin).forEach(x => out.push({ n: 'Website ' + x.name, s: 'Webhook, kunci ada di tab Knowledge bot', d: [x.id] }));
+  return out;
+}
+// Pengetahuan dipecah per topik: tiap baris yang diawali "## " memulai topik baru.
+function ptSplit(txt) {
+  const out = [];
+  String(txt || '').split('\n').forEach(l => {
+    if (l.startsWith('## ')) out.push({ t: l.slice(3), b: [] });
+    else { if (!out.length) { if (!l.trim()) return; out.push({ t: null, b: [] }); } out[out.length - 1].b.push(l); }
+  });
+  return out.map(x => ({ t: x.t, b: x.b.join('\n').replace(/\n+$/, '') }));
+}
+const ptJoin = a => a.filter(x => (x.t || '').trim() || x.b.trim()).map(x => x.t === null ? x.b : '## ' + (x.t.trim() || 'Tanpa judul') + '\n' + x.b).join('\n\n');
+const ptEd = id => (PT.edit[id] = PT.edit[id] || {});
+function ptTopics(cur) { const e = ptEd(cur.id); if (!e.topics) e.topics = ptSplit(cur.knowledge); return e.topics; }
+function ptDirty(cur) {
+  const e = PT.edit[cur.id] || {};
+  return Object.keys(e).some(k => k === 'topics' ? ptJoin(e.topics) !== ptJoin(ptSplit(cur.knowledge)) : String(e[k]) !== String(cur[k] || ''));
+}
 function ptGuide(x) {
   return `Hubungkan widget chat website "${x.name}" ke sistem tiket Comet. Pertahankan tampilan widget.\n\n1) Pesan pertama: POST ${PT_HOOK} (application/x-www-form-urlencoded). Field: k=${x.ingest_key}, cid=crypto.randomUUID() (simpan), msg=pesan (maks 1000), biz=nama pengunjung, contact=WA/email (opsional), dev=ID pengunjung acak 12 karakter (simpan permanen), ver=Website. Balasan: {ok:true,ticket} atau {ok:false,code:"key"|"invalid"|"rate"}.\n2) Chat berikutnya: POST ${PT_CHAT} (JSON). Ambil: {action:"ambil",ticket,cid,v} -> {ok,same,v} atau {ok,status,messages:[{id,sender,name,text,at}],v}. Kirim: {action:"kirim",ticket,cid,msg}.\n3) Polling ambil tiap 3 detik saat widget terbuka, 15 detik saat tertutup, berhenti saat tab tersembunyi. Kalau status "resolved", tutup percakapan dan tawarkan chat baru. Tampilkan teks dengan textContent.\nJangan tulis kunci di console log atau repo publik.`;
 }
+function ptDoorTab() {
+  return `<p class="pt-m">Ketuk nama branch di tiap pintu. Satu pintu hanya milik satu branch. Pintu yang belum dipetakan tidak dibalas AI.</p>
+    <div class="pt-c">${ptDoors().map(r => {
+      const own = r.d.map(d => (brOfDoor(d) || {}).id || ''), id = own.every(v => v === own[0]) ? own[0] : null;
+      return `<div class="pt-door"><div><b>${esc(r.n)}</b>${r.s ? `<div class="pt-m">${esc(r.s)}</div>` : ''}</div><div class="pt-tabs" role="group" aria-label="Branch untuk ${esc(r.n)}">${PT.stores.map(x => `<button class="pt-chip" data-pt="door" data-v="${esc(x.id)}" data-d="${esc(r.d.join('|'))}" aria-pressed="${id === x.id}"${PT.busy ? ' disabled' : ''}>${esc(x.name)}</button>`).join('')}<button class="pt-chip" data-pt="door" data-v="" data-d="${esc(r.d.join('|'))}" aria-pressed="${id === ''}"${PT.busy ? ' disabled' : ''}>Belum dipetakan</button></div></div>`;
+    }).join('')}</div>`;
+}
+function ptBotTab() {
+  const cur = PT.stores.find(x => x.id === PT.sel) || PT.stores[0];
+  if (!cur) return '';
+  PT.sel = cur.id;
+  const e = PT.edit[cur.id] || {}, d = Object.assign({}, cur, e), b = cur.builtin, topics = ptTopics(cur), dirty = ptDirty(cur);
+  const f = (k, label, rows, ph, max) => `<label>${label}${rows ? `<textarea data-ptf="${k}" rows="${rows}" maxlength="${max}" placeholder="${esc(ph)}">${esc(d[k] || '')}</textarea>` : `<input data-ptf="${k}" maxlength="${max}" placeholder="${esc(ph)}" value="${esc(d[k] || '')}">`}</label>`;
+  const top = (x, i) => {
+    const open = !!PT.open[cur.id + ':' + i], name = x.t === null ? 'Pembuka' : x.t || 'Topik baru';
+    return `<div class="pt-top"><button type="button" class="pt-th" data-pt="topic" data-v="${i}" aria-expanded="${open}"><span>${esc(name)}</span>${x.b.includes('[CEK]') ? '<span class="pt-tag draft">ada [CEK]</span>' : ''}<span class="pt-tag">${x.b.trim() ? 'terisi' : 'kosong'}</span><span aria-hidden="true">${open ? '▲' : '▼'}</span></button>${open ? `<div class="pt-tb">${x.t === null ? '' : `<label>Judul topik<input data-ptt="${i}" maxlength="80" value="${esc(x.t)}"></label>`}<label>Isi<textarea data-ptb="${i}" rows="10" maxlength="12000" placeholder="Tulis fakta yang boleh dijawab bot untuk topik ini">${esc(x.b)}</textarea></label><button type="button" class="pt-btn d" data-pt="deltopic" data-v="${i}">${PT.ask === 'deltopic' + i ? 'Ketuk lagi untuk menghapus topik' : 'Hapus topik'}</button></div>` : ''}</div>`;
+  };
+  const ans = PT.ans && PT.ans.id === cur.id ? PT.ans : null;
+  return `<div class="pt-tabs" role="group" aria-label="Pilih branch">${PT.stores.map(x => `<button class="pt-chip" data-pt="open" data-v="${esc(x.id)}" aria-pressed="${x.id === cur.id}">${esc(x.name)}</button>`).join('')}</div>
+    <div class="pt-c"><h2>Balasan AI untuk ${esc(d.name)}</h2><div class="pt-modes">${Object.keys(PT_MODE).map(m => `<button type="button" class="pt-mode" data-pt="mode" data-v="${m}" aria-pressed="${d.ai_mode === m}"><b>${PT_MODE[m][0]}</b><span>${PT_MODE[m][1]}</span></button>`).join('')}</div></div>
+    <div class="pt-c"><h2>Knowledge bot</h2><p class="pt-m">Bot hanya boleh menjawab dari topik di bawah.${b ? ' Aturan dasar Duta Kasir (gaya dan keamanan) tetap berlaku. Bagian bertanda [CEK] adalah info yang perlu kamu pastikan.' : ''}</p>
+      ${topics.map(top).join('')}
+      <button type="button" class="pt-btn" data-pt="addtopic" style="border-style:dashed">+ Tambah topik</button>
+      ${topics.some(x => x.b.trim()) ? '' : '<p class="pt-warn">Pengetahuan masih kosong, jadi AI akan meneruskan semua pertanyaan ke tim.</p>'}
+      ${f('handover', b ? 'Tambahan: serahkan ke manusia kalau' : 'Serahkan ke manusia kalau', 2, 'Komplain dan refund sudah otomatis. Tambahkan hal lain bila perlu.', 600)}</div>
+    <div class="pt-c"><h2>Coba tanya</h2><p class="pt-m">Menjawab memakai pengaturan yang sudah disimpan. Tidak membuat tiket dan tidak terkirim ke pelanggan.</p>
+      <form class="pt-r" id="pt-try"><input id="pt-q" maxlength="500" placeholder="Contoh: berapa harganya?" value="${esc(PT.q)}" aria-label="Pertanyaan percobaan" style="flex:1 1 200px;width:auto"><button class="pt-btn p" type="submit"${ans && ans.busy ? ' disabled' : ''}>${ans && ans.busy ? 'Menjawab…' : 'Tanya'}</button></form>
+      ${ans && !ans.busy ? `<div class="pt-ans">${esc(ans.text)}</div>${ans.escalate ? '<p class="pt-warn">Untuk pertanyaan ini bot akan menyerahkan ke tim.</p>' : ''}` : ''}</div>
+    <div class="pt-c"><h2>Branch dan tampilan</h2>${f('name', 'Nama branch', 0, '', 40)}${f('code', 'Kode singkat (2-3 huruf)', 0, '', 3)}
+      <div class="pt-r">${PT_COL.map(c => `<button type="button" class="pt-sw" data-pt="color" data-v="${c}" aria-label="Warna ${c}" aria-pressed="${d.color === c}" style="background:${c}"></button>`).join('')}</div>
+      ${b ? '' : f('product', 'Produk yang dijual', 0, 'Contoh: kue kering rumahan', 200) + f('hours', 'Jam layanan tim', 0, 'Contoh: Senin-Sabtu 09.00-17.00', 100) + f('ai_name', 'Nama AI', 0, 'Contoh: Sari', 40)}
+      ${f('tone', b ? 'Gaya tambahan' : 'Gaya bicara', 0, 'Contoh: santai, panggil Kak', 200)}</div>
+    ${b ? '' : `<div class="pt-c"><h2>Sambungan website branch ini</h2>
+      <div><p class="pt-m">Alamat pesan masuk</p><code>${esc(PT_HOOK)}</code></div>
+      <div><p class="pt-m">Kunci</p><code>${PT.show && cur.ingest_key ? esc(cur.ingest_key) : 'tk_••••••••••••'}</code></div>
+      <div class="pt-r"><button class="pt-btn" data-pt="show">${PT.show ? 'Sembunyikan' : 'Lihat kunci'}</button><button class="pt-btn" data-pt="copy">Salin petunjuk pasang</button><button class="pt-btn d" data-pt="rotate">${PT.ask === 'rotate' ? 'Ketuk lagi: kunci lama mati' : 'Ganti kunci'}</button></div></div>
+      <button class="pt-btn d" data-pt="remove">${PT.ask === 'remove' ? 'Ketuk lagi: branch dan kunci websitenya dihapus' : 'Hapus branch'}</button>`}
+    <div class="pt-save" id="pt-dirty"${dirty ? '' : ' hidden'}><button class="pt-btn p" data-pt="save" style="width:100%"${PT.busy ? ' disabled' : ''}>${PT.busy ? 'Menyimpan…' : 'Simpan perubahan'}</button></div>`;
+}
 function ptDraw() {
   const el = $('#toko'); if (!el) return;
-  const y = el.scrollTop, cur = PT.stores.find(x => x.id === PT.sel);
+  const y = el.scrollTop;
   const err = PT.err ? `<p class="pt-warn">${esc(PT.err)} <button class="pt-btn" data-pt="reload">Coba lagi</button></p>` : '';
-  if (!cur) {
-    el.innerHTML = `<div class="pt"><div><h1>Portal Toko</h1><p class="pt-m">Tiap toko punya sambungan dan AI sendiri. Ketuk toko untuk mengaturnya.</p></div>${err}
-      ${PT.stores.map(x => `<button class="pt-row" data-pt="open" data-v="${esc(x.id)}">${ptBadge(x)}<span style="flex:1;min-width:130px"><b style="display:block">${esc(x.name)}</b><span class="pt-m">${ptChan(x)}${x.product ? ' · ' + esc(x.product) : ''}</span></span>${!x.builtin && !String(x.knowledge || '').trim() ? '<span class="pt-tag">info produk kosong</span>' : ''}<span class="pt-tag ${esc(x.ai_mode)}">AI ${PT_MODE[x.ai_mode][0].toLowerCase()}</span></button>`).join('')}
-      ${!PT.loaded && !PT.err ? '<p class="pt-m">Memuat daftar toko…</p>' : ''}
-      ${PT.loaded ? (PT.adding ? `<form class="pt-c" id="pt-new"><label>Nama toko baru<input id="pt-name" maxlength="40" required></label><div class="pt-r"><button class="pt-btn p" type="submit">Buat toko</button><button class="pt-btn" type="button" data-pt="cancel">Batal</button></div></form>` : '<button class="pt-btn" data-pt="add" style="border-style:dashed">+ Tambah toko</button>') : ''}
-      ${PT.shops.length ? `<p class="pt-m">Chat Shopee (${esc(PT.shops.join(', '))}) masuk lewat penghubung Duoke. Balasan AI untuk Shopee belum tersedia.</p>` : ''}</div>`;
-    if (PT.adding && $('#pt-name')) $('#pt-name').focus();
-  } else {
-    const d = Object.assign({}, cur, PT.edit[cur.id] || {}), b = cur.builtin;
-    const dirty = !!PT.edit[cur.id];
-    const f = (k, label, rows, ph, max) => `<label>${label}${rows ? `<textarea data-ptf="${k}" rows="${rows}" maxlength="${max}" placeholder="${esc(ph)}">${esc(d[k] || '')}</textarea>` : `<input data-ptf="${k}" maxlength="${max}" placeholder="${esc(ph)}" value="${esc(d[k] || '')}">`}</label>`;
-    el.innerHTML = `<div class="pt"><div class="pt-r"><button class="pt-btn" data-pt="back">‹ Semua toko</button></div>
-      <div class="pt-r">${ptBadge(d)}<h1 style="flex:1;min-width:140px">${esc(d.name)}</h1><button class="pt-btn p" data-pt="save"${PT.busy ? ' disabled' : ''}>${PT.busy ? 'Menyimpan…' : 'Simpan'}</button></div>
-      <p class="pt-warn" id="pt-dirty"${dirty ? '' : ' hidden'}>Ada perubahan yang belum disimpan.</p>
-      <div class="pt-c"><h2>AI Chat</h2><div class="pt-modes">${Object.keys(PT_MODE).map(m => `<button type="button" class="pt-mode" data-pt="mode" data-v="${m}" aria-pressed="${d.ai_mode === m}"><b>${PT_MODE[m][0]}</b><span>${PT_MODE[m][1]}</span></button>`).join('')}</div>
-        ${b ? '<p class="pt-m">Duta Kasir memakai aturan dan pengetahuan bawaan. Isian di bawah hanya <b>tambahan</b>. Mengubah mode berlaku untuk chat app, website, dan sosmed Duta Kasir.</p>' : f('ai_name', 'Nama AI', 0, 'Contoh: Sari', 40)}
-        ${f('tone', b ? 'Gaya tambahan' : 'Gaya bicara', 0, 'Contoh: santai, panggil Kak', 200)}
-        ${f('knowledge', b ? 'Pengetahuan tambahan' : 'Info produk toko ini', 8, 'Daftar produk, harga, cara pakai, ongkir, jam kirim, aturan retur…', 12000)}
-        ${!b && !String(d.knowledge || '').trim() ? '<p class="pt-warn">Info produk masih kosong, jadi AI akan meneruskan semua pertanyaan ke tim.</p>' : ''}
-        ${f('handover', b ? 'Tambahan: serahkan ke manusia kalau' : 'Serahkan ke manusia kalau', 2, 'Komplain dan refund sudah otomatis. Tambahkan hal lain bila perlu.', 600)}</div>
-      <div class="pt-c"><h2>Toko dan tampilan</h2>${f('name', 'Nama toko', 0, '', 40)}${f('product', 'Produk yang dijual', 0, 'Contoh: kue kering rumahan', 200)}${f('hours', 'Jam layanan tim', 0, 'Contoh: Senin-Sabtu 09.00-17.00', 100)}${f('code', 'Kode singkat (2-3 huruf)', 0, '', 3)}
-        <div class="pt-r">${PT_COL.map(c => `<button type="button" class="pt-sw" data-pt="color" data-v="${c}" aria-label="Warna ${c}" aria-pressed="${d.color === c}" style="background:${c}"></button>`).join('')}</div></div>
-      <div class="pt-c"><h2>Sambungan</h2>${b ? '<p class="pt-m">Duta Kasir tetap memakai alamat dan kunci yang sudah terpasang di app dan website. Tidak perlu diubah.</p>' : `
-        <div><p class="pt-m">Alamat pesan masuk (sama untuk semua toko)</p><code>${esc(PT_HOOK)}</code></div>
-        <div><p class="pt-m">Kunci toko ini</p><code>${PT.show ? esc(cur.ingest_key) : 'tk_••••••••••••'}</code></div>
-        <div class="pt-r"><button class="pt-btn" data-pt="show">${PT.show ? 'Sembunyikan' : 'Lihat kunci'}</button><button class="pt-btn" data-pt="copy">Salin petunjuk pasang</button><button class="pt-btn d" data-pt="rotate">${PT.ask === 'rotate' ? 'Ketuk lagi: kunci lama mati' : 'Ganti kunci'}</button></div>
-        <p class="pt-m">"Salin petunjuk pasang" berisi alamat, kunci, dan cara kerja widget. Tempel ke pembuat website toko ini.</p>`}</div>
-      ${b ? '' : `<button class="pt-btn d" data-pt="remove">${PT.ask === 'remove' ? 'Ketuk lagi untuk menghapus toko ini' : 'Hapus toko'}</button>`}</div>`;
-  }
+  // Isi pengetahuan tidak disimpan di cache HP, jadi tab bot menunggu data dari server.
+  const body = !PT.loaded ? (PT.err ? '' : '<p class="pt-m">Memuat daftar branch…</p>') : PT.tab === 'door' ? ptDoorTab() : ptBotTab();
+  el.innerHTML = `<div class="pt"><div class="pt-r"><div style="flex:1;min-width:200px"><h1>Portal Branch</h1><p class="pt-m">Kelompokkan pintu masuk chat dan atur pengetahuan bot per branch.</p></div>${PT.loaded && !PT.adding ? '<button class="pt-btn" data-pt="add">+ Branch baru</button>' : ''}</div>${err}
+    ${PT.loaded && PT.adding ? '<form class="pt-c" id="pt-new"><label>Nama branch baru<input id="pt-name" maxlength="40" required></label><div class="pt-r"><button class="pt-btn p" type="submit">Buat branch</button><button class="pt-btn" type="button" data-pt="cancel">Batal</button></div></form>' : ''}
+    <div class="pt-tabs" role="tablist">${[['door', '1. Pintu masuk'], ['bot', '2. Knowledge bot']].map(([k, l]) => `<button class="pt-chip" role="tab" data-pt="tab" data-v="${k}" aria-selected="${PT.tab === k}" aria-pressed="${PT.tab === k}">${l}</button>`).join('')}</div>
+    ${body}</div>`;
   el.scrollTop = y;
+  if (PT.adding && $('#pt-name')) $('#pt-name').focus();
 }
 document.addEventListener('input', e => {
-  const k = e.target.dataset && e.target.dataset.ptf; if (!k || !PT.sel) return;
-  (PT.edit[PT.sel] = PT.edit[PT.sel] || {})[k] = e.target.value;
-  const w = $('#pt-dirty'); if (w) w.hidden = false;
+  const t = e.target, ds = t.dataset || {};
+  if (t.id === 'pt-q') { PT.q = t.value; return; }
+  if (!PT.sel || (ds.ptf === undefined && ds.ptt === undefined && ds.ptb === undefined)) return;
+  const cur = PT.stores.find(x => x.id === PT.sel); if (!cur) return;
+  if (ds.ptf !== undefined) ptEd(cur.id)[ds.ptf] = t.value;
+  else if (ds.ptt !== undefined) ptTopics(cur)[+ds.ptt].t = t.value;
+  else ptTopics(cur)[+ds.ptb].b = t.value;
+  const w = $('#pt-dirty'); if (w) w.hidden = !ptDirty(cur);
 });
+async function ptTry(cur) {
+  const q = PT.q.trim(); if (!q) return;
+  if (ptDirty(cur)) { toast('Simpan perubahan dulu, lalu coba tanya'); return; }
+  PT.ans = { id: cur.id, busy: true }; ptDraw();
+  let j = null;
+  try { const r = await fetch(PT_UJI, { method: 'POST', body: new URLSearchParams({ k: CFG.key, id: cur.id, q }) }); j = r.ok ? await r.json() : null; } catch (e) {}
+  const why = { rate: 'Terlalu banyak percobaan. Coba lagi satu jam lagi.', key: 'Akses ditolak. Keluar lalu masuk lagi.' };
+  PT.ans = { id: cur.id, text: j && j.ok ? j.reply : (why[j && j.code] || 'Bot belum bisa menjawab. Coba lagi sebentar.'), escalate: !!(j && j.ok && j.escalate) };
+  if (view === 'toko') ptDraw();
+}
 document.addEventListener('submit', async e => {
+  if (e.target.id === 'pt-try') { e.preventDefault(); const c = PT.stores.find(x => x.id === PT.sel); if (c) ptTry(c); return; }
   if (e.target.id !== 'pt-new') return;
   e.preventDefault();
   const name = $('#pt-name').value.trim(); if (!name) return;
-  const j = await ptSave({ action: 'create', name }, 'Toko dibuat. AI mulai dari "Draf dulu"');
-  if (j) { PT.adding = false; PT.sel = j.store.id; $('#toko').scrollTop = 0; ptDraw(); }
+  const j = await ptSave({ action: 'create', name }, 'Branch dibuat. Pilih pintu masuknya');
+  if (j) { PT.adding = false; PT.sel = j.store.id; PT.tab = 'door'; ptDraw(); }
 });
 document.addEventListener('click', async e => {
+  const br = e.target.closest('[data-br]');
+  if (br) return br.dataset.br === 'menu' ? brSheet() : brPick(br.dataset.br);
   const b = e.target.closest('[data-pt]'); if (!b) return;
   const a = b.dataset.pt, v = b.dataset.v, cur = PT.stores.find(x => x.id === PT.sel);
-  const ask = a === 'rotate' || a === 'remove' ? PT.ask === a : false;
+  const key = a === 'deltopic' ? a + v : a, ask = PT.ask === key;
   PT.ask = '';
-  if (a === 'open') { PT.sel = v; PT.show = false; ptDraw(); $('#toko').scrollTop = 0; return; }
-  if (a === 'back') { PT.sel = null; return ptDraw(); }
+  if (a === 'tab') { PT.tab = v; ptDraw(); $('#toko').scrollTop = 0; return; }
+  if (a === 'open') { PT.sel = v; PT.show = false; return ptDraw(); }
   if (a === 'add' || a === 'cancel') { PT.adding = a === 'add'; return ptDraw(); }
   if (a === 'reload') return ptLoad();
+  if (a === 'door') return ptMove(b.dataset.d.split('|'), v);
   if (!cur) return;
-  if (a === 'mode' || a === 'color') { (PT.edit[cur.id] = PT.edit[cur.id] || {})[a === 'mode' ? 'ai_mode' : 'color'] = v; return ptDraw(); }
+  if (a === 'mode' || a === 'color') { ptEd(cur.id)[a === 'mode' ? 'ai_mode' : 'color'] = v; return ptDraw(); }
+  if (a === 'topic') { const k = cur.id + ':' + v; PT.open[k] = !PT.open[k]; return ptDraw(); }
+  if (a === 'addtopic') { const t = ptTopics(cur); t.push({ t: '', b: '' }); PT.open[cur.id + ':' + (t.length - 1)] = true; return ptDraw(); }
+  if (a === 'deltopic') { if (!ask) { PT.ask = key; return ptDraw(); } ptTopics(cur).splice(+v, 1); PT.open = {}; return ptDraw(); }
   if (a === 'show') { PT.show = !PT.show; return ptDraw(); }
   if (a === 'copy') { try { await navigator.clipboard.writeText(ptGuide(cur)); toast('Petunjuk pasang disalin'); } catch (err) { PT.show = true; ptDraw(); toast('Tidak bisa menyalin otomatis. Salin kunci secara manual'); } return; }
-  if (a === 'save') { const j = await ptSave(Object.assign({}, PT.edit[cur.id] || {}, { id: cur.id }), 'Tersimpan. Berlaku di pesan berikutnya'); if (j) { delete PT.edit[cur.id]; ptDraw(); } return; }
-  if (a === 'rotate') { if (!ask) { PT.ask = a; return ptDraw(); } return ptSave({ id: cur.id, action: 'rotate' }, 'Kunci diganti. Pasang yang baru di website toko'); }
-  if (a === 'remove') { if (!ask) { PT.ask = a; return ptDraw(); } const j = await ptSave({ id: cur.id, action: 'remove' }, 'Toko dihapus'); if (j) { PT.stores = PT.stores.filter(x => x.id !== cur.id); PT.sel = null; delete PT.edit[cur.id]; ptKeep(); ptDraw(); } }
+  if (a === 'save') {
+    const body = Object.assign({}, PT.edit[cur.id] || {}, { id: cur.id });
+    if (body.topics) { if (ptJoin(body.topics) !== ptJoin(ptSplit(cur.knowledge))) body.knowledge = ptJoin(body.topics); delete body.topics; }
+    const j = await ptSave(body, 'Tersimpan. Berlaku di pesan berikutnya'); if (j) { delete PT.edit[cur.id]; PT.open = {}; ptDraw(); } return;
+  }
+  if (a === 'rotate') { if (!ask) { PT.ask = key; return ptDraw(); } return ptSave({ id: cur.id, action: 'rotate' }, 'Kunci diganti. Pasang yang baru di website'); }
+  if (a === 'remove') { if (!ask) { PT.ask = key; return ptDraw(); } const j = await ptSave({ id: cur.id, action: 'remove' }, 'Branch dihapus'); if (j) { PT.stores = PT.stores.filter(x => x.id !== cur.id); PT.sel = null; delete PT.edit[cur.id]; ptKeep(); ptDraw(); } }
 });
+
 
 /* ======================= AUDIT QA (agen QA Nebula AI, data dari Supabase comet_qa_*) ======================= */
 let QA = { data: null, at: 0, busy: false, err: '' };
