@@ -2893,7 +2893,7 @@ function ptDoors() {
   const seen = new Set((S && S.tickets || []).map(doorOf)), mapped = new Set([].concat(...PT.stores.map(x => x.sources || [])));
   const has = d => seen.has(d) || mapped.has(d);
   const out = [{ n: 'App Kasir', d: ['nv'] }, { n: 'Website Duta Apps', d: ['web'] }];
-  [['ig', 'Instagram'], ['fb', 'Facebook'], ['threads', 'Threads'], ['yt', 'YouTube'], ['tiktok', 'TikTok']].forEach(([k, n]) => { const d = [k + '_dm', k + '_comment']; if (d.some(has)) out.push({ n, s: 'DM dan komentar', d }); });
+  [['ig', 'Instagram'], ['fb', 'Facebook'], ['threads', 'Threads'], ['yt', 'YouTube'], ['tiktok', 'TikTok']].forEach(([k, n]) => { const d = k === 'yt' ? ['yt_comment'] : [k + '_dm', k + '_comment']; if (d.some(has)) out.push({ n, s: k === 'yt' ? 'Komentar' : 'DM dan komentar', d }); });
   const shops = new Set(PT.shops);
   [...seen, ...mapped].forEach(d => { if (d.startsWith('shopee:')) shops.add(d.slice(7)); });
   [...shops].sort().forEach(n => out.push({ n: 'Shopee ' + n, s: 'Belum ada balasan AI untuk Shopee', d: ['shopee:' + n] }));
