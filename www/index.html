@@ -980,6 +980,7 @@ body.rszing,body.rszing *{cursor:col-resize!important;user-select:none!important
 /* Portal Branch */
 #toko{position:fixed;inset:0 0 calc(80px + env(safe-area-inset-bottom)) 0;z-index:5;background:var(--bg);display:none;overflow-y:auto;color:#151515}
 #toko.show{display:block}
+body:has(#toko.show) .rsz{display:none!important}
 .app.desk #toko{inset:0 0 0 84px}
 @media (min-width:1100px){.app.desk #toko{inset:8px 8px 8px 64px;border-radius:22px}}
 .pt{max-width:900px;margin:0 auto;padding:20px 16px 48px;display:flex;flex-direction:column;gap:14px}
@@ -1014,6 +1015,29 @@ body.rszing,body.rszing *{cursor:col-resize!important;user-select:none!important
 .pt-ans{background:var(--bg);border-radius:12px;padding:11px 13px;font-size:13.5px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
 .pt-save{position:sticky;bottom:8px;z-index:2}
 .pt-warn{font-size:13px;line-height:1.5;border-radius:12px;padding:11px 13px;background:#FEF3C7;color:#92400E;margin:0}
+.pt.wide{max-width:1240px}
+.al{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.al-canvas{flex:1 1 826px;min-width:0;overflow-x:auto;border:1px solid var(--ln);border-radius:20px;background:#fff radial-gradient(var(--ln) 1.2px,transparent 1.2px);background-size:18px 18px;padding:18px}
+.al-head{display:flex;width:790px;font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--mu);margin-bottom:10px}.al-head span:first-child{width:520px}
+.al-map{position:relative;width:790px}
+.al-w{position:absolute;border-radius:3px}
+.al-door,.al-kb{position:absolute;font:inherit;color:#151515;cursor:pointer;text-align:left;background:#fff;border:2px solid var(--ln)}
+.al-door{left:0;width:280px;height:82px;padding:10px 100px 10px 14px;border-radius:14px;overflow:hidden}
+.al-door[aria-pressed=true]{border-color:#111;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.al-door b,.al-door span{display:block}.al-door b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.al-door span{font-size:11.5px;color:var(--mu);margin-top:3px;line-height:1.35}
+.al-pill{font:inherit;font-size:11.5px;font-weight:800;border:0;border-radius:999px;min-height:34px;min-width:76px;padding:0 10px;cursor:pointer;background:#ECEEE9;color:#5F655C}
+.al-pill.auto{background:#EDE9FE;color:#5B21B6}.al-pill.draft{background:#FEF3C7;color:#92400E}
+.al-map .al-pill{position:absolute;left:190px;z-index:2}
+.al-port{position:absolute;width:14px;height:14px;border-radius:50%;border:2px solid #fff;z-index:2;pointer-events:none}
+.al-kb{left:520px;width:270px;height:128px;padding:14px 16px;border-radius:16px}
+.al-kb.empty{border-style:dashed}
+.al-kb .pt-r{flex-wrap:nowrap;gap:9px}.al-kb b{font-size:14px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.al-kb small{display:block;font-size:12px;color:var(--mu);margin-top:10px}.al-kb strong{display:block;font-size:12px;margin-top:4px}
+.al-n{flex:none;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:11px;color:#fff;font-weight:800;font-size:12px}
+.al-side{flex:1 1 300px;position:sticky;top:12px}
+.al-hint{background:#EEFBD2;border-radius:12px;padding:11px 13px;font-size:12.5px;line-height:1.5;font-weight:600;margin:0}
+.al-t{border:1px solid var(--ln);border-radius:11px;padding:9px 12px;font-size:13px;font-weight:600}
+.al-opts{display:flex;gap:6px;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -1440,7 +1464,7 @@ function cacheClear() { try { ['comet-meta', 'comet-cache', 'comet-stores'].forE
 const PT_HOOK = API.replace(/tiket-agen$/, 'comet-masuk'), PT_CHAT = API.replace(/tiket-agen$/, 'nuvera-chat'), PT_UJI = API.replace(/tiket-agen$/, 'comet-uji');
 const PT_MODE = { auto: ['Otomatis', 'AI langsung membalas'], draft: ['Draf dulu', 'AI menyiapkan, kamu yang kirim'], off: ['Mati', 'Hanya manusia'] };
 const PT_COL = ['#166534', '#1D4ED8', '#B45309', '#6D28D9', '#B42318', '#0F766E'];
-let PT = { stores: cacheGet('comet-stores') || [], shops: [], tab: 'door', sel: null, edit: {}, err: '', loaded: false, busy: false, ask: '', show: false, adding: false, open: {}, q: '', ans: null };
+let PT = { stores: cacheGet('comet-stores') || [], shops: [], knowledge: [], doors: {}, kb: 'k1', door: '', tab: 'alur', sel: null, edit: {}, err: '', loaded: false, busy: false, ask: '', show: false, adding: false, open: {}, q: '', ans: null };
 let BR = (() => { try { return localStorage.getItem('comet-branch') || 'all'; } catch (e) { return 'all'; } })();
 const ptRpc = (fn, body) => sbRpc(fn, Object.assign({ p_key: CFG.key }, body || {}));
 // Pintu masuk = sumber tiket; chat Shopee dibedakan per toko. Satu pintu hanya milik satu branch.
@@ -2834,7 +2858,7 @@ async function ptLoad() {
   try {
     const j = await ptRpc('comet_stores_list');
     if (!j || !j.ok) throw new Error('akses');
-    PT.stores = j.stores; PT.shops = j.shops || []; PT.err = ''; PT.loaded = true; ptKeep();
+    PT.stores = j.stores; PT.shops = j.shops || []; PT.knowledge = (j.knowledge || []).map(ptKb); PT.doors = {}; (j.doors || []).forEach(x => { PT.doors[x.door] = { kb: x.kb || '', mode: x.mode }; }); PT.err = ''; PT.loaded = true; ptKeep();
   } catch (e) { PT.err = 'Daftar branch gagal dimuat. Periksa internet, lalu coba lagi.'; }
   ptRefresh();
 }
@@ -2850,6 +2874,7 @@ async function ptSave(body, msg) {
   PT.busy = false;
   if (!j || !j.ok) { toast(j && j.code === 'long' ? 'Pengetahuan terlalu panjang (maks 60.000 huruf)' : 'Gagal disimpan, coba lagi'); ptDraw(); return null; }
   if (j.store) { const i = PT.stores.findIndex(x => x.id === j.store.id); if (i < 0) PT.stores.push(j.store); else PT.stores[i] = j.store; }
+  if (j.knowledge) { const i = PT.knowledge.findIndex(x => x.id === j.knowledge.id); if (i >= 0) PT.knowledge[i] = ptKb(j.knowledge); }
   ptKeep(); toast(msg); ptDraw();
   return j;
 }
@@ -2892,16 +2917,16 @@ document.addEventListener('change', e => {
   if (f && c) ptPhoto(c, f);
 });
 function ptDoors() {
-  const seen = new Set((S && S.tickets || []).map(doorOf)), mapped = new Set([].concat(...PT.stores.map(x => x.sources || [])));
+  const seen = new Set((S && S.tickets || []).map(doorOf)), mapped = new Set([].concat(Object.keys(PT.doors), ...PT.stores.map(x => x.sources || [])));
   const has = d => seen.has(d) || mapped.has(d);
   const out = [{ n: 'App Kasir', d: ['nv'] }, { n: 'Website Duta Apps', d: ['web'] }];
   [['ig', 'Instagram'], ['fb', 'Facebook'], ['threads', 'Threads'], ['yt', 'YouTube'], ['tiktok', 'TikTok']].forEach(([k, n]) => { const d = k === 'yt' ? ['yt_comment'] : [k + '_dm', k + '_comment']; if (d.some(has)) out.push({ n, s: k === 'yt' ? 'Komentar' : 'DM dan komentar', d }); });
   const shops = new Set(PT.shops);
   [...seen, ...mapped].forEach(d => { if (d.startsWith('shopee:')) shops.add(d.slice(7)); });
-  const shp = n => { const b = brOfDoor('shopee:' + n); return !b ? 'Belum dipetakan, belum ada draf AI' : b.ai_mode === 'off' ? 'Balasan AI mati untuk branch ini' : !b.builtin && !String(b.knowledge || '').trim() ? 'Isi knowledge dulu agar ada draf' : 'Nebula menyusun draf, kamu yang kirim'; };
+  const shp = n => { const w = PT.doors['shopee:' + n], k = w && ptKbOf(w.kb); return !k ? 'Belum tersambung ke knowledge' : w.mode === 'off' ? 'Balasan AI mati' : !k.base && !String(k.knowledge || '').trim() ? 'Isi knowledge dulu agar ada draf' : 'Nebula menyusun draf, kamu yang kirim'; };
   [...shops].sort().forEach(n => out.push({ n: 'Shopee ' + n, s: shp(n), d: ['shopee:' + n] }));
   if (seen.has('dk')) out.push({ n: 'Shopee (jalur lama)', d: ['dk'] });
-  PT.stores.filter(x => !x.builtin).forEach(x => out.push({ n: 'Website ' + x.name, s: 'Webhook, kunci ada di tab Knowledge bot', d: [x.id] }));
+  PT.stores.filter(x => !x.builtin).forEach(x => out.push({ n: 'Website ' + x.name, s: 'Webhook, kunci ada di pengaturan branch', d: [x.id] }));
   return out;
 }
 // Pengetahuan dipecah per topik: tiap baris yang diawali "## " memulai topik baru.
@@ -2923,64 +2948,157 @@ function ptDirty(cur) {
 function ptGuide(x) {
   return `Hubungkan widget chat website "${x.name}" ke sistem tiket Comet. Pertahankan tampilan widget.\n\n1) Pesan pertama: POST ${PT_HOOK} (application/x-www-form-urlencoded). Field: k=${x.ingest_key}, cid=crypto.randomUUID() (simpan), msg=pesan (maks 1000), biz=nama pengunjung, contact=WA/email (opsional), dev=ID pengunjung acak 12 karakter (simpan permanen), ver=Website. Balasan: {ok:true,ticket} atau {ok:false,code:"key"|"invalid"|"rate"}.\n2) Chat berikutnya: POST ${PT_CHAT} (JSON). Ambil: {action:"ambil",ticket,cid,v} -> {ok,same,v} atau {ok,status,messages:[{id,sender,name,text,at}],v}. Kirim: {action:"kirim",ticket,cid,msg}.\n3) Polling ambil tiap 3 detik saat widget terbuka, 15 detik saat tertutup, berhenti saat tab tersembunyi. Kalau status "resolved", tutup percakapan dan tawarkan chat baru. Tampilkan teks dengan textContent.\nJangan tulis kunci di console log atau repo publik.`;
 }
-function ptDoorTab() {
-  return `<p class="pt-m">Ketuk nama branch di tiap pintu. Satu pintu hanya milik satu branch. Pintu yang belum dipetakan tidak dibalas AI.</p>
+function ptKb(k) { return Object.assign({}, k, { knowledge: k.content || '' }); }
+function ptKbOf(id) { return PT.knowledge.find(k => k.id === id) || null; }
+// Satu baris pintu bisa berisi dua kunci (DM dan komentar); nilainya '' kalau belum diatur, null kalau berbeda.
+function ptWireOf(keys) {
+  const get = f => { const a = keys.map(f); return a.every(v => v === a[0]) ? a[0] : null; };
+  const kb = get(d => (PT.doors[d] || {}).kb || '');
+  return { kb, mode: kb === '' ? 'off' : get(d => (PT.doors[d] || {}).mode || 'draft') };
+}
+const ptModeName = { auto: 'Otomatis', draft: 'Draf', off: 'Mati' };
+const ptShopee = keys => keys[0].startsWith('shopee:');
+function ptRows() {
+  return ptDoors().map(r => {
+    const own = r.d.map(d => (brOfDoor(d) || {}).name || ''), br = own.every(v => v === own[0]) ? own[0] : '';
+    return Object.assign({}, r, { key: r.d.join('|'), sub: (br ? 'Branch ' + br : 'Belum dipetakan') + (ptShopee(r.d) ? ' · paling jauh draf' : r.s ? ' · ' + r.s.replace('Webhook, kunci ada di pengaturan branch', 'webhook') : '') }, ptWireOf(r.d));
+  });
+}
+async function ptWire(keys, patch, msg) {
+  if (PT.busy) return;
+  PT.busy = true; ptDraw();
+  let ok = true;
+  for (const d of keys) {
+    const j = await ptCall(Object.assign({ action: 'wire', door: d }, patch));
+    if (!j || !j.ok) { ok = false; break; }
+    PT.doors[d] = { kb: j.door.kb || '', mode: j.door.mode };
+  }
+  PT.busy = false;
+  if (ok) { toast(msg); ptDraw(); } else { toast('Gagal disimpan, coba lagi'); ptLoad(); }
+}
+function ptPill(r, top) {
+  const m = r.mode || 'mixed';
+  return `<button type="button" class="al-pill ${m}" data-pt="cycle" data-d="${esc(r.key)}"${top === undefined ? '' : ` style="top:${top}px"`} aria-label="Cara balas ${esc(r.n)}: ${ptModeName[m] || 'Beda'}. Ketuk untuk ganti"${PT.busy ? ' disabled' : ''}>${ptModeName[m] || 'Beda'}</button>`;
+}
+const ptNum = k => `<span class="al-n" style="background:${esc(k.color)}">${esc(k.id.toUpperCase())}</span>`;
+const ptCount = k => { const n = ptSplit(k.knowledge).filter(x => x.t !== null && x.b.trim()).length; return n ? n + ' topik' : k.knowledge.trim() ? 'terisi' : 'kosong, belum diisi'; };
+function ptAlurWide() { const el = $('#toko'); return !!el && el.clientWidth >= 860; }
+function ptSide(r) {
+  const k = r.kb ? ptKbOf(r.kb) : null;
+  const topics = k ? ptSplit(k.knowledge).filter(x => x.t !== null && x.b.trim()).map(x => x.t) : [];
+  const modes = ptShopee(r.d) ? ['draft', 'off'] : ['auto', 'draft', 'off'];
+  return `<aside class="pt-c al-side">
+    <p class="al-hint" role="status">Terpilih: ${esc(r.n)}. Ketuk kartu knowledge untuk menyambungkan.</p>
+    <h2>${esc(r.n)}${k ? ' → ' + esc(k.name) : r.kb === null ? ': sambungannya berbeda' : ': belum tersambung'}</h2>
+    ${r.kb === '' ? '<p class="pt-m">Pintu ini tidak dibalas AI. Sambungan baru mulai dari mode Draf, kecuali pintunya pernah diatur Otomatis.</p>' : `<div class="al-opts" role="group" aria-label="Cara balas">${modes.map(m => `<button type="button" class="pt-chip" data-pt="setmode" data-v="${m}" data-d="${esc(r.key)}" aria-pressed="${r.mode === m}"${PT.busy ? ' disabled' : ''}>${ptModeName[m]}</button>`).join('')}</div><p class="pt-m">${r.mode ? PT_MODE[r.mode][1] : 'DM dan komentar memakai mode berbeda. Pilih satu untuk menyamakan.'}</p>`}
+    ${k ? `${topics.map(t => `<div class="al-t">${esc(t)}</div>`).join('')}${k.knowledge.trim() ? '' : `<p class="pt-warn">Knowledge ini masih kosong. ${ptShopee(r.d) && !k.base ? 'Draf tidak dibuat sampai diisi.' : 'Bot belum punya fakta untuk menjawab.'}</p>`}
+    <button type="button" class="pt-btn p" data-pt="editkb" data-v="${k.id}">Edit isi knowledge</button>
+    <button type="button" class="pt-btn" data-pt="unplug" data-d="${esc(r.key)}"${PT.busy ? ' disabled' : ''}>Putuskan sambungan</button>` : ''}</aside>`;
+}
+function ptAlurTab() {
+  const rows = ptRows();
+  if (!ptAlurWide()) {
+    return `<p class="pt-m">Tiap pintu tinggal pilih knowledge dan cara balasnya. Ketuk lagi knowledge yang aktif untuk memutuskan.</p>${rows.map(r => `<div class="pt-c al-row" data-row="${esc(r.key)}">
+      <div class="pt-r" style="flex-wrap:nowrap"><b style="flex:1;min-width:0">${esc(r.n)}</b>${ptPill(r)}</div>
+      <p class="pt-m">${esc(r.sub)}</p>
+      <div class="al-opts" role="group" aria-label="Knowledge untuk ${esc(r.n)}">${PT.knowledge.map(k => `<button type="button" class="pt-chip" data-pt="wire" data-v="${k.id}" data-d="${esc(r.key)}" aria-pressed="${r.kb === k.id}"${r.kb === k.id ? ` style="background:${esc(k.color)};border-color:${esc(k.color)}"` : ''}${PT.busy ? ' disabled' : ''}>${esc(k.name)}</button>`).join('')}</div></div>`).join('')}`;
+  }
+  const sel = rows.find(r => r.key === PT.door) || rows[0];
+  PT.door = sel.key;
+  const H = Math.max(rows.length * 96 - 14, PT.knowledge.length * 144 - 16);
+  const at = id => PT.knowledge.findIndex(k => k.id === id);
+  let wires = '', doors = '';
+  rows.forEach((r, i) => {
+    const n = r.kb ? at(r.kb) : -1, on = r.key === sel.key, color = n < 0 ? '#C9CDC4' : PT.knowledge[n].color, y = i * 96 + 41;
+    if (n >= 0) {
+      // garis siku: keluar pintu, belok di jalur milik knowledge-nya, masuk ke kartu
+      const t = on ? 5 : 3, mx = 340 + n * 44, ky = n * 144 + 64;
+      const seg = (l, top, w, ht) => `<i class="al-w" aria-hidden="true" style="left:${l}px;top:${top}px;width:${w}px;height:${ht}px;background:${esc(color)};z-index:${on ? 1 : 0}"></i>`;
+      wires += seg(280, y - t / 2, mx - 280, t) + seg(mx - t / 2, Math.min(y, ky) - t / 2, t, Math.abs(ky - y) + t) + seg(mx, ky - t / 2, 520 - mx, t);
+    }
+    doors += `<button type="button" class="al-door" data-pt="pickdoor" data-d="${esc(r.key)}" aria-pressed="${on}" style="top:${i * 96}px"><b>${esc(r.n)}</b><span>${esc(r.sub)}</span></button>${ptPill(r, i * 96 + 24)}<i class="al-port" aria-hidden="true" style="left:273px;top:${y - 7}px;background:${esc(color)}"></i>`;
+  });
+  const cards = PT.knowledge.map((k, n) => {
+    const used = rows.filter(r => r.kb === k.id).length;
+    return `<button type="button" class="al-kb${k.knowledge.trim() ? '' : ' empty'}" data-pt="wire" data-v="${k.id}" data-d="${esc(sel.key)}" aria-label="Sambungkan ${esc(sel.n)} ke ${esc(k.name)}" style="top:${n * 144}px${sel.kb === k.id ? ';border-color:' + esc(k.color) : ''}"${PT.busy ? ' disabled' : ''}><span class="pt-r">${ptNum(k)}<b>${esc(k.name)}</b></span><small>${ptCount(k)}</small><strong>${used ? 'Dipakai ' + used + ' pintu' : 'Belum dipakai'}</strong></button><i class="al-port" aria-hidden="true" style="left:513px;top:${n * 144 + 57}px;background:${used ? esc(k.color) : '#C9CDC4'}"></i>`;
+  }).join('');
+  return `<p class="pt-m">Ketuk satu pintu masuk, lalu ketuk knowledge yang dipakainya. Label di kanan pintu mengatur cara balasnya. Perubahan langsung tersimpan.</p>
+    <div class="al"><div class="al-canvas"><div class="al-head"><span>PINTU MASUK</span><span>KNOWLEDGE (4 SLOT)</span></div><div class="al-map" style="height:${H}px">${wires}${doors}${cards}</div></div>${ptSide(sel)}</div>`;
+}
+function ptBranchTab() {
+  const doors = `<p class="pt-m">Ketuk nama branch di tiap pintu. Branch menentukan chat tampil di inbox mana. Knowledge dan cara balas diatur di tab Alur knowledge.</p>
     <div class="pt-c">${ptDoors().map(r => {
       const own = r.d.map(d => (brOfDoor(d) || {}).id || ''), id = own.every(v => v === own[0]) ? own[0] : null;
       return `<div class="pt-door"><div><b>${esc(r.n)}</b>${r.s ? `<div class="pt-m">${esc(r.s)}</div>` : ''}</div><div class="pt-tabs" role="group" aria-label="Branch untuk ${esc(r.n)}">${PT.stores.map(x => `<button class="pt-chip" data-pt="door" data-v="${esc(x.id)}" data-d="${esc(r.d.join('|'))}" aria-pressed="${id === x.id}"${PT.busy ? ' disabled' : ''}>${esc(x.name)}</button>`).join('')}<button class="pt-chip" data-pt="door" data-v="" data-d="${esc(r.d.join('|'))}" aria-pressed="${id === ''}"${PT.busy ? ' disabled' : ''}>Belum dipetakan</button></div></div>`;
     }).join('')}</div>`;
-}
-function ptBotTab() {
   const cur = PT.stores.find(x => x.id === PT.sel) || PT.stores[0];
-  if (!cur) return '';
+  if (!cur) return doors;
   PT.sel = cur.id;
-  const e = PT.edit[cur.id] || {}, d = Object.assign({}, cur, e), b = cur.builtin, topics = ptTopics(cur), dirty = ptDirty(cur);
+  const d = Object.assign({}, cur, PT.edit[cur.id] || {}), b = cur.builtin;
+  const f = (k, label, max) => `<label>${label}<input data-ptf="${k}" maxlength="${max}" value="${esc(d[k] || '')}"></label>`;
+  return `${doors}
+    <h2>Pengaturan branch</h2>
+    <div class="pt-tabs" role="group" aria-label="Pilih branch">${PT.stores.map(x => `<button class="pt-chip" data-pt="open" data-v="${esc(x.id)}" aria-pressed="${x.id === cur.id}">${esc(x.name)}</button>`).join('')}</div>
+    <div class="pt-c">
+      <div class="pt-r">${ptBadge(cur, true)}<div style="flex:1;min-width:180px"><div class="pt-r"><button type="button" class="pt-btn" data-pt="photo">${cur.avatar ? 'Ganti foto' : 'Unggah foto'}</button><input type="file" id="pt-photo" accept="image/png,image/jpeg,image/webp" hidden>${cur.avatar ? '<button type="button" class="pt-btn d" data-pt="nophoto">Hapus foto</button>' : ''}</div><p class="pt-m" style="margin-top:8px">PNG/JPG, paling bagus persegi. Langsung tersimpan.</p></div></div>${f('name', 'Nama branch', 40)}${f('code', 'Kode singkat (2-3 huruf)', 3)}
+      <div class="pt-r">${PT_COL.map(c => `<button type="button" class="pt-sw" data-pt="color" data-v="${c}" aria-label="Warna ${c}" aria-pressed="${d.color === c}" style="background:${c}"></button>`).join('')}</div></div>
+    ${b ? '' : `<div class="pt-c"><h2>Sambungan website branch ini</h2>
+      <div><p class="pt-m">Alamat pesan masuk</p><code>${esc(PT_HOOK)}</code></div>
+      <div><p class="pt-m">Kunci</p><code>${PT.show && cur.ingest_key ? esc(cur.ingest_key) : 'tk_••••••••••••'}</code></div>
+      <div class="pt-r"><button class="pt-btn" data-pt="show">${PT.show ? 'Sembunyikan' : 'Lihat kunci'}</button><button class="pt-btn" data-pt="copy">Salin petunjuk pasang</button><button class="pt-btn d" data-pt="rotate">${PT.ask === 'rotate' ? 'Ketuk lagi: kunci lama mati' : 'Ganti kunci'}</button></div></div>
+      <button class="pt-btn d" data-pt="remove">${PT.ask === 'remove' ? 'Ketuk lagi: branch dan kunci websitenya dihapus' : 'Hapus branch'}</button>`}
+    <div class="pt-save" id="pt-dirty"${ptDirty(cur) ? '' : ' hidden'}><button class="pt-btn p" data-pt="save" style="width:100%"${PT.busy ? ' disabled' : ''}>${PT.busy ? 'Menyimpan…' : 'Simpan perubahan'}</button></div>`;
+}
+function ptIsiTab() {
+  const cur = ptKbOf(PT.kb) || PT.knowledge[0];
+  if (!cur) return '';
+  PT.kb = cur.id;
+  const d = Object.assign({}, cur, PT.edit[cur.id] || {}), b = cur.base, topics = ptTopics(cur), dirty = ptDirty(cur);
   const f = (k, label, rows, ph, max) => `<label>${label}${rows ? `<textarea data-ptf="${k}" rows="${rows}" maxlength="${max}" placeholder="${esc(ph)}">${esc(d[k] || '')}</textarea>` : `<input data-ptf="${k}" maxlength="${max}" placeholder="${esc(ph)}" value="${esc(d[k] || '')}">`}</label>`;
   const top = (x, i) => {
     const open = !!PT.open[cur.id + ':' + i], name = x.t === null ? 'Pembuka' : x.t || 'Topik baru';
     return `<div class="pt-top"><button type="button" class="pt-th" data-pt="topic" data-v="${i}" aria-expanded="${open}"><span>${esc(name)}</span>${x.b.includes('[CEK]') ? '<span class="pt-tag draft">ada [CEK]</span>' : ''}<span class="pt-tag">${x.b.trim() ? 'terisi' : 'kosong'}</span><span aria-hidden="true">${open ? '▲' : '▼'}</span></button>${open ? `<div class="pt-tb">${x.t === null ? '' : `<label>Judul topik<input data-ptt="${i}" maxlength="80" value="${esc(x.t)}"></label>`}<label>Isi<textarea data-ptb="${i}" rows="10" maxlength="12000" placeholder="Tulis fakta yang boleh dijawab bot untuk topik ini">${esc(x.b)}</textarea></label><button type="button" class="pt-btn d" data-pt="deltopic" data-v="${i}">${PT.ask === 'deltopic' + i ? 'Ketuk lagi untuk menghapus topik' : 'Hapus topik'}</button></div>` : ''}</div>`;
   };
   const ans = PT.ans && PT.ans.id === cur.id ? PT.ans : null;
-  return `<div class="pt-tabs" role="group" aria-label="Pilih branch">${PT.stores.map(x => `<button class="pt-chip" data-pt="open" data-v="${esc(x.id)}" aria-pressed="${x.id === cur.id}">${esc(x.name)}</button>`).join('')}</div>
-    <div class="pt-c"><h2>Balasan AI untuk ${esc(d.name)}</h2><div class="pt-modes">${Object.keys(PT_MODE).map(m => `<button type="button" class="pt-mode" data-pt="mode" data-v="${m}" aria-pressed="${d.ai_mode === m}"><b>${PT_MODE[m][0]}</b><span>${PT_MODE[m][1]}</span></button>`).join('')}</div></div>
-    <div class="pt-c"><h2>Knowledge bot</h2><p class="pt-m">Bot hanya boleh menjawab dari topik di bawah.${b ? ' Aturan dasar Duta Kasir (gaya dan keamanan) tetap berlaku. Bagian bertanda [CEK] adalah info yang perlu kamu pastikan.' : ''}</p>
+  const used = ptRows().filter(r => r.kb === cur.id).map(r => r.n);
+  return `<div class="pt-tabs" role="group" aria-label="Pilih knowledge">${PT.knowledge.map(k => `<button class="pt-chip" data-pt="openkb" data-v="${k.id}" aria-pressed="${k.id === cur.id}">${esc(k.name)}</button>`).join('')}</div>
+    <p class="pt-m">${used.length ? 'Dipakai oleh: ' + esc(used.join(', ')) : 'Belum dipakai pintu mana pun. Sambungkan di tab Alur knowledge.'}</p>
+    <div class="pt-c"><h2>Isi knowledge</h2><p class="pt-m">Bot hanya boleh menjawab dari topik di bawah.${b ? ' Aturan dasar Duta Kasir (gaya dan keamanan) tetap berlaku. Bagian bertanda [CEK] adalah info yang perlu kamu pastikan.' : ''}</p>
+      ${f('name', 'Nama knowledge', 0, 'Contoh: Royal Scape', 40)}
       ${topics.map(top).join('')}
       <button type="button" class="pt-btn" data-pt="addtopic" style="border-style:dashed">+ Tambah topik</button>
-      ${topics.some(x => x.b.trim()) ? '' : '<p class="pt-warn">Pengetahuan masih kosong, jadi AI akan meneruskan semua pertanyaan ke tim.</p>'}
+      ${topics.some(x => x.b.trim()) ? '' : '<p class="pt-warn">Knowledge masih kosong, jadi bot belum punya fakta untuk menjawab.</p>'}
       ${f('handover', b ? 'Tambahan: serahkan ke manusia kalau' : 'Serahkan ke manusia kalau', 2, 'Komplain dan refund sudah otomatis. Tambahkan hal lain bila perlu.', 600)}</div>
-    <div class="pt-c"><h2>Coba tanya</h2><p class="pt-m">Menjawab memakai pengaturan yang sudah disimpan. Tidak membuat tiket dan tidak terkirim ke pelanggan.</p>
-      <form class="pt-r" id="pt-try"><input id="pt-q" maxlength="500" placeholder="Contoh: berapa harganya?" value="${esc(PT.q)}" aria-label="Pertanyaan percobaan" style="flex:1 1 200px;width:auto"><button class="pt-btn p" type="submit"${ans && ans.busy ? ' disabled' : ''}>${ans && ans.busy ? 'Menjawab…' : 'Tanya'}</button></form>
-      ${ans && !ans.busy ? `<div class="pt-ans">${esc(ans.text)}</div>${ans.escalate ? '<p class="pt-warn">Untuk pertanyaan ini bot akan menyerahkan ke tim.</p>' : ''}` : ''}</div>
-    <div class="pt-c"><h2>Branch dan tampilan</h2>
-      <div class="pt-r">${ptBadge(cur, true)}<div style="flex:1;min-width:180px"><div class="pt-r"><button type="button" class="pt-btn" data-pt="photo">${cur.avatar ? 'Ganti foto' : 'Unggah foto'}</button><input type="file" id="pt-photo" accept="image/png,image/jpeg,image/webp" hidden>${cur.avatar ? '<button type="button" class="pt-btn d" data-pt="nophoto">Hapus foto</button>' : ''}</div><p class="pt-m" style="margin-top:8px">PNG/JPG, paling bagus persegi. Langsung tersimpan.</p></div></div>${f('name', 'Nama branch', 0, '', 40)}${f('code', 'Kode singkat (2-3 huruf)', 0, '', 3)}
-      <div class="pt-r">${PT_COL.map(c => `<button type="button" class="pt-sw" data-pt="color" data-v="${c}" aria-label="Warna ${c}" aria-pressed="${d.color === c}" style="background:${c}"></button>`).join('')}</div>
+    <div class="pt-c"><h2>Gaya bot</h2>
       ${b ? '' : f('product', 'Produk yang dijual', 0, 'Contoh: kue kering rumahan', 200) + f('hours', 'Jam layanan tim', 0, 'Contoh: Senin-Sabtu 09.00-17.00', 100) + f('ai_name', 'Nama AI', 0, 'Contoh: Sari', 40)}
       ${f('tone', b ? 'Gaya tambahan' : 'Gaya bicara', 0, 'Contoh: santai, panggil Kak', 200)}</div>
-    ${b ? '' : `<div class="pt-c"><h2>Sambungan website branch ini</h2>
-      <div><p class="pt-m">Alamat pesan masuk</p><code>${esc(PT_HOOK)}</code></div>
-      <div><p class="pt-m">Kunci</p><code>${PT.show && cur.ingest_key ? esc(cur.ingest_key) : 'tk_••••••••••••'}</code></div>
-      <div class="pt-r"><button class="pt-btn" data-pt="show">${PT.show ? 'Sembunyikan' : 'Lihat kunci'}</button><button class="pt-btn" data-pt="copy">Salin petunjuk pasang</button><button class="pt-btn d" data-pt="rotate">${PT.ask === 'rotate' ? 'Ketuk lagi: kunci lama mati' : 'Ganti kunci'}</button></div></div>
-      <button class="pt-btn d" data-pt="remove">${PT.ask === 'remove' ? 'Ketuk lagi: branch dan kunci websitenya dihapus' : 'Hapus branch'}</button>`}
+    <div class="pt-c"><h2>Coba tanya</h2><p class="pt-m">Menjawab memakai isi yang sudah disimpan. Tidak membuat tiket dan tidak terkirim ke pelanggan.</p>
+      <form class="pt-r" id="pt-try"><input id="pt-q" maxlength="500" placeholder="Contoh: berapa harganya?" value="${esc(PT.q)}" aria-label="Pertanyaan percobaan" style="flex:1 1 200px;width:auto"><button class="pt-btn p" type="submit"${ans && ans.busy ? ' disabled' : ''}>${ans && ans.busy ? 'Menjawab…' : 'Tanya'}</button></form>
+      ${ans && !ans.busy ? `<div class="pt-ans">${esc(ans.text)}</div>${ans.escalate ? '<p class="pt-warn">Untuk pertanyaan ini bot akan menyerahkan ke tim.</p>' : ''}` : ''}</div>
     <div class="pt-save" id="pt-dirty"${dirty ? '' : ' hidden'}><button class="pt-btn p" data-pt="save" style="width:100%"${PT.busy ? ' disabled' : ''}>${PT.busy ? 'Menyimpan…' : 'Simpan perubahan'}</button></div>`;
 }
+// Yang sedang diedit: knowledge di tab Isi, branch di tab Branch.
+function ptCur() { return PT.tab === 'isi' ? ptKbOf(PT.kb) : PT.stores.find(x => x.id === PT.sel); }
 function ptDraw() {
   const el = $('#toko'); if (!el) return;
-  const y = el.scrollTop;
+  const y = el.scrollTop, cv = el.querySelector('.al-canvas'), x = cv ? cv.scrollLeft : 0;
   const err = PT.err ? `<p class="pt-warn">${esc(PT.err)} <button class="pt-btn" data-pt="reload">Coba lagi</button></p>` : '';
-  // Isi pengetahuan tidak disimpan di cache HP, jadi tab bot menunggu data dari server.
-  const body = !PT.loaded ? (PT.err ? '' : '<p class="pt-m">Memuat daftar branch…</p>') : PT.tab === 'door' ? ptDoorTab() : ptBotTab();
-  el.innerHTML = `<div class="pt"><div class="pt-r"><div style="flex:1;min-width:200px"><h1>Portal Branch</h1><p class="pt-m">Kelompokkan pintu masuk chat dan atur pengetahuan bot per branch.</p></div>${PT.loaded && !PT.adding ? '<button class="pt-btn" data-pt="add">+ Branch baru</button>' : ''}</div>${err}
+  // Isi knowledge tidak disimpan di cache HP, jadi halaman ini menunggu data dari server.
+  const body = !PT.loaded ? (PT.err ? '' : '<p class="pt-m">Memuat daftar branch…</p>') : PT.tab === 'branch' ? ptBranchTab() : PT.tab === 'isi' ? ptIsiTab() : ptAlurTab();
+  el.innerHTML = `<div class="pt${PT.tab === 'alur' && ptAlurWide() ? ' wide' : ''}"><div class="pt-r"><div style="flex:1;min-width:200px"><h1>Portal Branch</h1><p class="pt-m">Kelompokkan pintu masuk chat dan atur knowledge mana yang membalasnya.</p></div>${PT.loaded && !PT.adding ? '<button class="pt-btn" data-pt="add">+ Branch baru</button>' : ''}</div>${err}
     ${PT.loaded && PT.adding ? '<form class="pt-c" id="pt-new"><label>Nama branch baru<input id="pt-name" maxlength="40" required></label><div class="pt-r"><button class="pt-btn p" type="submit">Buat branch</button><button class="pt-btn" type="button" data-pt="cancel">Batal</button></div></form>' : ''}
-    <div class="pt-tabs" role="tablist">${[['door', '1. Pintu masuk'], ['bot', '2. Knowledge bot']].map(([k, l]) => `<button class="pt-chip" role="tab" data-pt="tab" data-v="${k}" aria-selected="${PT.tab === k}" aria-pressed="${PT.tab === k}">${l}</button>`).join('')}</div>
+    <div class="pt-tabs" role="tablist">${[['branch', '1. Branch'], ['alur', '2. Alur knowledge'], ['isi', '3. Isi knowledge']].map(([k, l]) => `<button class="pt-chip" role="tab" data-pt="tab" data-v="${k}" aria-selected="${PT.tab === k}" aria-pressed="${PT.tab === k}">${l}</button>`).join('')}</div>
     ${body}</div>`;
   el.scrollTop = y;
+  const nv = el.querySelector('.al-canvas'); if (nv) nv.scrollLeft = x;
   if (PT.adding && $('#pt-name')) $('#pt-name').focus();
 }
+window.addEventListener('resize', () => { if (view === 'toko' && PT.tab === 'alur' && PT.loaded && !PT.adding) ptDraw(); });
 document.addEventListener('input', e => {
   const t = e.target, ds = t.dataset || {};
   if (t.id === 'pt-q') { PT.q = t.value; return; }
-  if (!PT.sel || (ds.ptf === undefined && ds.ptt === undefined && ds.ptb === undefined)) return;
-  const cur = PT.stores.find(x => x.id === PT.sel); if (!cur) return;
+  if (ds.ptf === undefined && ds.ptt === undefined && ds.ptb === undefined) return;
+  const cur = ptCur(); if (!cur) return;
   if (ds.ptf !== undefined) ptEd(cur.id)[ds.ptf] = t.value;
   else if (ds.ptt !== undefined) ptTopics(cur)[+ds.ptt].t = t.value;
   else ptTopics(cur)[+ds.ptb].b = t.value;
@@ -2997,12 +3115,12 @@ async function ptTry(cur) {
   if (view === 'toko') ptDraw();
 }
 document.addEventListener('submit', async e => {
-  if (e.target.id === 'pt-try') { e.preventDefault(); const c = PT.stores.find(x => x.id === PT.sel); if (c) ptTry(c); return; }
+  if (e.target.id === 'pt-try') { e.preventDefault(); const c = ptKbOf(PT.kb); if (c) ptTry(c); return; }
   if (e.target.id !== 'pt-new') return;
   e.preventDefault();
   const name = $('#pt-name').value.trim(); if (!name) return;
   const j = await ptSave({ action: 'create', name }, 'Branch dibuat. Pilih pintu masuknya');
-  if (j) { PT.adding = false; PT.sel = j.store.id; PT.tab = 'door'; ptDraw(); }
+  if (j) { PT.adding = false; PT.sel = j.store.id; PT.tab = 'branch'; ptDraw(); }
 });
 document.addEventListener('click', async e => {
   const br = e.target.closest('[data-br]');
@@ -3010,28 +3128,49 @@ document.addEventListener('click', async e => {
   const b = e.target.closest('[data-pt]'); if (!b) return;
   if (b.dataset.pt === 'photo') return $('#pt-photo').click();
   if (b.dataset.pt === 'nophoto') { const c = PT.stores.find(x => x.id === PT.sel); if (c && await ptSave({ action: 'save', id: c.id, avatar: '' }, 'Foto dihapus')) brailDraw(); return; }
-  const a = b.dataset.pt, v = b.dataset.v, cur = PT.stores.find(x => x.id === PT.sel);
+  const a = b.dataset.pt, v = b.dataset.v, keys = b.dataset.d ? b.dataset.d.split('|') : null, cur = ptCur();
   const key = a === 'deltopic' ? a + v : a, ask = PT.ask === key;
   PT.ask = '';
   if (a === 'tab') { PT.tab = v; ptDraw(); $('#toko').scrollTop = 0; return; }
   if (a === 'open') { PT.sel = v; PT.show = false; return ptDraw(); }
+  if (a === 'openkb') { PT.kb = v; PT.open = {}; return ptDraw(); }
+  if (a === 'editkb') { PT.kb = v; PT.tab = 'isi'; PT.open = {}; ptDraw(); $('#toko').scrollTop = 0; return; }
   if (a === 'add' || a === 'cancel') { PT.adding = a === 'add'; return ptDraw(); }
   if (a === 'reload') return ptLoad();
-  if (a === 'door') return ptMove(b.dataset.d.split('|'), v);
+  if (a === 'door') return ptMove(keys, v);
+  if (a === 'pickdoor') { PT.door = b.dataset.d; return ptDraw(); }
+  if (a === 'wire') {
+    PT.door = b.dataset.d;
+    const off = ptWireOf(keys).kb === v;
+    if (off && b.classList.contains('al-kb')) return;
+    return ptWire(keys, { kb: off ? '' : v }, off ? 'Sambungan diputus' : 'Tersambung ke ' + ptKbOf(v).name);
+  }
+  if (a === 'unplug') return ptWire(keys, { kb: '' }, 'Sambungan diputus');
+  if (a === 'setmode' || a === 'cycle') {
+    PT.door = b.dataset.d;
+    const w = ptWireOf(keys);
+    if (w.kb === '') { toast('Sambungkan dulu ke knowledge'); return ptDraw(); }
+    const list = ptShopee(keys) ? ['draft', 'off'] : ['auto', 'draft', 'off'];
+    const m = a === 'setmode' ? v : list[(list.indexOf(w.mode) + 1) % list.length];
+    return ptWire(keys, { mode: m }, 'Cara balas: ' + ptModeName[m]);
+  }
   if (!cur) return;
-  if (a === 'mode' || a === 'color') { ptEd(cur.id)[a === 'mode' ? 'ai_mode' : 'color'] = v; return ptDraw(); }
+  if (a === 'color') { ptEd(cur.id).color = v; return ptDraw(); }
   if (a === 'topic') { const k = cur.id + ':' + v; PT.open[k] = !PT.open[k]; return ptDraw(); }
   if (a === 'addtopic') { const t = ptTopics(cur); t.push({ t: '', b: '' }); PT.open[cur.id + ':' + (t.length - 1)] = true; return ptDraw(); }
   if (a === 'deltopic') { if (!ask) { PT.ask = key; return ptDraw(); } ptTopics(cur).splice(+v, 1); PT.open = {}; return ptDraw(); }
   if (a === 'show') { PT.show = !PT.show; return ptDraw(); }
   if (a === 'copy') { try { await navigator.clipboard.writeText(ptGuide(cur)); toast('Petunjuk pasang disalin'); } catch (err) { PT.show = true; ptDraw(); toast('Tidak bisa menyalin otomatis. Salin kunci secara manual'); } return; }
   if (a === 'save') {
-    const body = Object.assign({}, PT.edit[cur.id] || {}, { id: cur.id });
-    if (body.topics) { if (ptJoin(body.topics) !== ptJoin(ptSplit(cur.knowledge))) body.knowledge = ptJoin(body.topics); delete body.topics; }
-    const j = await ptSave(body, 'Tersimpan. Berlaku di pesan berikutnya'); if (j) { delete PT.edit[cur.id]; PT.open = {}; ptDraw(); } return;
+    const body = Object.assign({}, PT.edit[cur.id] || {});
+    if (PT.tab === 'isi') {
+      if (body.topics) { if (ptJoin(body.topics) !== ptJoin(ptSplit(cur.knowledge))) body.content = ptJoin(body.topics); delete body.topics; }
+      Object.assign(body, { action: 'kb', kb: cur.id });
+    } else body.id = cur.id;
+    const j = await ptSave(body, 'Tersimpan. Berlaku di pesan berikutnya'); if (j) { delete PT.edit[cur.id]; PT.open = {}; ptDraw(); brailDraw(); } return;
   }
   if (a === 'rotate') { if (!ask) { PT.ask = key; return ptDraw(); } return ptSave({ id: cur.id, action: 'rotate' }, 'Kunci diganti. Pasang yang baru di website'); }
-  if (a === 'remove') { if (!ask) { PT.ask = key; return ptDraw(); } const j = await ptSave({ id: cur.id, action: 'remove' }, 'Branch dihapus'); if (j) { PT.stores = PT.stores.filter(x => x.id !== cur.id); PT.sel = null; delete PT.edit[cur.id]; ptKeep(); ptDraw(); } }
+  if (a === 'remove') { if (!ask) { PT.ask = key; return ptDraw(); } const j = await ptSave({ id: cur.id, action: 'remove' }, 'Branch dihapus'); if (j) { PT.stores = PT.stores.filter(x => x.id !== cur.id); delete PT.doors[cur.id]; PT.sel = null; delete PT.edit[cur.id]; ptKeep(); ptDraw(); } }
 });
 
 
