@@ -851,7 +851,7 @@ body.rszing,body.rszing *{cursor:col-resize!important;user-select:none!important
 #qa{position:fixed;inset:0 0 calc(80px + env(safe-area-inset-bottom)) 0;z-index:5;background:var(--bg);display:none;overflow-y:auto;color:#151515}
 #qa.show{display:block}
 .app.desk #qa{inset:0 0 0 84px}
-.qa-w{max-width:960px;margin:0 auto;padding:20px 18px 40px;display:flex;flex-direction:column;gap:14px}
+.qa-w{max-width:none;margin:0;padding:20px 28px 40px;display:flex;flex-direction:column;gap:14px}
 .qa-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
 .qa-h h1{margin:0;font-size:22px}.qa-h small{display:block;color:var(--mu);margin-top:2px;font-size:13px}
 .qa-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
@@ -878,7 +878,7 @@ body.rszing,body.rszing *{cursor:col-resize!important;user-select:none!important
 #ptr.spin i{animation:ptr .7s linear infinite}
 @keyframes ptr{to{transform:rotate(360deg)}}
 .app.desk #pros,.app.desk #kon{inset:0 0 0 84px}
-#kon .pr-col{flex:1;max-width:760px;margin:0 auto}
+#kon .pr-col{flex:1;max-width:none;margin:0}
 .ko-card{border:1px solid var(--ln);border-radius:16px;padding:14px;margin:0 0 12px;background:#fff}
 .ko-card textarea{width:100%;box-sizing:border-box;border:1px solid var(--ln);border-radius:12px;padding:10px;font:inherit;font-size:14px;line-height:1.5;resize:vertical}
 .ko-card input[type=datetime-local],.ko-sel{border:1px solid var(--ln);border-radius:10px;padding:6px 8px;font:inherit;font-size:13px;background:#fff}
@@ -983,7 +983,7 @@ body.rszing,body.rszing *{cursor:col-resize!important;user-select:none!important
 body:has(#toko.show) .rsz{display:none!important}
 .app.desk #toko{inset:0 0 0 84px}
 @media (min-width:1100px){.app.desk #toko{inset:8px 8px 8px 64px;border-radius:22px}}
-.pt{max-width:900px;margin:0 auto;padding:20px 16px 48px;display:flex;flex-direction:column;gap:14px}
+.pt{max-width:none;margin:0;padding:20px 28px 48px;display:flex;flex-direction:column;gap:14px}
 .pt h1{margin:0;font-size:23px;font-family:'Fraunces',Georgia,serif}.pt h2{margin:0;font-size:15px}
 .pt-m{color:var(--mu);font-size:12.5px;line-height:1.55;margin:0}
 .pt-c{background:#fff;border:1px solid var(--ln);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
@@ -1015,7 +1015,7 @@ body:has(#toko.show) .rsz{display:none!important}
 .pt-ans{background:var(--bg);border-radius:12px;padding:11px 13px;font-size:13.5px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
 .pt-save{position:sticky;bottom:8px;z-index:2}
 .pt-warn{font-size:13px;line-height:1.5;border-radius:12px;padding:11px 13px;background:#FEF3C7;color:#92400E;margin:0}
-.pt.wide{max-width:1240px}
+.pt.wide{max-width:none}
 .al{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
 .al-canvas{flex:1 1 826px;min-width:0;overflow-x:auto;border:1px solid var(--ln);border-radius:20px;background:#fff radial-gradient(var(--ln) 1.2px,transparent 1.2px);background-size:18px 18px;padding:18px}
 .al-head{display:flex;width:790px;font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--mu);margin-bottom:10px}.al-head span:first-child{width:520px}
