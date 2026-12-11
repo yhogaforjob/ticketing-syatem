@@ -3522,7 +3522,7 @@ function pmDemo(action, b) {
       { id: 'demo-2', name: 'Kenalkan fitur kasbon', title: 'Catat kasbon pelanggan', img_url: 'comet.png', cta: 'deep', cta_url: 'dutakasir://kasbon', label: null, envs: ['staging'], tiers: ['trial', 'pro'], plans: ['off'], min_build: null, max_build: null, freq: 'once', max_shows: null, priority: 0, start_at: null, end_at: null, active: false, created_at: new Date(now - 864e5).toISOString(), stats: null }
     ];
   }
-  if (action === 'list') return { ok: true, items: PM_DEMO.slice() };
+  if (action === 'list') return { ok: true, items: PM_DEMO.map(x => Object.assign({}, x)) };
   if (action === 'save') { const p = Object.assign({}, b.promo); if (!p.id) { p.id = 'demo-' + Date.now(); p.created_at = new Date().toISOString(); PM_DEMO.unshift(p); } else { const i = PM_DEMO.findIndex(x => x.id === p.id); if (i >= 0) PM_DEMO[i] = Object.assign({}, PM_DEMO[i], p); } return { ok: true, item: p }; }
   if (action === 'toggle') { const p = PM_DEMO.find(x => x.id === b.id); if (p) p.active = !!b.active; return { ok: !!p, item: p }; }
   if (action === 'delete') { PM_DEMO = PM_DEMO.filter(x => x.id !== b.id); return { ok: true }; }
