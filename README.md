@@ -41,6 +41,20 @@ Di detail tiket (mode live) ada kartu **Pelanggan**: usaha, paket, lisensi (sama
 Tombol **Buat kode reset PIN** (aksi `reset`) meminta agent mencentang minimal 2 data yang cocok dengan pelanggan, lalu membuat kode 6 angka (30 menit, sekali pakai) yang bisa disalin atau dikirim ke chat.
 Perangkat yang belum terdaftar (Duta Kasir di bawah v0.2.24) tidak punya data, jadi tombolnya tidak muncul. Butuh workflow n8n satu flow `n8n-workflow-dutakasir-satu-flow.json` (repo duta_kasir, folder docs/ticketing).
 
+## Pop-up promo Duta Kasir
+
+Menu **Promo** (rail kiri, atau Pengaturan → Pop-up promo Duta Kasir) mengelola banner pop-up yang tampil di Beranda aplikasi Duta Kasir.
+
+- Daftar promo dengan status Tayang / Terjadwal / Selesai / Mati, plus angka tampil, klik, CTR, dan HP unik.
+- Buat, ubah, duplikat, aktifkan/matikan, dan hapus promo. Pratinjau tampilan HP ikut berubah saat form diisi.
+- Unggah gambar: otomatis diperkecil ke maks 560×840 dan diubah ke WebP, lalu disimpan di bucket `dutakasir-promo`.
+- Aksi saat diketuk: hanya tutup, buka aktivasi, buka Shopee, link web (https), atau **deep link** `dutakasir://<rute>` dengan pemilih rute (home, kasir, produk, laporan, riwayat, kasbon, shift, profil, paket, aktivasi, shopee, chat, panduan, notifikasi) dan rute kustom. Rute yang belum dikenal versi app membuka Beranda.
+- Target lingkungan (Produksi/Staging), status pengguna (masa coba/Pro/belum aktif), paket, rentang versionCode, jadwal, frekuensi, batas tampil per HP, dan prioritas.
+- Statistik 30 hari per promo dan alat **Cek tampilan HP** untuk melihat promo apa yang diterima satu HP.
+- Menyimpan atau mengaktifkan promo untuk Produksi selalu meminta konfirmasi.
+
+Server: Edge Function `dutakasir-promo-admin` (Supabase nusavera-pos, sumber di repo duta_kasir). Aksesnya memakai kunci agent dari `comet_access`, sama seperti Portal Branch. Mode demo memakai data contoh tanpa server.
+
 ## Login
 
 Dua cara, keduanya hanya untuk email di tabel `comet_access` (Supabase):

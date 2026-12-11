@@ -1041,6 +1041,46 @@ body:has(#toko.show) .rsz{display:none!important}
 .al-hint{background:#EEFBD2;border-radius:12px;padding:11px 13px;font-size:12.5px;line-height:1.5;font-weight:600;margin:0}
 .al-t{border:1px solid var(--ln);border-radius:11px;padding:9px 12px;font-size:13px;font-weight:600}
 .al-opts{display:flex;gap:6px;flex-wrap:wrap}
+#promo{position:fixed;inset:0 0 calc(80px + env(safe-area-inset-bottom)) 0;z-index:5;background:var(--bg);display:none;overflow-y:auto;color:#151515}
+#promo.show{display:block}
+body:has(#promo.show) .rsz{display:none!important}
+.app.desk #promo{inset:0 0 0 84px}
+@media (min-width:1100px){.app.desk #promo{inset:8px 8px 8px 64px;border-radius:22px}}
+#promo select{font:inherit;font-size:16px;border:1.5px solid var(--ln);border-radius:12px;padding:11px 13px;background:var(--bg);color:#151515;width:100%;text-transform:none;letter-spacing:normal}
+.pm-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:12px}
+.pm-card{flex-direction:row;align-items:flex-start}
+.pm-th{flex:none;width:84px;aspect-ratio:2/3;border-radius:12px;background:#F2F3F0;overflow:hidden}
+.pm-th img{width:100%;height:100%;object-fit:cover;display:block}
+.pm-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.pm-nm{font-size:15px;overflow-wrap:anywhere}
+.pt-tag.pm-on{background:#DCFCE7;color:#166534}.pt-tag.pm-soon{background:#E0F2FE;color:#075985}.pt-tag.pm-done{background:#F2F3F0;color:#5F655C}.pt-tag.pm-off{background:#FEE4E2;color:#B42318}
+.pm-nums{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--mu)}.pm-nums b{color:#151515;font-size:15px}
+.pm-nums.big b{font-size:22px;display:block}
+.pm-ed{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
+.pm-form{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.pm-side{flex:0 1 300px;position:sticky;top:12px;margin:0 auto}
+.pm-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.pm-img{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.pm-up{display:inline-flex!important;flex-direction:row!important;align-items:center;justify-content:center;text-transform:none!important;letter-spacing:normal!important;font-size:13.5px!important;color:#fff!important;cursor:pointer}
+.pm-up input{display:none}
+.pm-sw{flex-direction:row!important;align-items:center;gap:10px!important;font-size:14px!important;text-transform:none!important;letter-spacing:normal!important;color:#151515!important}
+.pm-sw input{width:22px;height:22px}
+.pm-rts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.pm-rt{display:flex;flex-direction:column;gap:2px;text-align:left;border:1.5px solid var(--ln);border-radius:13px;padding:10px 12px;background:#fff;cursor:pointer;font:inherit;color:#151515;min-height:44px}
+.pm-rt b{font-size:13.5px}.pm-rt span{font-size:11.5px;color:var(--mu)}.pm-rt code{font-size:10.5px;padding:0;background:none;color:#166534}
+.pm-rt[aria-pressed=true]{border-color:#111;background:#EEFBD2}
+.pm-phone{width:260px;margin:0 auto;display:flex;flex-direction:column;gap:8px}
+.pm-scr{position:relative;aspect-ratio:9/18;border-radius:30px;border:8px solid #111;overflow:hidden;background:#F3FAE8}
+.pm-bg{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+.pm-pop{position:absolute;left:12%;right:12%;top:14%;display:flex;flex-direction:column;align-items:center;gap:8px}
+.pm-pop img,.pm-noimg{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:14px;background:#fff;display:block}
+.pm-noimg{display:grid;place-items:center;text-align:center;font-size:12px;color:var(--mu);padding:10px}
+.pm-x{position:absolute;top:-12px;right:-12px;width:28px;height:28px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:13px;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.pm-lbl{background:#B7F23C;color:#0F5A35;font-weight:800;font-size:12.5px;border-radius:999px;padding:8px 16px}
+.pm-bars{display:flex;gap:4px;align-items:flex-end;height:150px;overflow-x:auto;padding-bottom:18px}
+.pm-bar{position:relative;flex:1 0 14px;height:100%;display:flex;align-items:flex-end;gap:1px}
+.pm-bar i{flex:1;background:#C3C8C0;border-radius:3px 3px 0 0;min-height:1px}.pm-bar i.c{background:#1F8A4C}
+.pm-bar span{position:absolute;bottom:-17px;left:0;right:0;text-align:center;font-size:10px;color:var(--mu)}
 </style>
 </head>
 <body>
@@ -1053,6 +1093,7 @@ body:has(#toko.show) .rsz{display:none!important}
     <button class="rb" data-nav="pros" title="Prospek" aria-label="Prospek"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg><span>Prospek</span></button>
     <button class="rb" data-nav="kon" title="Konten" aria-label="Konten"><svg class="i" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><span>Konten</span></button>
     <button class="rb" data-nav="toko" title="Portal Branch" aria-label="Portal Branch"><svg class="i" viewBox="0 0 24 24"><path d="M4 9l1-5h14l1 5M4 9v11h16V9M4 9h16M9 20v-6h6v6"/></svg><span>Branch</span></button>
+    <button class="rb" data-nav="promo" title="Pop-up Promo Duta Kasir" aria-label="Pop-up Promo"><svg class="i" viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a3 3 0 0 1 0 6M18 6a7 7 0 0 1 0 12"/></svg><span>Promo</span></button>
     <button class="rb" data-nav="mon" title="Monitor" aria-label="Monitor"><svg class="i" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span>Monitor</span></button>
     <button class="rb" data-act="soon" data-what="Pengaturan" title="Pengaturan" aria-label="Pengaturan"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><span>Pengaturan</span></button>
     <div class="sp"></div>
@@ -1076,6 +1117,7 @@ body:has(#toko.show) .rsz{display:none!important}
   <section id="kon" aria-label="Konten"></section>
   <section id="qa" aria-label="Audit QA"></section>
   <section id="toko" aria-label="Portal Branch"></section>
+  <section id="promo" aria-label="Pop-up Promo Duta Kasir"></section>
   <section id="mon" class="term" aria-label="Monitor"></section>
   <div id="selbar" role="region" aria-label="Aksi tiket terpilih"></div>
   <div class="ovl" id="ovl"><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t"></div></div>
@@ -2274,7 +2316,7 @@ document.addEventListener('pointerdown', e => {
 document.addEventListener('contextmenu', e => { if (SELM && e.target.closest('.kc,.card,.trow')) e.preventDefault(); });
 
 function openMenu() {
-  $('#sheet').innerHTML = `<h3 id="sh-t">Pengaturan</h3><p>Masuk sebagai <b>${esc((CFG && CFG.email) || '')}</b>${CFG && CFG.agent ? ' · ' + esc(CFG.agent) : ''}.</p><button class="btn pri" data-nav="toko">Portal Branch (pintu masuk dan bot)</button><button class="btn sec" data-nav="mon">Monitor AI dan n8n</button><button class="btn sec" data-act="bell">Cek pembaruan aplikasi</button><button class="btn sec" data-act="logout" style="color:#B42318">Keluar</button><button class="btn sec" data-act="upd-close">Tutup</button>`;
+  $('#sheet').innerHTML = `<h3 id="sh-t">Pengaturan</h3><p>Masuk sebagai <b>${esc((CFG && CFG.email) || '')}</b>${CFG && CFG.agent ? ' · ' + esc(CFG.agent) : ''}.</p><button class="btn pri" data-nav="toko">Portal Branch (pintu masuk dan bot)</button><button class="btn sec" data-nav="promo">Pop-up promo Duta Kasir</button><button class="btn sec" data-nav="mon">Monitor AI dan n8n</button><button class="btn sec" data-act="bell">Cek pembaruan aplikasi</button><button class="btn sec" data-act="logout" style="color:#B42318">Keluar</button><button class="btn sec" data-act="upd-close">Tutup</button>`;
   $('#ovl').classList.add('show');
 }
 function renderListKeep() {
@@ -2292,14 +2334,15 @@ function render() {
   $('#qa').classList.toggle('show', view === 'qa');
   $('#mon').classList.toggle('show', view === 'mon');
   $('#toko').classList.toggle('show', view === 'toko');
+  $('#promo').classList.toggle('show', view === 'promo');
   const w = !full && window.matchMedia('(min-width:768px)').matches;
   $('#app').classList.toggle('wide', w);
   $('#app').classList.toggle('lgm', full);
   $('#app').classList.toggle('desk', w && window.matchMedia('(min-width:1100px)').matches);
-  $('#app').classList.toggle('gm', w && window.matchMedia('(min-width:1100px)').matches && (view === 'dash' || view === 'pros' || view === 'kon' || view === 'qa' || view === 'mon' || view === 'toko' || !detailVisible()));
+  $('#app').classList.toggle('gm', w && window.matchMedia('(min-width:1100px)').matches && (view === 'dash' || view === 'pros' || view === 'kon' || view === 'qa' || view === 'mon' || view === 'toko' || view === 'promo' || !detailVisible()));
   $('#nav').style.display = (full || (!w && view === 'detail')) ? 'none' : 'flex';
   document.querySelectorAll('#nav button,#rail [data-nav]').forEach(b => b.removeAttribute('aria-current'));
-  if (!full) document.querySelectorAll(`#nav [data-nav="${['dash', 'pros', 'kon', 'qa', 'mon', 'toko'].includes(view) ? view : 'list'}"],#rail [data-nav="${['dash', 'pros', 'kon', 'qa', 'mon', 'toko'].includes(view) ? view : 'list'}"]`).forEach(b => b.setAttribute('aria-current', 'page'));
+  if (!full) document.querySelectorAll(`#nav [data-nav="${['dash', 'pros', 'kon', 'qa', 'mon', 'toko', 'promo'].includes(view) ? view : 'list'}"],#rail [data-nav="${['dash', 'pros', 'kon', 'qa', 'mon', 'toko', 'promo'].includes(view) ? view : 'list'}"]`).forEach(b => b.setAttribute('aria-current', 'page'));
   document.querySelectorAll('#nav [data-nav="list"],#rail [data-nav="list"]').forEach(b => b.classList.toggle('wt', !full && anyWait()));
   $('#rail-ava').textContent = initials(); refreshBell();
   $('#app').classList.toggle('dt', !full && !w && view === 'detail');
@@ -2313,6 +2356,7 @@ function render() {
   if (view === 'qa') return qaDraw();
   if (view === 'mon') return monDraw();
   if (view === 'toko') return ptDraw();
+  if (view === 'promo') return pmDraw();
   if (w) { renderListKeep(); if (view === 'dash') renderDash(); else if (!gridMode()) renderDetail(); return; }
   if (view === 'list') renderList(); else if (view === 'dash') renderDash(); else renderDetail();
 }
@@ -2762,7 +2806,7 @@ document.addEventListener('click', e => {
   if (b.dataset.ch) { CH = b.dataset.ch; src = 'all'; SRC_OPEN = false; return isWide() ? renderListKeep() : render(); }
   if (b.dataset.src) { LATE = false; src = b.dataset.src; SRC_OPEN = false; return isWide() ? renderListKeep() : render(); }
   if (b.dataset.per) { per = b.dataset.per; return isWide() ? renderDash() : render(); }
-  if (b.dataset.nav) { if (b.dataset.nav === 'qa') { view = 'qa'; return render(); } if (b.dataset.nav === 'mon') { closeSheet(); view = 'mon'; return render(); } if (b.dataset.nav === 'toko') { closeSheet(); view = 'toko'; PT.sel = null; render(); return ptLoad(); } if (b.dataset.nav === 'pros') { view = 'pros'; render(); return prDo('list'); } if (b.dataset.nav === 'kon') { view = 'kon'; render(); return koDo('list'); } if (isDesk() && b.dataset.nav !== 'dash') current = null; return go(b.dataset.nav === 'dash' ? 'dash' : 'list'); }
+  if (b.dataset.nav) { if (b.dataset.nav === 'qa') { view = 'qa'; return render(); } if (b.dataset.nav === 'mon') { closeSheet(); view = 'mon'; return render(); } if (b.dataset.nav === 'promo') { closeSheet(); view = 'promo'; PM.f = null; PM.stat = null; PM.prev = null; render(); return pmLoad(); } if (b.dataset.nav === 'toko') { closeSheet(); view = 'toko'; PT.sel = null; render(); return ptLoad(); } if (b.dataset.nav === 'pros') { view = 'pros'; render(); return prDo('list'); } if (b.dataset.nav === 'kon') { view = 'kon'; render(); return koDo('list'); } if (isDesk() && b.dataset.nav !== 'dash') current = null; return go(b.dataset.nav === 'dash' ? 'dash' : 'list'); }
   const a = b.dataset.act;
   if (a === 'g-in') gIn(); else if (a === 'sim-new') simNew(); else if (a === 'sim-again') simAgain(); else if (a === 'solve') solve();
   else if (a === 'send') reply($('#reply').value);
@@ -2815,7 +2859,7 @@ setTimeout(bgStart, 1500);
 // Tombol Back Android (Capacitor): kembali ke daftar dulu, baru keluar app.
 (function () {
   const A = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App; if (!A) return;
-  A.addListener('backButton', () => { if ($('#ovl').classList.contains('show')) return closeSheet(); if (SELM && view === 'list') { SELM = false; return selRedraw(); } if (view === 'pros' && (PR.sel || PR.panel) && !isWide()) { PR.sel = null; PR.panel = false; prDraw(); } else if (view === 'dash' || view === 'pros' || view === 'kon' || view === 'qa' || view === 'mon' || view === 'toko' || (view === 'detail' && !isWide())) go('list'); else if (A.exitApp) A.exitApp(); });
+  A.addListener('backButton', () => { if ($('#ovl').classList.contains('show')) return closeSheet(); if (SELM && view === 'list') { SELM = false; return selRedraw(); } if (view === 'pros' && (PR.sel || PR.panel) && !isWide()) { PR.sel = null; PR.panel = false; prDraw(); } else if (view === 'dash' || view === 'pros' || view === 'kon' || view === 'qa' || view === 'mon' || view === 'toko' || (view === 'detail' && !isWide())) go('list'); else if (view === 'promo') { if (PM.f || PM.stat || PM.prev) { PM.f = null; PM.stat = null; PM.prev = null; pmDraw(); } else go('list'); } else if (A.exitApp) A.exitApp(); });
 })();
 if (MODE === 'demo') { S = load() || seed(); view = 'list'; render(); }
 else if (MODE === 'live') bootLive();
@@ -3440,6 +3484,284 @@ document.addEventListener('keydown', e => {
   }
 });
 
+
+/* ======================= POP-UP PROMO DUTA KASIR (Edge Function dutakasir-promo-admin) =======================
+   Kelola banner pop-up di aplikasi Duta Kasir: daftar, buat/ubah + unggah gambar, jadwal, target, CTA (termasuk deep link
+   dutakasir://<rute>), aktif/nonaktif, statistik, dan cek promo yang diterima satu HP. Akses memakai kunci agent Comet. */
+const PM_API = SB_URL + '/functions/v1/dutakasir-promo-admin';
+const PM_ROUTES = [
+  ['home', 'Beranda', 'Layar utama'], ['kasir', 'Kasir', 'Mulai transaksi'], ['produk', 'Produk', 'Daftar dan stok produk'],
+  ['laporan', 'Laporan', 'Staff dialihkan ke Riwayat'], ['riwayat', 'Riwayat', 'Riwayat transaksi'], ['kasbon', 'Kasbon', 'Utang pelanggan'],
+  ['shift', 'Shift kas', 'Buka/tutup shift'], ['profil', 'Profil', 'Profil dan pengaturan'], ['paket', 'Paket layanan', 'Pilih paket Pro'],
+  ['aktivasi', 'Aktivasi', 'Masukkan kode aktivasi'], ['shopee', 'Shopee', 'Listing Shopee Duta Kasir'], ['chat', 'Chat bantuan', 'Chat dengan tim'],
+  ['panduan', 'Panduan', 'Halaman panduan dan tutorial'], ['notifikasi', 'Notifikasi', 'Daftar notifikasi']
+];
+const PM_KNOWN = new Set(PM_ROUTES.map(r => r[0]).concat(['beranda', 'atur', 'bantuan']));
+const PM_CTA = [['none', 'Hanya tutup'], ['activate', 'Buka aktivasi'], ['shopee', 'Buka Shopee'], ['deep', 'Deep link app'], ['url', 'Link web']];
+const PM_FREQ = [['once', 'Sekali per HP'], ['session', 'Tiap buka app'], ['daily', 'Sehari sekali'], ['weekly', 'Seminggu sekali']];
+const PM_TIER = [['trial', 'Masa coba'], ['pro', 'Pro'], ['none', 'Belum aktif']];
+const PM_ENV = [['production', 'Produksi'], ['staging', 'Staging']];
+const PM_PLAN = [['off', 'Offline'], ['on', 'Online']];
+const PM_ERR = { name: 'Isi nama promo.', img: 'Pasang gambar banner dulu.', cta_url: 'Link web harus diawali https://', deep: 'Pilih rute deep link (huruf kecil dan tanda minus saja).', envs: 'Pilih minimal satu lingkungan.', tiers: 'Pilih minimal satu status pengguna.', plans: 'Pilih minimal satu paket.', date: 'Tanggal selesai harus setelah tanggal mulai.', build: 'Rentang versi APK tidak valid.', max_shows: 'Batas tampil 1 sampai 1000.', priority: 'Prioritas -1000 sampai 1000.', type: 'Format gambar harus WebP, PNG, atau JPG.', size: 'Gambar maksimal 1 MB.', key: 'Kunci agent tidak berlaku. Masuk ulang.', notfound: 'Promo sudah tidak ada. Muat ulang.' };
+const PM = { items: [], loaded: false, err: '', busy: false, f: null, tab: 'all', stat: null, prev: null, upl: false };
+
+const pmLive = () => MODE === 'live' && CFG && CFG.key;
+async function pmApi(action, body) {
+  if (!pmLive()) return pmDemo(action, body || {});
+  const r = await fetch(PM_API, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SB_ANON, Authorization: 'Bearer ' + SB_ANON }, body: JSON.stringify(Object.assign({ key: CFG.key, action }, body || {})) });
+  let j = null; try { j = await r.json(); } catch (e) {}
+  return j || { ok: false, code: 'http' };
+}
+// Mode demo: data contoh di memori, tidak menyentuh server.
+let PM_DEMO = null;
+function pmDemo(action, b) {
+  if (!PM_DEMO) {
+    const now = Date.now();
+    PM_DEMO = [
+      { id: 'demo-1', name: 'Diskon Pro akhir tahun', title: 'Diskon kode aktivasi Pro', img_url: 'comet.png', cta: 'shopee', cta_url: null, label: 'Lihat promo', envs: ['production'], tiers: ['trial'], plans: ['off', 'on'], min_build: null, max_build: null, freq: 'daily', max_shows: 3, priority: 10, start_at: new Date(now - 864e5).toISOString(), end_at: new Date(now + 6 * 864e5).toISOString(), active: true, created_at: new Date(now - 2 * 864e5).toISOString(), stats: { views: 120, clicks: 18, closes: 90, devices: 64, ctr_pct: 15 } },
+      { id: 'demo-2', name: 'Kenalkan fitur kasbon', title: 'Catat kasbon pelanggan', img_url: 'comet.png', cta: 'deep', cta_url: 'dutakasir://kasbon', label: null, envs: ['staging'], tiers: ['trial', 'pro'], plans: ['off'], min_build: null, max_build: null, freq: 'once', max_shows: null, priority: 0, start_at: null, end_at: null, active: false, created_at: new Date(now - 864e5).toISOString(), stats: null }
+    ];
+  }
+  if (action === 'list') return { ok: true, items: PM_DEMO.slice() };
+  if (action === 'save') { const p = Object.assign({}, b.promo); if (!p.id) { p.id = 'demo-' + Date.now(); p.created_at = new Date().toISOString(); PM_DEMO.unshift(p); } else { const i = PM_DEMO.findIndex(x => x.id === p.id); if (i >= 0) PM_DEMO[i] = Object.assign({}, PM_DEMO[i], p); } return { ok: true, item: p }; }
+  if (action === 'toggle') { const p = PM_DEMO.find(x => x.id === b.id); if (p) p.active = !!b.active; return { ok: !!p, item: p }; }
+  if (action === 'delete') { PM_DEMO = PM_DEMO.filter(x => x.id !== b.id); return { ok: true }; }
+  if (action === 'upload') return { ok: true, url: b.preview };
+  if (action === 'events') { const days = {}; for (let i = 6; i >= 0; i--) { const d = new Date(Date.now() - i * 864e5).toISOString().slice(0, 10); days[d] = { view: 10 + i * 3, click: 1 + (i % 3), close: 6 + i }; } return { ok: true, days, tiers: { trial: { view: 80, click: 12 }, none: { view: 40, click: 6 } }, total: 200 }; }
+  if (action === 'preview') return { ok: true, items: PM_DEMO.filter(p => p.active && p.envs.includes(b.env) && p.tiers.includes(b.tier) && p.plans.includes(b.plan)).map(p => ({ id: p.id, title: p.title, img: p.img_url, cta: p.cta, url: p.cta_url, label: p.label, freq: p.freq, max: p.max_shows, start: p.start_at, end: p.end_at })) };
+  return { ok: false, code: 'action' };
+}
+
+async function pmLoad() {
+  PM.err = ''; if (view === 'promo') pmDraw();
+  try {
+    const j = await pmApi('list');
+    if (!j.ok) throw new Error(j.code);
+    PM.items = j.items || []; PM.loaded = true;
+  } catch (e) { PM.err = String(e.message) === 'key' ? PM_ERR.key : 'Daftar promo gagal dimuat. Periksa internet, lalu coba lagi.'; }
+  if (view === 'promo') pmDraw();
+}
+function pmState(p) {
+  const n = Date.now();
+  if (!p.active) return ['off', 'Mati'];
+  if (p.end_at && Date.parse(p.end_at) <= n) return ['done', 'Selesai'];
+  if (p.start_at && Date.parse(p.start_at) > n) return ['soon', 'Terjadwal'];
+  return ['on', 'Tayang'];
+}
+const pmDate = s => s ? new Date(s).toLocaleString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
+const pmLocal = s => { if (!s) return ''; const d = new Date(s); return isNaN(d) ? '' : new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 16); };
+const pmLbl = (list, v) => (list.find(x => x[0] === v) || [v, v])[1];
+function pmCtaTxt(p) {
+  if (p.cta === 'deep') { const r = String(p.cta_url || '').replace('dutakasir://', ''); const k = PM_ROUTES.find(x => x[0] === r); return 'Deep link: ' + (k ? k[1] : r) + ' (' + (p.cta_url || '') + ')'; }
+  if (p.cta === 'url') return 'Link web: ' + (p.cta_url || '');
+  return pmLbl(PM_CTA, p.cta);
+}
+function pmBlank() { return { id: '', name: '', title: '', img_url: '', cta: 'activate', cta_url: '', label: '', envs: ['staging'], tiers: ['trial'], plans: ['off', 'on'], min_build: '', max_build: '', freq: 'daily', max_shows: 3, priority: 0, start_at: '', end_at: '', active: true }; }
+function pmEdit(p, copy) {
+  const f = Object.assign(pmBlank(), p || {});
+  f.start_at = pmLocal(f.start_at); f.end_at = pmLocal(f.end_at);
+  ['min_build', 'max_build', 'max_shows'].forEach(k => { if (f[k] === null) f[k] = ''; });
+  f.cta_url = f.cta_url || ''; f.label = f.label || '';
+  if (copy) { f.id = ''; f.name = f.name + ' (salinan)'; f.active = false; }
+  f.route = f.cta === 'deep' ? String(f.cta_url).replace('dutakasir://', '') : 'kasir';
+  f.custom = f.cta === 'deep' && !PM_KNOWN.has(f.route);
+  PM.f = f; PM.stat = null; PM.prev = null; pmDraw(); const el = $('#promo'); if (el) el.scrollTop = 0;
+}
+// Baca form ke PM.f (dipanggil sebelum gambar ulang dan sebelum simpan).
+function pmRead() {
+  const f = PM.f, el = $('#promo'); if (!f || !el) return;
+  el.querySelectorAll('[data-pmf]').forEach(i => { if (i.dataset.pmf === 'img_url' && !i.value && f.img_url && !/^https:/.test(f.img_url)) return; f[i.dataset.pmf] = i.type === 'checkbox' ? i.checked : i.value; });
+  if (f.cta === 'deep') { f.route = String(f.route || '').trim().toLowerCase(); f.cta_url = f.route ? 'dutakasir://' + f.route : ''; }
+}
+function pmPayload() {
+  const f = PM.f, num = v => v === '' || v === null || v === undefined ? null : Number(v);
+  return {
+    id: f.id || undefined, name: f.name.trim(), title: (f.title || '').trim(), img_url: f.img_url, cta: f.cta,
+    cta_url: f.cta === 'url' || f.cta === 'deep' ? f.cta_url.trim() : null, label: (f.label || '').trim() || null,
+    envs: f.envs, tiers: f.tiers, plans: f.plans, freq: f.freq, max_shows: num(f.max_shows), priority: num(f.priority) || 0,
+    min_build: num(f.min_build), max_build: num(f.max_build),
+    start_at: f.start_at ? new Date(f.start_at).toISOString() : null, end_at: f.end_at ? new Date(f.end_at).toISOString() : null, active: !!f.active
+  };
+}
+function pmCheck(p) {
+  if (!p.name) return 'name';
+  if (!/^https:\/\//.test(p.img_url) && !(MODE !== 'live' && p.img_url)) return 'img';
+  if (p.cta === 'url' && !/^https:\/\/\S+$/.test(p.cta_url || '')) return 'cta_url';
+  if (p.cta === 'deep' && !/^dutakasir:\/\/[a-z-]{1,30}$/.test(p.cta_url || '')) return 'deep';
+  if (!p.envs.length) return 'envs'; if (!p.tiers.length) return 'tiers'; if (!p.plans.length) return 'plans';
+  if (p.start_at && p.end_at && p.end_at <= p.start_at) return 'date';
+  if (p.min_build !== null && p.max_build !== null && p.max_build < p.min_build) return 'build';
+  return '';
+}
+async function pmSave(sure) {
+  pmRead(); const p = pmPayload(), bad = pmCheck(p);
+  if (bad) { toast(PM_ERR[bad]); return; }
+  if (!sure && p.active && p.envs.includes('production')) return pmConfirm('Tayangkan ke pelanggan?', 'Promo ini aktif untuk lingkungan Produksi, jadi akan tampil di HP pelanggan Duta Kasir sesuai target dan jadwal (paling lambat 6 jam karena cache di HP).', 'Ya, simpan dan tayangkan', 'save');
+  if (PM.busy) return; PM.busy = true; pmDraw();
+  const j = await pmApi('save', { promo: p }).catch(() => null);
+  PM.busy = false;
+  if (!j || !j.ok) { toast(PM_ERR[j && j.code] || 'Gagal disimpan, coba lagi'); pmDraw(); return; }
+  toast(p.id ? 'Promo diperbarui' : 'Promo dibuat'); PM.f = null; await pmLoad();
+}
+function pmConfirm(t, msg, yes, act, id) {
+  $('#sheet').innerHTML = `<h3 id="sh-t">${esc(t)}</h3><p>${esc(msg)}</p><button class="btn pri" data-pmc="${act}" data-v="${esc(id || '')}">${esc(yes)}</button><button class="btn sec" data-act="upd-close">Batal</button>`;
+  $('#ovl').classList.add('show');
+}
+async function pmToggle(id, sure) {
+  const p = PM.items.find(x => x.id === id); if (!p || PM.busy) return;
+  if (!p.active && !sure && p.envs.includes('production')) return pmConfirm('Aktifkan promo ini?', '"' + p.name + '" akan tampil di HP pelanggan produksi sesuai target dan jadwal.', 'Ya, aktifkan', 'on', id);
+  PM.busy = true; pmDraw();
+  const j = await pmApi('toggle', { id, active: !p.active }).catch(() => null);
+  PM.busy = false;
+  if (!j || !j.ok) { toast(PM_ERR[j && j.code] || 'Gagal diubah, coba lagi'); pmDraw(); return; }
+  p.active = !p.active; toast(p.active ? 'Promo diaktifkan' : 'Promo dimatikan. HP berhenti menampilkan paling lambat 6 jam.'); pmDraw();
+}
+async function pmDelete(id) {
+  PM.busy = true; pmDraw();
+  const j = await pmApi('delete', { id }).catch(() => null);
+  PM.busy = false;
+  if (!j || !j.ok) { toast(PM_ERR[j && j.code] || 'Gagal dihapus, coba lagi'); pmDraw(); return; }
+  PM.items = PM.items.filter(x => x.id !== id); if (PM.stat && PM.stat.id === id) PM.stat = null; toast('Promo dihapus'); pmDraw();
+}
+async function pmStats(id) {
+  PM.stat = { id, loading: true }; PM.f = null; PM.prev = null; pmDraw();
+  const j = await pmApi('events', { id }).catch(() => null);
+  PM.stat = j && j.ok ? Object.assign({ id }, j) : { id, err: 'Statistik gagal dimuat.' }; pmDraw();
+}
+async function pmPreview(run) {
+  if (!run) { PM.prev = { env: 'production', tier: 'trial', plan: 'off', build: '', items: null }; PM.f = null; PM.stat = null; return pmDraw(); }
+  const el = $('#promo'); const q = PM.prev; ['env', 'tier', 'plan', 'build'].forEach(k => { const i = el.querySelector('[data-pmq="' + k + '"]'); if (i) q[k] = i.value; });
+  q.items = 'loading'; pmDraw();
+  const j = await pmApi('preview', { env: q.env, tier: q.tier, plan: q.plan, build: q.build === '' ? 0 : Number(q.build) }).catch(() => null);
+  q.items = j && j.ok ? j.items : 'err'; pmDraw();
+}
+// Gambar: perkecil ke maks 560x840 lalu WebP (< 300 KB bila bisa), kemudian unggah ke bucket dutakasir-promo.
+async function pmImage(file) {
+  if (!file) return;
+  if (!/^image\/(png|jpeg|webp)$/.test(file.type)) { toast(PM_ERR.type); return; }
+  pmRead(); PM.upl = true; pmDraw();
+  try {
+    const bmp = await createImageBitmap(file), s = Math.min(1, 560 / bmp.width, 840 / bmp.height);
+    const c = document.createElement('canvas'); c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    let blob = null;
+    for (const q of [0.9, 0.82, 0.72, 0.6, 0.5]) { blob = await new Promise(r => c.toBlob(r, 'image/webp', q)); if (!blob || blob.type !== 'image/webp' || blob.size < 300 * 1024) break; }
+    if (!blob || blob.type !== 'image/webp') blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.85));
+    if (!blob || blob.size > 1048576) throw new Error('size');
+    const data = await new Promise((ok, no) => { const fr = new FileReader(); fr.onload = () => ok(String(fr.result)); fr.onerror = no; fr.readAsDataURL(blob); });
+    const j = await pmApi('upload', pmLive() ? { type: blob.type, data: data.split(',')[1] } : { type: blob.type, data: data.split(',')[1], preview: data });
+    if (!j || !j.ok) throw new Error(j && j.code);
+    PM.f.img_url = j.url; PM.f.imgInfo = c.width + '×' + c.height + ' · ' + Math.round(blob.size / 1024) + ' KB' + (Math.abs(c.width / c.height - 2 / 3) > 0.04 ? ' · rasio bukan 2:3, sebagian bisa terpotong' : '');
+    toast('Gambar terunggah');
+  } catch (e) { toast(PM_ERR[e && e.message] || 'Gambar gagal diunggah, coba lagi'); }
+  PM.upl = false; pmDraw();
+}
+const pmChips = (key, opts, multi) => opts.map(([v, l]) => `<button type="button" class="pt-chip" data-pm="${multi ? 'tog' : 'set'}" data-k="${key}" data-v="${v}" aria-pressed="${multi ? PM.f[key].includes(v) : PM.f[key] === v}">${l}</button>`).join('');
+function pmPhone(f) {
+  const img = f.img_url ? `<img src="${esc(f.img_url)}" alt="${esc(f.title || f.name || 'Banner promo')}">` : '<div class="pm-noimg">Gambar banner<br>potret 2:3 (560×840)</div>';
+  return `<div class="pm-phone" aria-label="Pratinjau di HP"><div class="pm-scr"><div class="pm-bg"></div><div class="pm-pop"><span class="pm-x" aria-hidden="true">✕</span>${img}${f.label ? `<span class="pm-lbl">${esc(f.label)}</span>` : ''}</div></div><p class="pt-m" style="text-align:center">Saat diketuk: ${esc(pmCtaTxt(f))}</p></div>`;
+}
+function pmForm() {
+  const f = PM.f, deep = f.cta === 'deep', link = deep ? 'dutakasir://' + (f.route || '') : '';
+  const routes = PM_ROUTES.map(([k, l, d]) => `<button type="button" class="pm-rt" data-pm="route" data-v="${k}" aria-pressed="${!f.custom && f.route === k}"><b>${l}</b><span>${d}</span><code>dutakasir://${k}</code></button>`).join('');
+  return `<div class="pm-ed"><form class="pm-form" id="pm-form" onsubmit="return false">
+    <div class="pt-r"><button type="button" class="pt-btn" data-pm="back">‹ Daftar promo</button><h2 style="flex:1">${f.id ? 'Ubah promo' : 'Promo baru'}</h2></div>
+    <div class="pt-c"><h2>1. Isi banner</h2>
+      <label>Nama promo (internal)<input data-pmf="name" maxlength="80" value="${esc(f.name)}" placeholder="Contoh: Promo 12.12 trial"></label>
+      <label>Teks alternatif gambar<input data-pmf="title" maxlength="120" value="${esc(f.title)}" placeholder="Dibacakan pembaca layar"></label>
+      <div class="pm-img"><label class="pt-btn p pm-up">${PM.upl ? 'Mengunggah…' : f.img_url ? 'Ganti gambar' : 'Unggah gambar'}<input type="file" accept="image/png,image/jpeg,image/webp" data-pm="file" ${PM.upl ? 'disabled' : ''}></label>
+        <p class="pt-m">Potret 2:3 (560×840 px). Diperkecil dan diubah ke WebP otomatis. Tulis ajakan (mis. "AKTIFKAN PRO") di dalam gambar.${f.imgInfo ? '<br><b>' + esc(f.imgInfo) + '</b>' : ''}</p></div>
+      <label>Atau tempel link gambar (https)<input data-pmf="img_url" value="${esc(/^https:/.test(f.img_url) ? f.img_url : '')}" placeholder="https://…"></label>
+      <label>Tombol teks di bawah gambar (opsional)<input data-pmf="label" maxlength="30" value="${esc(f.label)}" placeholder="Contoh: Lihat promo"></label>
+    </div>
+    <div class="pt-c"><h2>2. Saat diketuk</h2><div class="pt-tabs">${pmChips('cta', PM_CTA)}</div>
+      ${f.cta === 'url' ? `<label>Link web (https)<input data-pmf="cta_url" value="${esc(f.cta_url)}" placeholder="https://dutaapps.id/…"></label>` : ''}
+      ${deep ? `<p class="pt-m">Pilih layar di aplikasi yang dibuka. Link: <b>${esc(link)}</b> <button type="button" class="pt-chip" data-pm="copy">Salin</button></p><div class="pm-rts">${routes}<button type="button" class="pm-rt" data-pm="custom" aria-pressed="${!!f.custom}"><b>Rute kustom</b><span>Ketik sendiri</span><code>dutakasir://…</code></button></div>
+        ${f.custom ? `<label>Rute kustom<input data-pmf="route" maxlength="30" value="${esc(f.route)}" placeholder="contoh: promo-akhir-tahun" pattern="[a-z-]+"></label><p class="pt-warn">Rute kustom hanya berfungsi bila versi aplikasi sudah mengenalnya. Rute yang belum dikenal membuka Beranda. Huruf kecil dan tanda minus saja.</p>` : ''}` : ''}
+      ${f.cta === 'activate' ? '<p class="pt-m">Membuka panel Paket layanan untuk memasukkan kode aktivasi.</p>' : f.cta === 'shopee' ? '<p class="pt-m">Membuka listing Shopee Duta Kasir yang diatur di aplikasi.</p>' : f.cta === 'none' ? '<p class="pt-m">Banner hanya informasi; ketuk untuk menutup.</p>' : ''}
+    </div>
+    <div class="pt-c"><h2>3. Target</h2>
+      <p class="pt-m">Lingkungan</p><div class="pt-tabs">${pmChips('envs', PM_ENV, 1)}</div>
+      <p class="pt-m">Status pengguna</p><div class="pt-tabs">${pmChips('tiers', PM_TIER, 1)}</div>
+      <p class="pt-m">Paket</p><div class="pt-tabs">${pmChips('plans', PM_PLAN, 1)}</div>
+      <div class="pm-2"><label>Versi APK minimal<input data-pmf="min_build" inputmode="numeric" value="${esc(f.min_build)}" placeholder="kosong = semua"></label><label>Versi APK maksimal<input data-pmf="max_build" inputmode="numeric" value="${esc(f.max_build)}" placeholder="kosong = semua"></label></div>
+    </div>
+    <div class="pt-c"><h2>4. Jadwal dan frekuensi</h2>
+      <div class="pm-2"><label>Mulai<input type="datetime-local" data-pmf="start_at" value="${esc(f.start_at)}"></label><label>Selesai<input type="datetime-local" data-pmf="end_at" value="${esc(f.end_at)}"></label></div>
+      <p class="pt-m">Kosongkan untuk langsung tayang dan tanpa batas. Waktu mengikuti jam perangkat ini.</p>
+      <div class="pt-tabs">${pmChips('freq', PM_FREQ)}</div>
+      <div class="pm-2"><label>Maks tampil per HP<input data-pmf="max_shows" inputmode="numeric" value="${esc(f.max_shows)}" placeholder="kosong = tanpa batas"></label><label>Prioritas<input data-pmf="priority" inputmode="numeric" value="${esc(f.priority)}"></label></div>
+      <p class="pt-m">HP menampilkan maksimal 1 promo per buka app, dipilih dari prioritas tertinggi. Pengingat masa coba selalu didahulukan.</p>
+      <label class="pm-sw"><input type="checkbox" data-pmf="active" ${f.active ? 'checked' : ''}> Aktif</label>
+    </div>
+    <div class="pt-r"><button type="button" class="pt-btn p" data-pm="save" ${PM.busy || PM.upl ? 'disabled' : ''}>${PM.busy ? 'Menyimpan…' : f.id ? 'Simpan perubahan' : 'Buat promo'}</button><button type="button" class="pt-btn" data-pm="back">Batal</button></div>
+  </form><aside class="pm-side">${pmPhone(f)}</aside></div>`;
+}
+function pmCard(p) {
+  const [k, l] = pmState(p), s = p.stats || {};
+  const when = p.start_at || p.end_at ? (p.start_at ? pmDate(p.start_at) : 'sekarang') + ' – ' + (p.end_at ? pmDate(p.end_at) : 'tanpa batas') : 'Tanpa jadwal';
+  return `<div class="pt-c pm-card"><div class="pm-th">${/^https:|^comet/.test(p.img_url) ? `<img src="${esc(p.img_url)}" alt="" loading="lazy">` : ''}</div>
+    <div class="pm-info"><div class="pt-r"><b class="pm-nm">${esc(p.name)}</b><span class="pt-tag pm-${k}">${l}</span>${p.envs.map(e => `<span class="pt-tag">${pmLbl(PM_ENV, e)}</span>`).join('')}</div>
+      <p class="pt-m">${esc(p.tiers.map(t => pmLbl(PM_TIER, t)).join(', '))} · ${esc(pmLbl(PM_FREQ, p.freq))}${p.max_shows ? ' · maks ' + p.max_shows + '×' : ''} · prioritas ${p.priority}</p>
+      <p class="pt-m">${esc(pmCtaTxt(p))}</p><p class="pt-m">${esc(when)}</p>
+      <div class="pm-nums"><span><b>${s.views || 0}</b> tampil</span><span><b>${s.clicks || 0}</b> klik</span><span><b>${s.ctr_pct == null ? '–' : s.ctr_pct + '%'}</b> CTR</span><span><b>${s.devices || 0}</b> HP</span></div>
+      <div class="pt-r"><button class="pt-btn" data-pm="edit" data-v="${esc(p.id)}">Ubah</button><button class="pt-btn" data-pm="stats" data-v="${esc(p.id)}">Statistik</button><button class="pt-btn" data-pm="toggle" data-v="${esc(p.id)}" ${PM.busy ? 'disabled' : ''}>${p.active ? 'Matikan' : 'Aktifkan'}</button><button class="pt-btn" data-pm="dup" data-v="${esc(p.id)}">Duplikat</button><button class="pt-btn d" data-pm="del" data-v="${esc(p.id)}" ${PM.busy ? 'disabled' : ''}>Hapus</button></div></div></div>`;
+}
+function pmStatView() {
+  const st = PM.stat, p = PM.items.find(x => x.id === st.id) || {}, s = p.stats || {};
+  let body = st.loading ? '<p class="pt-m">Memuat statistik…</p>' : st.err ? `<p class="pt-warn">${esc(st.err)}</p>` : '';
+  if (!st.loading && !st.err) {
+    const days = Object.keys(st.days || {}).sort(), mx = Math.max(1, ...days.map(d => st.days[d].view));
+    body = `<div class="pm-nums big"><span><b>${s.views || 0}</b> tampil</span><span><b>${s.clicks || 0}</b> klik</span><span><b>${s.closes || 0}</b> ditutup</span><span><b>${s.ctr_pct == null ? '–' : s.ctr_pct + '%'}</b> CTR</span><span><b>${s.devices || 0}</b> HP unik</span></div>
+      <div class="pt-c"><h2>30 hari terakhir (WIB)</h2>${days.length ? `<div class="pm-bars">${days.map(d => { const r = st.days[d]; return `<div class="pm-bar" title="${d}: ${r.view} tampil, ${r.click} klik"><i style="height:${Math.round(r.view / mx * 100)}%"></i><i class="c" style="height:${Math.round(r.click / mx * 100)}%"></i><span>${d.slice(8)}</span></div>`; }).join('')}</div><p class="pt-m">Batang abu = tampil, hijau = klik.</p>` : '<p class="pt-m">Belum ada data. Data muncul setelah promo tampil di HP.</p>'}</div>
+      <div class="pt-c"><h2>Per status pengguna</h2>${Object.keys(st.tiers || {}).length ? Object.entries(st.tiers).map(([t, r]) => `<p class="pt-m"><b>${esc(pmLbl(PM_TIER, t))}</b>: ${r.view} tampil, ${r.click} klik${r.view ? ' (' + Math.round(r.click / r.view * 1000) / 10 + '%)' : ''}</p>`).join('') : '<p class="pt-m">Belum ada data.</p>'}</div>`;
+  }
+  return `<div class="pt-r"><button class="pt-btn" data-pm="back">‹ Daftar promo</button><h2 style="flex:1">Statistik: ${esc(p.name || '')}</h2></div>${body}`;
+}
+function pmPrevView() {
+  const q = PM.prev, sel = (k, opts) => `<label>${{ env: 'Lingkungan', tier: 'Status', plan: 'Paket' }[k]}<select data-pmq="${k}">${opts.map(([v, l]) => `<option value="${v}" ${q[k] === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>`;
+  const res = q.items === null ? '' : q.items === 'loading' ? '<p class="pt-m">Memeriksa…</p>' : q.items === 'err' ? '<p class="pt-warn">Gagal memeriksa, coba lagi.</p>' : !q.items.length ? '<p class="pt-m">Tidak ada promo untuk HP dengan kondisi ini.</p>' : q.items.map((p, i) => `<div class="pt-row"><b>${i + 1}.</b><span style="flex:1">${esc(p.title || '(tanpa judul)')}</span><span class="pt-tag">${esc(pmLbl(PM_FREQ, p.freq))}</span><span class="pt-m">${esc(pmCtaTxt({ cta: p.cta, cta_url: p.url }))}</span></div>`).join('') + '<p class="pt-m">HP menampilkan yang pertama yang lolos jadwal dan batas tampil di HP itu.</p>';
+  return `<div class="pt-r"><button class="pt-btn" data-pm="back">‹ Daftar promo</button><h2 style="flex:1">Cek promo yang diterima HP</h2></div>
+    <div class="pt-c"><div class="pm-2">${sel('env', PM_ENV)}${sel('tier', PM_TIER)}${sel('plan', PM_PLAN)}<label>Versi APK (versionCode)<input data-pmq="build" inputmode="numeric" value="${esc(q.build)}" placeholder="0"></label></div><div class="pt-r"><button class="pt-btn p" data-pm="prevgo">Cek</button></div></div>${res}`;
+}
+function pmDraw() {
+  const el = $('#promo'); if (!el) return;
+  if (PM.f) { const y = el.scrollTop; el.innerHTML = `<div class="pt">${pmForm()}</div>`; el.scrollTop = y; return; }
+  if (PM.stat) { el.innerHTML = `<div class="pt">${pmStatView()}</div>`; return; }
+  if (PM.prev) { el.innerHTML = `<div class="pt">${pmPrevView()}</div>`; return; }
+  const demo = !pmLive() ? '<p class="pt-warn">Mode demo: perubahan tidak dikirim ke server. Masuk dengan akun tim untuk mengelola promo sungguhan.</p>' : '';
+  const all = PM.items, cnt = k => all.filter(p => k === 'all' || pmState(p)[0] === k).length;
+  const L = all.filter(p => PM.tab === 'all' || pmState(p)[0] === PM.tab);
+  const err = PM.err ? `<p class="pt-warn">${esc(PM.err)} <button class="pt-btn" data-pm="reload">Coba lagi</button></p>` : '';
+  el.innerHTML = `<div class="pt"><div class="pt-r"><div style="flex:1;min-width:220px"><h1>Pop-up Promo</h1><p class="pt-m">Banner yang muncul di Beranda aplikasi Duta Kasir, lengkap dengan deep link ke layar di dalam app.</p></div><button class="pt-btn" data-pm="prev">Cek tampilan HP</button><button class="pt-btn p" data-pm="new">+ Promo baru</button></div>${demo}${err}
+    <div class="pt-tabs">${[['all', 'Semua'], ['on', 'Tayang'], ['soon', 'Terjadwal'], ['done', 'Selesai'], ['off', 'Mati']].map(([k, l]) => `<button class="pt-chip" data-pm="tab" data-v="${k}" aria-pressed="${PM.tab === k}">${l} ${cnt(k)}</button>`).join('')}</div>
+    ${!PM.loaded ? (PM.err ? '' : '<p class="pt-m">Memuat daftar promo…</p>') : L.length ? `<div class="pm-list">${L.map(pmCard).join('')}</div>` : '<p class="pt-m">Belum ada promo di sini.</p>'}</div>`;
+}
+document.addEventListener('click', e => {
+  const c = e.target.closest('[data-pmc]');
+  if (c) { closeSheet(); const a = c.dataset.pmc; if (a === 'save') pmSave(true); else if (a === 'on') pmToggle(c.dataset.v, true); else if (a === 'del') pmDelete(c.dataset.v); return; }
+  const b = e.target.closest('#promo [data-pm]'); if (!b || b.dataset.pm === 'file') return;
+  const a = b.dataset.pm, v = b.dataset.v;
+  if (PM.f && a !== 'back') pmRead();
+  if (a === 'reload') return pmLoad();
+  if (a === 'new') return pmEdit(null);
+  if (a === 'edit' || a === 'dup') return pmEdit(PM.items.find(x => x.id === v), a === 'dup');
+  if (a === 'back') { PM.f = null; PM.stat = null; PM.prev = null; return pmDraw(); }
+  if (a === 'tab') { PM.tab = v; return pmDraw(); }
+  if (a === 'save') return pmSave(false);
+  if (a === 'toggle') return pmToggle(v);
+  if (a === 'del') { const p = PM.items.find(x => x.id === v); return pmConfirm('Hapus promo?', '"' + (p ? p.name : '') + '" dan seluruh statistiknya akan dihapus permanen. Pilih Matikan bila hanya ingin menghentikan tayang.', 'Hapus permanen', 'del', v); }
+  if (a === 'stats') return pmStats(v);
+  if (a === 'prev') return pmPreview(false);
+  if (a === 'prevgo') return pmPreview(true);
+  if (a === 'set') { PM.f[b.dataset.k] = v; if (b.dataset.k === 'cta' && v === 'deep' && !PM.f.route) PM.f.route = 'kasir'; return pmDraw(); }
+  if (a === 'tog') { const k = b.dataset.k, s = new Set(PM.f[k]); s.has(v) ? s.delete(v) : s.add(v); PM.f[k] = [...s]; return pmDraw(); }
+  if (a === 'route') { PM.f.route = v; PM.f.custom = false; return pmDraw(); }
+  if (a === 'custom') { PM.f.custom = true; if (PM_KNOWN.has(PM.f.route)) PM.f.route = ''; return pmDraw(); }
+  if (a === 'copy') { const t = 'dutakasir://' + (PM.f.route || ''); try { navigator.clipboard.writeText(t).then(() => toast('Disalin: ' + t), () => toast(t)); } catch (er) { toast(t); } }
+});
+document.addEventListener('change', e => { const i = e.target.closest('#promo [data-pm="file"]'); if (i && i.files && i.files[0]) pmImage(i.files[0]); });
+document.addEventListener('input', e => { const i = e.target.closest('#promo [data-pmf]'); if (!i || !PM.f) return; const k = i.dataset.pmf; if (k === 'label' || k === 'img_url' || k === 'route') { pmRead(); if (k === 'img_url') PM.f.imgInfo = ''; const s = $('#promo .pm-side'); if (s) s.innerHTML = pmPhone(PM.f); } });
 </script>
 </body>
 </html>
