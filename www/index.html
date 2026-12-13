@@ -1081,6 +1081,25 @@ body:has(#promo.show) .rsz{display:none!important}
 .pm-bar{position:relative;flex:1 0 14px;height:100%;display:flex;align-items:flex-end;gap:1px}
 .pm-bar i{flex:1;background:#C3C8C0;border-radius:3px 3px 0 0;min-height:1px}.pm-bar i.c{background:#1F8A4C}
 .pm-bar span{position:absolute;bottom:-17px;left:0;right:0;text-align:center;font-size:10px;color:var(--mu)}
+#dk{position:fixed;inset:0 0 calc(80px + env(safe-area-inset-bottom)) 0;z-index:5;background:var(--bg);display:none;overflow-y:auto;color:#151515}
+#dk.show{display:block}
+body:has(#dk.show) .rsz{display:none!important}
+.app.desk #dk{inset:0 0 0 84px}
+@media (min-width:1100px){.app.desk #dk{inset:8px 8px 8px 64px;border-radius:22px}}
+.dk-tw{overflow-x:auto}
+.dk-tb{width:100%;border-collapse:collapse;font-size:13.5px}.dk-tb th{text-align:left;font-size:11.5px;color:var(--mu);font-weight:800;padding:8px 10px;border-bottom:1px solid var(--ln);white-space:nowrap}.dk-tb td{padding:10px;border-bottom:1px solid var(--ln);vertical-align:middle}.dk-tb tr:last-child td{border-bottom:0}
+.dk-s{color:var(--mu);font-weight:500}
+.dk-bd{display:inline-block;background:#B7F23C;color:#0F5A35;font-weight:800;font-size:11.5px;border-radius:999px;padding:3px 9px}
+.dk-pv{background:var(--bg);border-radius:12px;padding:11px 13px;font-size:15px}
+.dk-bl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:12px}
+.dk-bn{flex-direction:row;align-items:flex-start;flex-wrap:wrap}
+.dk-bi{flex:none;width:150px;aspect-ratio:3/1;border-radius:10px;background:#F2F3F0;overflow:hidden;display:grid;place-items:center;font-size:11.5px;color:var(--mu)}.dk-bi img{width:100%;height:100%;object-fit:cover;display:block}
+.dk-ad{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--ln);border-radius:14px;padding:8px;width:300px;max-width:100%;margin:0 auto}
+.dk-ad img{width:84px;aspect-ratio:3/1;object-fit:cover;border-radius:8px;flex:none}.dk-ad span{flex:1;min-width:0;display:flex;flex-direction:column;font-size:13px}.dk-ad em{font-style:normal;font-size:10px;color:var(--mu)}.dk-ad small{color:var(--mu);font-size:11.5px}.dk-ad i{font-style:normal;font-weight:800;font-size:12px;background:#111;color:#fff;border-radius:999px;padding:6px 11px}
+.dk-ks{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.dk-k{gap:2px}.dk-k b{font-size:26px;font-family:'Fraunces',Georgia,serif}
+.dk-lg{display:inline-block;width:10px;height:10px;border-radius:3px;background:#C3C8C0;vertical-align:-1px}.dk-lg.c{background:#1F8A4C}
+.dk-id{display:inline!important;padding:2px 6px!important}
 </style>
 </head>
 <body>
@@ -1094,6 +1113,7 @@ body:has(#promo.show) .rsz{display:none!important}
     <button class="rb" data-nav="kon" title="Konten" aria-label="Konten"><svg class="i" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><span>Konten</span></button>
     <button class="rb" data-nav="toko" title="Portal Branch" aria-label="Portal Branch"><svg class="i" viewBox="0 0 24 24"><path d="M4 9l1-5h14l1 5M4 9v11h16V9M4 9h16M9 20v-6h6v6"/></svg><span>Branch</span></button>
     <button class="rb" data-nav="promo" title="Pop-up Promo Duta Kasir" aria-label="Pop-up Promo"><svg class="i" viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a3 3 0 0 1 0 6M18 6a7 7 0 0 1 0 12"/></svg><span>Promo</span></button>
+    <button class="rb" data-nav="dk" title="Duta Kasir: harga paket, banner, statistik" aria-label="Duta Kasir: harga paket, banner, statistik"><svg class="i" viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span>Paket</span></button>
     <button class="rb" data-nav="mon" title="Monitor" aria-label="Monitor"><svg class="i" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span>Monitor</span></button>
     <button class="rb" data-act="soon" data-what="Pengaturan" title="Pengaturan" aria-label="Pengaturan"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><span>Pengaturan</span></button>
     <div class="sp"></div>
@@ -1118,6 +1138,7 @@ body:has(#promo.show) .rsz{display:none!important}
   <section id="qa" aria-label="Audit QA"></section>
   <section id="toko" aria-label="Portal Branch"></section>
   <section id="promo" aria-label="Pop-up Promo Duta Kasir"></section>
+  <section id="dk" aria-label="Duta Kasir: harga paket, banner, statistik"></section>
   <section id="mon" class="term" aria-label="Monitor"></section>
   <div id="selbar" role="region" aria-label="Aksi tiket terpilih"></div>
   <div class="ovl" id="ovl"><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t"></div></div>
@@ -2316,7 +2337,7 @@ document.addEventListener('pointerdown', e => {
 document.addEventListener('contextmenu', e => { if (SELM && e.target.closest('.kc,.card,.trow')) e.preventDefault(); });
 
 function openMenu() {
-  $('#sheet').innerHTML = `<h3 id="sh-t">Pengaturan</h3><p>Masuk sebagai <b>${esc((CFG && CFG.email) || '')}</b>${CFG && CFG.agent ? ' · ' + esc(CFG.agent) : ''}.</p><button class="btn pri" data-nav="toko">Portal Branch (pintu masuk dan bot)</button><button class="btn sec" data-nav="promo">Pop-up promo Duta Kasir</button><button class="btn sec" data-nav="mon">Monitor AI dan n8n</button><button class="btn sec" data-act="bell">Cek pembaruan aplikasi</button><button class="btn sec" data-act="logout" style="color:#B42318">Keluar</button><button class="btn sec" data-act="upd-close">Tutup</button>`;
+  $('#sheet').innerHTML = `<h3 id="sh-t">Pengaturan</h3><p>Masuk sebagai <b>${esc((CFG && CFG.email) || '')}</b>${CFG && CFG.agent ? ' · ' + esc(CFG.agent) : ''}.</p><button class="btn pri" data-nav="toko">Portal Branch (pintu masuk dan bot)</button><button class="btn sec" data-nav="promo">Pop-up promo Duta Kasir</button><button class="btn sec" data-nav="dk">Duta Kasir: harga paket, banner, statistik</button><button class="btn sec" data-nav="mon">Monitor AI dan n8n</button><button class="btn sec" data-act="bell">Cek pembaruan aplikasi</button><button class="btn sec" data-act="logout" style="color:#B42318">Keluar</button><button class="btn sec" data-act="upd-close">Tutup</button>`;
   $('#ovl').classList.add('show');
 }
 function renderListKeep() {
@@ -2335,14 +2356,15 @@ function render() {
   $('#mon').classList.toggle('show', view === 'mon');
   $('#toko').classList.toggle('show', view === 'toko');
   $('#promo').classList.toggle('show', view === 'promo');
+  $('#dk').classList.toggle('show', view === 'dk');
   const w = !full && window.matchMedia('(min-width:768px)').matches;
   $('#app').classList.toggle('wide', w);
   $('#app').classList.toggle('lgm', full);
   $('#app').classList.toggle('desk', w && window.matchMedia('(min-width:1100px)').matches);
-  $('#app').classList.toggle('gm', w && window.matchMedia('(min-width:1100px)').matches && (view === 'dash' || view === 'pros' || view === 'kon' || view === 'qa' || view === 'mon' || view === 'toko' || view === 'promo' || !detailVisible()));
+  $('#app').classList.toggle('gm', w && window.matchMedia('(min-width:1100px)').matches && (view === 'dash' || view === 'pros' || view === 'kon' || view === 'qa' || view === 'mon' || view === 'toko' || view === 'promo' || view === 'dk' || !detailVisible()));
   $('#nav').style.display = (full || (!w && view === 'detail')) ? 'none' : 'flex';
   document.querySelectorAll('#nav button,#rail [data-nav]').forEach(b => b.removeAttribute('aria-current'));
-  if (!full) document.querySelectorAll(`#nav [data-nav="${['dash', 'pros', 'kon', 'qa', 'mon', 'toko', 'promo'].includes(view) ? view : 'list'}"],#rail [data-nav="${['dash', 'pros', 'kon', 'qa', 'mon', 'toko', 'promo'].includes(view) ? view : 'list'}"]`).forEach(b => b.setAttribute('aria-current', 'page'));
+  if (!full) document.querySelectorAll(`#nav [data-nav="${['dash', 'pros', 'kon', 'qa', 'mon', 'toko', 'promo', 'dk'].includes(view) ? view : 'list'}"],#rail [data-nav="${['dash', 'pros', 'kon', 'qa', 'mon', 'toko', 'promo', 'dk'].includes(view) ? view : 'list'}"]`).forEach(b => b.setAttribute('aria-current', 'page'));
   document.querySelectorAll('#nav [data-nav="list"],#rail [data-nav="list"]').forEach(b => b.classList.toggle('wt', !full && anyWait()));
   $('#rail-ava').textContent = initials(); refreshBell();
   $('#app').classList.toggle('dt', !full && !w && view === 'detail');
@@ -2357,6 +2379,7 @@ function render() {
   if (view === 'mon') return monDraw();
   if (view === 'toko') return ptDraw();
   if (view === 'promo') return pmDraw();
+  if (view === 'dk') return dkDraw();
   if (w) { renderListKeep(); if (view === 'dash') renderDash(); else if (!gridMode()) renderDetail(); return; }
   if (view === 'list') renderList(); else if (view === 'dash') renderDash(); else renderDetail();
 }
@@ -2806,7 +2829,7 @@ document.addEventListener('click', e => {
   if (b.dataset.ch) { CH = b.dataset.ch; src = 'all'; SRC_OPEN = false; return isWide() ? renderListKeep() : render(); }
   if (b.dataset.src) { LATE = false; src = b.dataset.src; SRC_OPEN = false; return isWide() ? renderListKeep() : render(); }
   if (b.dataset.per) { per = b.dataset.per; return isWide() ? renderDash() : render(); }
-  if (b.dataset.nav) { if (b.dataset.nav === 'qa') { view = 'qa'; return render(); } if (b.dataset.nav === 'mon') { closeSheet(); view = 'mon'; return render(); } if (b.dataset.nav === 'promo') { closeSheet(); view = 'promo'; PM.f = null; PM.stat = null; PM.prev = null; render(); return pmLoad(); } if (b.dataset.nav === 'toko') { closeSheet(); view = 'toko'; PT.sel = null; render(); return ptLoad(); } if (b.dataset.nav === 'pros') { view = 'pros'; render(); return prDo('list'); } if (b.dataset.nav === 'kon') { view = 'kon'; render(); return koDo('list'); } if (isDesk() && b.dataset.nav !== 'dash') current = null; return go(b.dataset.nav === 'dash' ? 'dash' : 'list'); }
+  if (b.dataset.nav) { if (b.dataset.nav === 'qa') { view = 'qa'; return render(); } if (b.dataset.nav === 'mon') { closeSheet(); view = 'mon'; return render(); } if (b.dataset.nav === 'dk') { closeSheet(); view = 'dk'; render(); return dkOpen(); } if (b.dataset.nav === 'promo') { closeSheet(); view = 'promo'; PM.f = null; PM.stat = null; PM.prev = null; render(); return pmLoad(); } if (b.dataset.nav === 'toko') { closeSheet(); view = 'toko'; PT.sel = null; render(); return ptLoad(); } if (b.dataset.nav === 'pros') { view = 'pros'; render(); return prDo('list'); } if (b.dataset.nav === 'kon') { view = 'kon'; render(); return koDo('list'); } if (isDesk() && b.dataset.nav !== 'dash') current = null; return go(b.dataset.nav === 'dash' ? 'dash' : 'list'); }
   const a = b.dataset.act;
   if (a === 'g-in') gIn(); else if (a === 'sim-new') simNew(); else if (a === 'sim-again') simAgain(); else if (a === 'solve') solve();
   else if (a === 'send') reply($('#reply').value);
@@ -2859,7 +2882,7 @@ setTimeout(bgStart, 1500);
 // Tombol Back Android (Capacitor): kembali ke daftar dulu, baru keluar app.
 (function () {
   const A = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App; if (!A) return;
-  A.addListener('backButton', () => { if ($('#ovl').classList.contains('show')) return closeSheet(); if (SELM && view === 'list') { SELM = false; return selRedraw(); } if (view === 'pros' && (PR.sel || PR.panel) && !isWide()) { PR.sel = null; PR.panel = false; prDraw(); } else if (view === 'dash' || view === 'pros' || view === 'kon' || view === 'qa' || view === 'mon' || view === 'toko' || (view === 'detail' && !isWide())) go('list'); else if (view === 'promo') { if (PM.f || PM.stat || PM.prev) { PM.f = null; PM.stat = null; PM.prev = null; pmDraw(); } else go('list'); } else if (A.exitApp) A.exitApp(); });
+  A.addListener('backButton', () => { if ($('#ovl').classList.contains('show')) return closeSheet(); if (SELM && view === 'list') { SELM = false; return selRedraw(); } if (view === 'pros' && (PR.sel || PR.panel) && !isWide()) { PR.sel = null; PR.panel = false; prDraw(); } else if (view === 'dash' || view === 'pros' || view === 'kon' || view === 'qa' || view === 'mon' || view === 'toko' || (view === 'detail' && !isWide())) go('list'); else if (view === 'dk') { if (DK.f) { DK.f = null; dkDraw(); } else go('list'); } else if (view === 'promo') { if (PM.f || PM.stat || PM.prev) { PM.f = null; PM.stat = null; PM.prev = null; pmDraw(); } else go('list'); } else if (A.exitApp) A.exitApp(); });
 })();
 if (MODE === 'demo') { S = load() || seed(); view = 'list'; render(); }
 else if (MODE === 'live') bootLive();
@@ -3762,6 +3785,243 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('change', e => { const i = e.target.closest('#promo [data-pm="file"]'); if (i && i.files && i.files[0]) pmImage(i.files[0]); });
 document.addEventListener('input', e => { const i = e.target.closest('#promo [data-pmf]'); if (!i || !PM.f) return; const k = i.dataset.pmf; if (k === 'label' || k === 'img_url' || k === 'route') { pmRead(); if (k === 'img_url') PM.f.imgInfo = ''; const s = $('#promo .pm-side'); if (s) s.innerHTML = pmPhone(PM.f); } });
+</script>
+<script>
+// ===== Duta Kasir: harga paket dan promo, banner iklan internal, statistik pengguna =====
+// Server: Edge Function dutakasir-admin. Akses memakai kunci agent dari login Comet (CFG.key), tidak ditulis di sini.
+const DK_API = SB_URL + '/functions/v1/dutakasir-admin';
+const DK_PLAN = [['bulan', 'Bulanan'], ['tahun', 'Tahunan'], ['lisensi', 'Lisensi penuh']];
+const DK_APP_PLAN = { free: 'Gratis', trial: 'Pro gratis', ext: 'Pro gratis (perpanjangan)', bulan: 'Bulanan', tahun: 'Tahunan', lisensi: 'Lisensi penuh', pro: 'Pro' };
+const DK_CTA = [['pro', 'Buka paket Pro'], ['wa', 'Chat WhatsApp'], ['guide', 'Buka Panduan'], ['url', 'Link web'], ['none', 'Tidak ada']];
+const DK_TIER = [['free', 'Gratis'], ['trial', 'Pro gratis']];
+const DK_ERR = { key: 'Kunci akses tidak dikenali. Masuk ulang ke Comet.', normal: 'Harga normal minimal Rp1.000.', promo: 'Harga promo harus lebih kecil dari harga normal.', date: 'Tanggal selesai harus setelah tanggal mulai.', title: 'Isi judul banner.', img: 'Link gambar harus diawali https://', cta_url: 'Link web harus diawali https://', tiers: 'Pilih minimal satu jenis pengguna.', type: 'Gambar harus PNG, JPG, atau WebP.', size: 'Gambar terlalu besar.', upload: 'Gambar gagal diunggah, coba lagi.' };
+const DK = { env: 'staging', tab: 'harga', P: null, B: null, S: null, err: '', busy: false, f: null, upl: false };
+const dkRp = n => 'Rp' + Number(n || 0).toLocaleString('id-ID');
+const dkLbl = (L, v) => (L.find(x => x[0] === v) || [v, v])[1];
+const dkTime = s => s ? new Date(s).toLocaleString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
+const dkAgo = s => { const m = Math.max(0, Math.round((Date.now() - Date.parse(s)) / 6e4)); return m < 1 ? 'baru saja' : m < 60 ? m + ' menit lalu' : m < 1440 ? Math.round(m / 60) + ' jam lalu' : Math.round(m / 1440) + ' hari lalu'; };
+const dkPct = (a, b) => b ? (Math.round(a / b * 1000) / 10).toLocaleString('id-ID') + '%' : '–';
+
+async function dkApi(action, body) {
+  if (!pmLive()) return dkDemo(action, body || {});
+  try {
+    const r = await fetch(DK_API, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SB_ANON, Authorization: 'Bearer ' + SB_ANON }, body: JSON.stringify(Object.assign({ key: CFG.key, env: DK.env, action }, body || {})) });
+    return (await r.json()) || { ok: false, code: 'http' };
+  } catch (e) { return { ok: false, code: 'http' }; }
+}
+// Mode demo: contoh data, tidak menyentuh server.
+function dkDemo(action) {
+  const n = Date.now(), iso = t => new Date(t).toISOString();
+  if (action === 'prices') return { ok: true, rows: [{ plan: 'bulan', normal: 19000, promo: 13000, badge: 'Hemat 30%', start_at: iso(n - 864e5), end_at: iso(n + 5 * 864e5), countdown: true }, { plan: 'tahun', normal: 190000, promo: null, badge: null, start_at: null, end_at: null, countdown: true }, { plan: 'lisensi', normal: 299000, promo: null, badge: null, start_at: null, end_at: null, countdown: true }], log: [{ plan: 'bulan', field: 'Harga promo', old_val: '-', new_val: '13000', by_name: 'Demo', at: iso(n - 36e5) }] };
+  if (action === 'banners') return { ok: true, rows: [{ id: 'demo', title: 'Promo Akhir Tahun', body: 'Pro hemat 30% sampai 31 Des', btn: 'Lihat', cta: 'pro', tiers: ['free'], img_url: '', active: true, views: 1240, clicks: 86, start_at: null, end_at: null, priority: 0 }] };
+  if (action === 'stats') return { ok: true, registered: 120, active7: 64, trial_now: 30, trial_total: 90, ack: 80, bulan: 7, tahun: 2, lisensi: 3, paid_dev: 12, trial_paid: 10, trial_paid_plan: { bulan: 6, tahun: 2, lisensi: 2 }, daily: Array.from({ length: 30 }, (_, i) => ({ d: iso(n - (29 - i) * 864e5).slice(0, 10), reg: (i * 7) % 6, paid: i % 5 === 0 ? 1 : 0 })), recent: [{ ref: 'a3f91be20c21', plan: 'bulan', v: '0.2.83', last: iso(n - 3e5), first: iso(n - 11 * 864e5) }] };
+  return { ok: true };
+}
+async function dkLoad(what) {
+  const k = what || DK.tab, act = k === 'harga' ? 'prices' : k === 'banner' ? 'banners' : 'stats', env = DK.env;
+  DK.err = ''; dkDraw();
+  const j = await dkApi(act);
+  if (env !== DK.env) return;
+  if (!j || !j.ok) DK.err = DK_ERR[j && j.code] || 'Data gagal dimuat. Periksa internet, lalu coba lagi.';
+  else if (k === 'harga') DK.P = j; else if (k === 'banner') DK.B = j; else DK.S = j;
+  dkDraw();
+}
+function dkPromoState(r) {
+  if (!r.promo) return ['done', 'Harga normal'];
+  const n = Date.now();
+  if (r.end_at && Date.parse(r.end_at) <= n) return ['done', 'Promo selesai'];
+  if (r.start_at && Date.parse(r.start_at) > n) return ['soon', 'Terjadwal ' + dkTime(r.start_at)];
+  return ['on', 'Promo aktif' + (r.end_at ? ' sampai ' + dkTime(r.end_at) : '')];
+}
+function dkBanState(b) {
+  const n = Date.now();
+  if (!b.active) return ['off', 'Mati'];
+  if (b.end_at && Date.parse(b.end_at) <= n) return ['done', 'Selesai'];
+  if (b.start_at && Date.parse(b.start_at) > n) return ['soon', 'Terjadwal'];
+  return ['on', 'Tayang'];
+}
+function dkHead() {
+  const sub = { harga: 'Harga dan promo paket Duta Kasir. Aplikasi menyimpan harga terakhir supaya tetap tampil saat HP offline.', banner: 'Banner iklan internal untuk pengguna Gratis (atau Pro gratis). Diunduh saat HP online, tetap tampil saat offline.', stats: 'Dari sinyal HP saat online: ID perangkat, paket, versi, dan waktu terakhir online. Tanpa data penjualan.' }[DK.tab];
+  const demo = !pmLive() ? '<p class="pt-warn">Mode demo: data contoh, perubahan tidak dikirim ke server.</p>' : '';
+  const prod = DK.env === 'production' ? '<p class="pt-warn">Kamu sedang melihat Produksi. Perubahan di sini sampai ke HP pelanggan.</p>' : '';
+  return `<div class="pt-r"><div style="flex:1;min-width:220px"><h1>Duta Kasir</h1><p class="pt-m">${sub}</p></div>
+    <div class="pt-tabs" role="group" aria-label="Lingkungan">${[['staging', 'Staging'], ['production', 'Produksi']].map(([k, l]) => `<button class="pt-chip" data-dk="env" data-v="${k}" aria-pressed="${DK.env === k}">${l}</button>`).join('')}</div></div>
+    <div class="pt-tabs" role="group" aria-label="Menu Duta Kasir">${[['harga', 'Harga paket'], ['banner', 'Banner'], ['stats', 'Statistik']].map(([k, l]) => `<button class="pt-chip" data-dk="tab" data-v="${k}" aria-pressed="${DK.tab === k}">${l}</button>`).join('')}</div>${demo}${prod}
+    ${DK.err ? `<p class="pt-warn">${esc(DK.err)} <button class="pt-btn" data-dk="reload">Coba lagi</button></p>` : ''}`;
+}
+// ----- Harga paket -----
+function dkPriceView() {
+  const P = DK.P; if (!P) return DK.err ? '' : '<p class="pt-m">Memuat harga…</p>';
+  const rows = (P.rows || []).map(r => { const s = dkPromoState(r); return `<tr><td><b>${dkLbl(DK_PLAN, r.plan)}</b></td><td>${r.promo && s[0] !== 'done' ? `<s class="dk-s">${dkRp(r.normal)}</s> <b>${dkRp(r.promo)}</b>` : `<b>${dkRp(r.normal)}</b>`}${r.promo && s[0] === 'done' ? `<br><span class="pt-m">promo lama ${dkRp(r.promo)}</span>` : ''}</td><td>${r.badge && r.promo ? `<span class="dk-bd">${esc(r.badge)}</span>` : '–'}</td><td><span class="pt-tag pm-${s[0]}">${esc(s[1])}</span>${r.promo && r.countdown && r.end_at && s[0] !== 'done' ? '<br><span class="pt-m">hitung mundur tampil</span>' : ''}</td><td><button class="pt-btn" data-dk="pedit" data-v="${r.plan}">Ubah</button></td></tr>`; }).join('');
+  const log = (P.log || []).slice(0, 30).map(l => `<tr><td>${dkTime(l.at)}</td><td>${esc(l.by_name || '')}</td><td>${dkLbl(DK_PLAN, l.plan)} · ${esc(l.field)}</td><td>${esc(dkLogVal(l.field, l.old_val))} → ${esc(dkLogVal(l.field, l.new_val))}</td></tr>`).join('');
+  return `<div class="pt-c"><div class="dk-tw"><table class="dk-tb"><tr><th>Paket</th><th>Harga di aplikasi</th><th>Badge</th><th>Status</th><th></th></tr>${rows}</table></div>
+    <p class="pt-m">Diskon 20% pembelian pertama tidak ditumpuk dengan promo: yang dipakai yang paling hemat. Harga yang ditagih selalu dihitung server saat QRIS dibuat. HP yang offline memakai harga terakhir yang tersimpan.</p></div>
+    <div class="pt-c"><h2>Riwayat perubahan harga</h2>${log ? `<div class="dk-tw"><table class="dk-tb"><tr><th>Waktu</th><th>Oleh</th><th>Yang diubah</th><th>Dari → ke</th></tr>${log}</table></div>` : '<p class="pt-m">Belum ada perubahan.</p>'}</div>`;
+}
+function dkLogVal(f, v) { if (v === null || v === undefined || v === '' || v === '-') return '-'; if (/Harga/.test(f) && /^\d+$/.test(v)) return dkRp(v); if (/Mulai|Selesai/.test(f) && !isNaN(Date.parse(v))) return dkTime(v); if (v === 'true') return 'Ya'; if (v === 'false') return 'Tidak'; return v; }
+function dkPriceForm() {
+  const f = DK.f, pv = Number(f.promo) > 0 && Number(f.promo) < Number(f.normal);
+  return `<form class="pt-c" onsubmit="return false"><div class="pt-r"><button type="button" class="pt-btn" data-dk="back">‹ Harga paket</button><h2 style="flex:1">Ubah: ${dkLbl(DK_PLAN, f.plan)}</h2></div>
+    <div class="pm-2"><label>Harga normal (Rp)<input data-dkf="normal" inputmode="numeric" value="${esc(f.normal)}"></label><label>Harga promo, dicoret di aplikasi (Rp)<input data-dkf="promo" inputmode="numeric" value="${esc(f.promo)}" placeholder="Kosongkan bila tanpa promo"></label></div>
+    <label>Badge promo<input data-dkf="badge" maxlength="40" value="${esc(f.badge)}" placeholder="Contoh: Hemat 30%"></label>
+    <div class="pm-2"><label>Mulai<input type="datetime-local" data-dkf="start_at" value="${esc(f.start_at)}"></label><label>Selesai<input type="datetime-local" data-dkf="end_at" value="${esc(f.end_at)}"></label></div>
+    <label class="pm-sw"><input type="checkbox" data-dkf="countdown" ${f.countdown ? 'checked' : ''}> Tampilkan hitung mundur "Promo berakhir … lagi" di aplikasi</label>
+    <div class="dk-pv"><span class="pt-m">Tampil di aplikasi:</span> ${pv ? `<s class="dk-s">${dkRp(f.normal)}</s> <b>${dkRp(f.promo)}</b> ${f.badge ? `<span class="dk-bd">${esc(f.badge)}</span>` : ''}` : `<b>${dkRp(f.normal)}</b>`}</div>
+    <p class="pt-m">Tanpa tanggal mulai, promo langsung berlaku. Tanpa tanggal selesai, promo berlaku sampai kamu hapus.</p>
+    <div class="pt-r pt-save"><button type="button" class="pt-btn p" data-dk="psave" ${DK.busy ? 'disabled' : ''}>${DK.busy ? 'Menyimpan…' : 'Simpan harga'}</button>${f.hadPromo ? '<button type="button" class="pt-btn d" data-dk="pclear">Hapus promo</button>' : ''}<button type="button" class="pt-btn" data-dk="back">Batal</button></div></form>`;
+}
+function dkPriceEdit(plan) {
+  const r = (DK.P && DK.P.rows || []).find(x => x.plan === plan); if (!r) return;
+  DK.f = { kind: 'price', plan, normal: String(r.normal || ''), promo: r.promo ? String(r.promo) : '', badge: r.badge || '', start_at: pmLocal(r.start_at), end_at: pmLocal(r.end_at), countdown: r.countdown !== false, hadPromo: !!r.promo };
+  dkDraw();
+}
+async function dkPriceSave(sure, clear) {
+  dkRead(); const f = DK.f;
+  if (clear) { f.promo = ''; f.badge = ''; f.start_at = ''; f.end_at = ''; }
+  const num = v => String(v || '').replace(/[^\d]/g, ''), b = { plan: f.plan, normal: Number(num(f.normal)), promo: num(f.promo) ? Number(num(f.promo)) : null, badge: f.badge.trim(), start_at: f.start_at ? new Date(f.start_at).toISOString() : null, end_at: f.end_at ? new Date(f.end_at).toISOString() : null, countdown: !!f.countdown };
+  if (!b.normal || b.normal < 1000) return toast(DK_ERR.normal);
+  if (b.promo !== null && b.promo >= b.normal) return toast(DK_ERR.promo);
+  if (b.start_at && b.end_at && b.end_at <= b.start_at) return toast(DK_ERR.date);
+  if (!sure && DK.env === 'production') { DK.pend = () => dkPriceSave(true, clear); return dkConfirm('Ubah harga produksi?', 'Harga ' + dkLbl(DK_PLAN, f.plan) + ' baru akan dipakai saat pelanggan membayar, dan tampil di HP pelanggan saat HP online.', 'Ya, simpan'); }
+  if (DK.busy) return; DK.busy = true; dkDraw();
+  const j = await dkApi('price_save', b); DK.busy = false;
+  if (!j || !j.ok) { toast(DK_ERR[j && j.code] || 'Gagal disimpan, coba lagi'); return dkDraw(); }
+  toast(clear ? 'Promo dihapus' : 'Harga disimpan'); DK.f = null; dkLoad('harga');
+}
+function dkConfirm(t, msg, yes) {
+  $('#sheet').innerHTML = `<h3 id="sh-t">${esc(t)}</h3><p>${esc(msg)}</p><button class="btn pri" data-dkc="1">${esc(yes)}</button><button class="btn sec" data-act="upd-close">Batal</button>`;
+  $('#ovl').classList.add('show');
+}
+// ----- Banner -----
+function dkBanCard(b) {
+  const s = dkBanState(b), sch = b.start_at || b.end_at ? (b.start_at ? dkTime(b.start_at) : 'sekarang') + ' sampai ' + (b.end_at ? dkTime(b.end_at) : 'seterusnya') : 'Tanpa batas waktu';
+  return `<div class="pt-c dk-bn"><div class="dk-bi">${b.img_url ? `<img src="${esc(b.img_url)}" alt="">` : '<span>Tanpa gambar</span>'}</div>
+    <div class="pm-info"><div class="pt-r"><b class="pm-nm" style="flex:1">${esc(b.title)}</b><span class="pt-tag pm-${s[0]}">${s[1]}</span></div>${b.body ? `<span class="pt-m">${esc(b.body)}</span>` : ''}
+    <span class="pt-m">Saat diklik: ${dkLbl(DK_CTA, b.cta)}${b.cta === 'url' && b.cta_url ? ' (' + esc(b.cta_url) + ')' : ''} · Untuk: ${(b.tiers || ['free']).map(t => dkLbl(DK_TIER, t)).join(', ')} · ${esc(sch)}</span>
+    <div class="pm-nums"><span><b>${Number(b.views || 0).toLocaleString('id-ID')}</b> tayang</span><span><b>${Number(b.clicks || 0).toLocaleString('id-ID')}</b> klik</span><span><b>${dkPct(b.clicks || 0, b.views || 0)}</b> klik per tayang</span></div>
+    <div class="pt-r"><button class="pt-btn" data-dk="bedit" data-v="${b.id}">Ubah</button><button class="pt-btn" data-dk="btog" data-v="${b.id}">${b.active ? 'Matikan' : 'Aktifkan'}</button><button class="pt-btn d" data-dk="bdel" data-v="${b.id}">Hapus</button></div></div></div>`;
+}
+function dkBanView() {
+  const B = DK.B; if (!B) return DK.err ? '' : '<p class="pt-m">Memuat banner…</p>';
+  const L = B.rows || [];
+  return `<div class="pt-r"><button class="pt-btn p" data-dk="bnew">+ Banner baru</button><span class="pt-m" style="flex:1">Aplikasi memakai maksimal 5 banner yang tayang, bergantian, urut prioritas. Tayang dan klik dari HP offline dikirim saat HP online lagi.</span></div>
+    ${L.length ? `<div class="dk-bl">${L.map(dkBanCard).join('')}</div>` : '<p class="pt-m">Belum ada banner. Tanpa banner, pengguna Gratis melihat iklan Pro bawaan.</p>'}`;
+}
+function dkBanBlank() { return { kind: 'banner', id: '', title: '', body: '', btn: 'Lihat', img_url: '', cta: 'pro', cta_url: '', tiers: ['free'], priority: 0, start_at: '', end_at: '', active: true }; }
+function dkBanEdit(b) {
+  const f = Object.assign(dkBanBlank(), b || {}); f.kind = 'banner';
+  f.start_at = pmLocal(f.start_at); f.end_at = pmLocal(f.end_at); ['body', 'btn', 'img_url', 'cta_url'].forEach(k => { f[k] = f[k] || ''; });
+  DK.f = f; dkDraw(); const el = $('#dk'); if (el) el.scrollTop = 0;
+}
+function dkBanForm() {
+  const f = DK.f, ch = (k, L, multi) => L.map(([v, l]) => `<button type="button" class="pt-chip" data-dk="${multi ? 'ftog' : 'fset'}" data-k="${k}" data-v="${v}" aria-pressed="${multi ? f[k].includes(v) : f[k] === v}">${l}</button>`).join('');
+  return `<div class="pm-ed"><form class="pm-form" onsubmit="return false"><div class="pt-r"><button type="button" class="pt-btn" data-dk="back">‹ Banner</button><h2 style="flex:1">${f.id ? 'Ubah banner' : 'Banner baru'}</h2></div>
+    <div class="pt-c"><h2>1. Isi banner</h2>
+      <div class="pm-img"><label class="pt-btn p pm-up">${DK.upl ? 'Mengunggah…' : f.img_url ? 'Ganti gambar' : 'Unggah gambar (opsional)'}<input type="file" accept="image/png,image/jpeg,image/webp" data-dk="file" ${DK.upl ? 'disabled' : ''}></label>
+      <p class="pt-m">Rasio 3:1 (900×300 px). Diperkecil otomatis supaya ringan disimpan di HP.${f.img_url ? ' <button type="button" class="pt-chip" data-dk="noimg">Tanpa gambar</button>' : ''}</p></div>
+      <label>Judul<input data-dkf="title" maxlength="60" value="${esc(f.title)}" placeholder="Contoh: Promo Akhir Tahun"></label>
+      <label>Teks<input data-dkf="body" maxlength="140" value="${esc(f.body)}" placeholder="Contoh: Pro hemat 30% sampai 31 Des"></label>
+      <label>Tulisan tombol<input data-dkf="btn" maxlength="20" value="${esc(f.btn)}" placeholder="Lihat"></label></div>
+    <div class="pt-c"><h2>2. Saat diklik</h2><div class="pt-tabs">${ch('cta', DK_CTA)}</div>${f.cta === 'url' ? `<label>Link web (https)<input data-dkf="cta_url" value="${esc(f.cta_url)}" placeholder="https://dutaapps.id/…"></label><p class="pt-m">Link web butuh internet. Saat HP offline, aplikasi memberi tahu pengguna.</p>` : ''}</div>
+    <div class="pt-c"><h2>3. Untuk siapa dan kapan</h2><div class="pt-tabs">${ch('tiers', DK_TIER, 1)}</div>
+      <div class="pm-2"><label>Mulai<input type="datetime-local" data-dkf="start_at" value="${esc(f.start_at)}"></label><label>Selesai<input type="datetime-local" data-dkf="end_at" value="${esc(f.end_at)}"></label></div>
+      <label>Prioritas (angka besar tampil dulu)<input data-dkf="priority" inputmode="numeric" value="${esc(String(f.priority))}"></label>
+      <label class="pm-sw"><input type="checkbox" data-dkf="active" ${f.active ? 'checked' : ''}> Aktif</label></div>
+    <div class="pt-r pt-save"><button type="button" class="pt-btn p" data-dk="bsave" ${DK.busy || DK.upl ? 'disabled' : ''}>${DK.busy ? 'Menyimpan…' : 'Simpan banner'}</button><button type="button" class="pt-btn" data-dk="back">Batal</button></div></form>
+    <div class="pm-side"><p class="pt-m" style="text-align:center">Pratinjau di aplikasi</p><div class="dk-ad">${f.img_url ? `<img src="${esc(f.img_url)}" alt="">` : ''}<span><em>Iklan</em><b>${esc(f.title || 'Judul banner')}</b>${f.body ? `<small>${esc(f.body)}</small>` : ''}</span><i>${esc(f.btn || 'Lihat')}</i></div></div></div>`;
+}
+async function dkBanSave(sure) {
+  dkRead(); const f = DK.f;
+  const b = { id: f.id || undefined, title: f.title.trim(), body: f.body.trim(), btn: f.btn.trim(), img_url: f.img_url, cta: f.cta, cta_url: f.cta === 'url' ? f.cta_url.trim() : '', tiers: f.tiers, priority: parseInt(f.priority, 10) || 0, start_at: f.start_at ? new Date(f.start_at).toISOString() : null, end_at: f.end_at ? new Date(f.end_at).toISOString() : null, active: !!f.active };
+  if (!b.title) return toast(DK_ERR.title);
+  if (b.cta === 'url' && !/^https:\/\/\S+$/.test(b.cta_url)) return toast(DK_ERR.cta_url);
+  if (!b.tiers.length) return toast(DK_ERR.tiers);
+  if (b.start_at && b.end_at && b.end_at <= b.start_at) return toast(DK_ERR.date);
+  if (!sure && DK.env === 'production' && b.active) { DK.pend = () => dkBanSave(true); return dkConfirm('Tayangkan ke pelanggan?', 'Banner ini aktif untuk Produksi, jadi akan tampil di HP pelanggan sesuai jadwal setelah HP mereka online.', 'Ya, simpan dan tayangkan'); }
+  if (DK.busy) return; DK.busy = true; dkDraw();
+  const j = await dkApi('banner_save', { banner: b }); DK.busy = false;
+  if (!j || !j.ok) { toast(DK_ERR[j && j.code] || 'Gagal disimpan, coba lagi'); return dkDraw(); }
+  toast(b.id ? 'Banner diperbarui' : 'Banner dibuat'); DK.f = null; dkLoad('banner');
+}
+async function dkBanAct(act, id, sure) {
+  const b = (DK.B && DK.B.rows || []).find(x => x.id === id); if (!b || DK.busy) return;
+  if (!sure && act === 'banner_delete') { DK.pend = () => dkBanAct(act, id, true); return dkConfirm('Hapus banner?', '"' + b.title + '" dan hitungan tayang serta kliknya akan dihapus permanen. Pilih Matikan bila hanya ingin berhenti menayangkan.', 'Ya, hapus'); }
+  if (!sure && act === 'banner_toggle' && !b.active && DK.env === 'production') { DK.pend = () => dkBanAct(act, id, true); return dkConfirm('Aktifkan banner ini?', '"' + b.title + '" akan tampil di HP pelanggan produksi setelah HP mereka online.', 'Ya, aktifkan'); }
+  DK.busy = true;
+  const j = await dkApi(act, { id }); DK.busy = false;
+  if (!j || !j.ok) { toast(DK_ERR[j && j.code] || 'Gagal, coba lagi'); return dkDraw(); }
+  toast(act === 'banner_delete' ? 'Banner dihapus' : b.active ? 'Banner dimatikan. HP berhenti menampilkan setelah online lagi.' : 'Banner diaktifkan'); dkLoad('banner');
+}
+// Gambar banner: perkecil ke maks 900×300 lalu WebP (< 200 KB bila bisa) supaya muat disimpan di HP.
+async function dkImage(file) {
+  if (!file) return;
+  if (!/^image\/(png|jpeg|webp)$/.test(file.type)) return toast(DK_ERR.type);
+  dkRead(); DK.upl = true; dkDraw();
+  try {
+    const bmp = await createImageBitmap(file), s = Math.min(1, 900 / bmp.width, 300 / bmp.height);
+    const c = document.createElement('canvas'); c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    let blob = null;
+    for (const q of [0.88, 0.8, 0.7, 0.6, 0.5]) { blob = await new Promise(r => c.toBlob(r, 'image/webp', q)); if (!blob || blob.type !== 'image/webp' || blob.size < 200 * 1024) break; }
+    if (!blob || blob.type !== 'image/webp') blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.82));
+    if (!blob || blob.size > 380 * 1024) throw new Error('size');
+    const data = await new Promise((ok, no) => { const fr = new FileReader(); fr.onload = () => ok(String(fr.result)); fr.onerror = no; fr.readAsDataURL(blob); });
+    const j = pmLive() ? await dkApi('upload', { type: blob.type, data: data.split(',')[1] }) : { ok: true, url: data };
+    if (!j || !j.ok) throw new Error(j && j.code);
+    DK.f.img_url = j.url; toast('Gambar terunggah (' + c.width + '×' + c.height + ', ' + Math.round(blob.size / 1024) + ' KB)');
+  } catch (e) { toast(DK_ERR[e && e.message] || 'Gambar gagal diunggah, coba lagi'); }
+  DK.upl = false; dkDraw();
+}
+// ----- Statistik -----
+function dkStatView() {
+  const S = DK.S; if (!S) return DK.err ? '' : '<p class="pt-m">Memuat statistik…</p>';
+  const tile = (n, l, s) => `<div class="pt-c dk-k"><span class="pt-m">${l}</span><b>${Number(n || 0).toLocaleString('id-ID')}</b><span class="pt-m">${s}</span></div>`;
+  const tp = S.trial_paid_plan || {}, D = S.daily || [], mx = Math.max(1, ...D.map(d => Math.max(d.reg, d.paid)));
+  const bars = D.map((d, i) => `<div class="pm-bar" title="${esc(d.d)}: ${d.reg} daftar, ${d.paid} bayar"><i style="height:${d.reg / mx * 100}%"></i><i class="c" style="height:${d.paid / mx * 100}%"></i>${i % 5 === 4 ? `<span>${Number(d.d.slice(8))}</span>` : ''}</div>`).join('');
+  const rec = (S.recent || []).map(r => `<tr><td><code class="dk-id">${esc(r.ref.slice(0, 4))}…${esc(r.ref.slice(-3))}</code></td><td>${esc(DK_APP_PLAN[r.plan] || r.plan || '')}</td><td>${r.v ? 'v' + esc(r.v) : ''}</td><td>${dkAgo(r.last)}</td><td>${dkTime(r.first)}</td></tr>`).join('');
+  return `<div class="dk-ks">${tile(S.registered, 'Terdaftar', 'HP pernah online atau mulai trial')}${tile(S.active7, 'Aktif 7 hari', 'online 7 hari terakhir')}${tile(S.trial_now, 'Pro gratis', 'sedang berjalan (online 30 hari)')}${tile(S.bulan, 'Bulanan', 'aktif')}${tile(S.tahun, 'Tahunan', 'aktif')}${tile(S.lisensi, 'Lisensi penuh', 'aktif')}${tile(S.ack, 'Sudah centang "Saya paham"', 'pernyataan data offline')}</div>
+    <div class="pt-c"><h2>Conversion</h2><div class="pm-nums big"><span><b>${dkPct(S.trial_paid, S.trial_total)}</b>trial ke bayar (${S.trial_paid} dari ${S.trial_total})</span><span><b>${dkPct(S.paid_dev, S.registered)}</b>terdaftar ke bayar (${S.paid_dev} HP)</span></div>
+      <div class="pm-nums">${DK_PLAN.map(([k, l]) => `<span>${l}: <b>${dkPct(tp[k] || 0, S.trial_total)}</b> (${tp[k] || 0})</span>`).join('')}</div>
+      <p class="pt-m">Trial ke bayar dihitung per HP yang pernah mulai Pro gratis lalu membayar paket apa pun.</p></div>
+    <div class="pt-c"><h2>Per hari, 30 hari terakhir</h2><div class="pm-nums"><span><i class="dk-lg"></i> Daftar baru</span><span><i class="dk-lg c"></i> Pembayaran</span></div><div class="pm-bars">${bars}</div></div>
+    <div class="pt-c"><h2>HP terakhir online</h2>${rec ? `<div class="dk-tw"><table class="dk-tb"><tr><th>ID perangkat</th><th>Paket</th><th>Versi</th><th>Terakhir online</th><th>Mulai pakai</th></tr>${rec}</table></div>` : '<p class="pt-m">Belum ada HP yang mengirim sinyal. HP mulai mengirim setelah update ke versi terbaru dan online.</p>'}</div>`;
+}
+// ----- Gambar ulang dan aksi -----
+function dkRead() {
+  const f = DK.f, el = $('#dk'); if (!f || !el) return;
+  el.querySelectorAll('[data-dkf]').forEach(i => { f[i.dataset.dkf] = i.type === 'checkbox' ? i.checked : i.value; });
+}
+function dkDraw() {
+  const el = $('#dk'); if (!el || view !== 'dk') return;
+  const y = el.scrollTop;
+  const body = DK.f ? (DK.f.kind === 'price' ? dkPriceForm() : dkBanForm()) : DK.tab === 'harga' ? dkPriceView() : DK.tab === 'banner' ? dkBanView() : dkStatView();
+  el.innerHTML = `<div class="pt">${DK.f ? '' : dkHead()}${body}</div>`;
+  el.scrollTop = y;
+}
+function dkOpen() { DK.f = null; DK.P = DK.B = DK.S = null; dkDraw(); dkLoad(); }
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-dkc]')) { closeSheet(); const f = DK.pend; DK.pend = null; if (f) f(); return; }
+  const b = e.target.closest('#dk [data-dk]'); if (!b || b.dataset.dk === 'file') return;
+  const a = b.dataset.dk, v = b.dataset.v;
+  if (DK.f && a !== 'back') dkRead();
+  if (a === 'env') { if (DK.env === v) return; DK.env = v; DK.P = DK.B = DK.S = null; return dkLoad(); }
+  if (a === 'tab') { DK.tab = v; dkDraw(); return dkLoad(); }
+  if (a === 'reload') return dkLoad();
+  if (a === 'back') { DK.f = null; return dkDraw(); }
+  if (a === 'pedit') return dkPriceEdit(v);
+  if (a === 'psave') return dkPriceSave(false, false);
+  if (a === 'pclear') { DK.pend = () => dkPriceSave(true, true); return dkConfirm('Hapus promo?', 'Harga ' + dkLbl(DK_PLAN, DK.f.plan) + ' kembali ke harga normal ' + dkRp(DK.f.normal) + (DK.env === 'production' ? ' untuk pelanggan produksi.' : ' di staging.'), 'Ya, hapus promo'); }
+  if (a === 'bnew') return dkBanEdit(null);
+  if (a === 'bedit') return dkBanEdit((DK.B.rows || []).find(x => x.id === v));
+  if (a === 'bsave') return dkBanSave(false);
+  if (a === 'btog') return dkBanAct('banner_toggle', v);
+  if (a === 'bdel') return dkBanAct('banner_delete', v);
+  if (a === 'noimg') { DK.f.img_url = ''; return dkDraw(); }
+  if (a === 'fset') { DK.f[b.dataset.k] = v; return dkDraw(); }
+  if (a === 'ftog') { const k = b.dataset.k, s = new Set(DK.f[k]); s.has(v) ? s.delete(v) : s.add(v); DK.f[k] = [...s]; return dkDraw(); }
+});
+document.addEventListener('input', e => { const i = e.target.closest('#dk [data-dkf]'); if (!i || !DK.f || DK.f.kind !== 'price') return; dkRead(); const f = DK.f, pv = Number(f.promo) > 0 && Number(f.promo) < Number(f.normal), el = $('#dk .dk-pv'); if (el) el.innerHTML = '<span class="pt-m">Tampil di aplikasi:</span> ' + (pv ? `<s class="dk-s">${dkRp(f.normal)}</s> <b>${dkRp(f.promo)}</b> ${f.badge ? `<span class="dk-bd">${esc(f.badge)}</span>` : ''}` : `<b>${dkRp(f.normal)}</b>`); });
+document.addEventListener('change', e => { const i = e.target.closest('#dk [data-dk="file"]'); if (i && i.files && i.files[0]) dkImage(i.files[0]); });
 </script>
 </body>
 </html>
