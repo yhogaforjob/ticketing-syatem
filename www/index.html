@@ -1100,22 +1100,69 @@ body:has(#dk.show) .rsz{display:none!important}
 .dk-k{gap:2px}.dk-k b{font-size:26px;font-family:'Fraunces',Georgia,serif}
 .dk-lg{display:inline-block;width:10px;height:10px;border-radius:3px;background:#C3C8C0;vertical-align:-1px}.dk-lg.c{background:#1F8A4C}
 .dk-id{display:inline!important;padding:2px 6px!important}
+
+/* UI chat, Inbox, Dashboard (Des 2026) */
+.db-k{grid-template-columns:repeat(6,1fr)}
+@media (max-width:1399px){.db-k{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:1099px){.db-k{grid-template-columns:1fr 1fr}}
+.db-c[data-low] b,.db td.db-low{color:#B42318}
+.db-hrs{display:flex;align-items:flex-end;gap:3px;height:112px;margin-top:10px}
+.db-hrs>div{flex:1;min-width:0;text-align:center;font-size:10px;color:#999;height:16px;position:relative}
+.db-hrs>div i{position:absolute;bottom:16px;left:0;right:0;min-height:2px;background:#d9dcd4;border-radius:4px}
+.db-hrs>div i.pk{background:#b7f23c}
+.db-hrs>div{height:106px;display:flex;align-items:flex-end;justify-content:center}
+.hsolve{flex:none;background:var(--lime);color:#111;font-weight:800;font-size:13px;padding:8px 14px;border-radius:99px;white-space:nowrap}
+.hsolve:disabled{opacity:.6}
+#undo{position:fixed;left:50%;bottom:92px;transform:translate(-50%,20px);background:#111;color:#fff;border-radius:14px;padding:10px 10px 10px 16px;display:flex;align-items:center;gap:14px;font-size:13.5px;font-weight:600;opacity:0;pointer-events:none;transition:.2s;z-index:60;overflow:hidden;max-width:calc(100vw - 24px)}
+#undo.show{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+#undo button{background:var(--lime);color:#111;font-weight:800;font-size:13px;padding:7px 12px;border-radius:99px}
+#undo i{position:absolute;left:0;bottom:0;height:3px;background:var(--lime);width:100%}
+#undo.show i{animation:undoBar 5s linear forwards}
+@keyframes undoBar{to{width:0}}
+@media (min-width:768px){#undo{bottom:28px}}
+.qr{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;margin:0 0 8px;padding-bottom:1px}
+.qr::-webkit-scrollbar{display:none}
+.qrl{font-size:11.5px;font-weight:700;color:var(--mu);flex:none}
+.qrc{flex:none;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:1px solid var(--ln);background:#fff;border-radius:99px;padding:6px 11px;font-size:12.5px;font-weight:600;color:var(--tx)}
+.qrc:hover{border-color:#111}
+.qrc.qrm{border-style:dashed;color:var(--mu)}
+.cin textarea{flex:1;min-width:0;border:1.5px solid var(--ln);background:#fff;border-radius:16px;padding:12px 15px;font:inherit;font-size:16px;line-height:1.35;color:var(--tx);resize:none;max-height:168px;overflow-y:auto;display:block}
+.cin textarea::placeholder{color:#7C8D87}
+.cin textarea:disabled{background:#EEF3EF;color:var(--mu);cursor:not-allowed}
+.app.desk .cin textarea{font-size:14.5px;background:var(--bg)}
+.cin:has(textarea){align-items:flex-end}
+.qrlist{display:flex;flex-direction:column;gap:8px;margin:10px 0 14px;max-height:50vh;overflow-y:auto}
+.qri{display:flex;gap:8px;align-items:flex-start}
+.qri textarea{flex:1;border:1px solid var(--ln);border-radius:12px;padding:9px 11px;font:inherit;font-size:14px;resize:vertical;min-height:44px}
+.qri button{flex:none;color:#B42318;font-weight:700;font-size:12.5px;padding:9px 6px}
+.qwrap{padding:0 16px 10px}
+.qbox{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--ln);border-radius:12px;padding:0 10px;height:40px;flex:1;min-width:180px}
+.qbox svg{width:16px;height:16px;flex:none;color:var(--mu)}
+.qbox input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:14.5px;color:var(--tx)}
+.qbox input::-webkit-search-cancel-button{display:none}
+.qbox:focus-within{border-color:#111}
+.qbox kbd{font:inherit;font-size:11px;color:var(--mu);border:1px solid var(--ln);border-radius:6px;padding:1px 6px}
+.qbox .qx{color:var(--mu);font-size:16px;line-height:1;padding:4px}
+.rail .rg{font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#6F776F;margin:12px 0 4px;text-align:center;width:100%}
 </style>
 </head>
 <body>
 <div class="app" id="app">
   <aside class="rail" id="rail" aria-label="Menu">
     <div class="logo" aria-hidden="true"><span class="cmt"><i class="tl t1"></i><i class="tl t2"></i><i class="tl t3"></i><i class="sp s1"></i><i class="sp s2"></i><i class="sp s3"></i><img src="comet.png" alt=""></span></div>
+    <div class="rg" aria-hidden="true">Kerja</div>
     <button class="rb" data-nav="list" title="Inbox" aria-label="Inbox"><svg class="i" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/></svg><span>Inbox</span></button>
     <button class="rb" data-nav="dash" title="Dashboard" aria-label="Dashboard"><svg class="i" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 16v-5M12 16V8M17 16v-3"/></svg><span>Dashboard</span></button>
     <button class="rb" data-nav="qa" title="Audit QA" aria-label="Audit QA"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><span>Audit QA</span></button>
+    <div class="rg" aria-hidden="true">Tumbuh</div>
     <button class="rb" data-nav="pros" title="Prospek" aria-label="Prospek"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg><span>Prospek</span></button>
     <button class="rb" data-nav="kon" title="Konten" aria-label="Konten"><svg class="i" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><span>Konten</span></button>
+    <div class="rg" aria-hidden="true">Admin</div>
     <button class="rb" data-nav="toko" title="Portal Branch" aria-label="Portal Branch"><svg class="i" viewBox="0 0 24 24"><path d="M4 9l1-5h14l1 5M4 9v11h16V9M4 9h16M9 20v-6h6v6"/></svg><span>Branch</span></button>
     <button class="rb" data-nav="promo" title="Pop-up Promo Duta Kasir" aria-label="Pop-up Promo"><svg class="i" viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a3 3 0 0 1 0 6M18 6a7 7 0 0 1 0 12"/></svg><span>Promo</span></button>
     <button class="rb" data-nav="dk" title="Duta Kasir: harga paket, banner, statistik" aria-label="Duta Kasir: harga paket, banner, statistik"><svg class="i" viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span>Paket</span></button>
     <button class="rb" data-nav="mon" title="Monitor" aria-label="Monitor"><svg class="i" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span>Monitor</span></button>
-    <button class="rb" data-act="soon" data-what="Pengaturan" title="Pengaturan" aria-label="Pengaturan"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><span>Pengaturan</span></button>
+    <button class="rb" data-act="menu" title="Pengaturan" aria-label="Pengaturan"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><span>Pengaturan</span></button>
     <div class="sp"></div>
     <button class="rb out" data-act="logout" title="Keluar" aria-label="Keluar"><svg class="i" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span>Keluar</span></button>
     <div class="ava" id="rail-ava" aria-hidden="true" style="display:none"></div>
@@ -1174,7 +1221,7 @@ let CATS = {
   pertanyaan: { n: 'Pertanyaan fitur',   k: ['cara', 'bagaimana', 'gimana', 'fitur', 'apakah'] },
   lain:       { n: 'Lainnya',            k: [] }
 };
-const STATUS = { open: 'Open', progress: 'In Progress', resolved: 'Resolved' };
+const STATUS = { open: 'Baru', progress: 'Ditangani', resolved: 'Selesai' };
 
 /* ======================= FLAG OTOMATIS ======================= */
 function classify(text) {
@@ -1741,7 +1788,7 @@ function aiStripHtml(t) {
 function syncLock(t) {
   const lock = aiOwned(t), as = $('#aistrip'), rp = $('#reply'), sd = $('[data-act="send"]');
   if (as) as.innerHTML = aiStripHtml(t);
-  if (rp) { rp.disabled = lock; rp.placeholder = lock ? 'Ambil alih untuk membalas…' : `Tulis balasan ke ${t.cust.split(' ')[0]}…`; }
+  if (rp) { rp.disabled = lock; rp.placeholder = lock ? 'Ambil alih untuk membalas…' : `Tulis balasan ke ${t.cust.split(' ')[0]}…  (Shift+Enter baris baru, / balasan cepat)`; }
   if (sd) sd.disabled = lock;
 }
 async function handbackLive(t) {
@@ -1815,7 +1862,7 @@ function fillDraft(t) {
   // draf lama yang belum diubah dibuang kalau ada pesan baru atau draf pengganti
   if (t.draftUsed && i.value === flatDraft(t.draftUsed) && t.draft !== t.draftUsed) { i.value = ''; t.draftUsed = ''; }
   if (!t.draft || i.value || t.draftUsed === t.draft) return;
-  i.value = flatDraft(t.draft); t.draftUsed = t.draft; toast('Draf Nebula AI siap dicek, belum terkirim');
+  i.value = flatDraft(t.draft); t.draftUsed = t.draft; rpSize(); toast('Draf Nebula AI siap dicek, belum terkirim');
 }
 function drawThread(force) {
   const t = find(current), th = $('#thread'); if (!t || !th) return;
@@ -1892,27 +1939,27 @@ function openLive(id) {
   busy.add(id);
   api('open', { ticket: id }).then(j => {
     if (!j.ok) throw new Error(j.code);
-    applyRow(t, j.ticket); toast(`${t.id} otomatis menjadi In Progress`);
+    applyRow(t, j.ticket); toast(`${t.id} otomatis jadi Ditangani`);
   }).catch(() => {
     t.status = prev.status; t.inProgressAt = prev.ip; toast('Gagal membuka tiket, periksa koneksi');
     if (detailVisible() && current === id) renderDetail();
   }).finally(() => busy.delete(id));
 }
 async function solveLive(t) {
-  const b = $('[data-act="solve"]'); if (b) b.disabled = true;
+  const b = current === t.id ? $('[data-act="solve"]') : null; if (b) b.disabled = true;
   busy.add(t.id);
   try {
     const j = await api('solve', { ticket: t.id });
     if (!j.ok) throw new Error(j.code);
-    applyRow(t, j.ticket); toast(`${t.id} selesai · total ${fmtLong(t.resolvedAt - t.createdAt)}`);
-    if (isWide()) { tab = t.status; renderListKeep(); }
+    applyRow(t, j.ticket);
+    if (isWide()) renderListKeep();
     if (detailVisible() && current === t.id) renderDetail();
-  } catch (e) { if (b) b.disabled = false; toast('Gagal menandai selesai, coba lagi'); }
+  } catch (e) { if (b) b.disabled = false; toast(`Gagal menandai ${t.id} selesai, coba lagi`); }
   finally { busy.delete(t.id); }
 }
 async function replyLive(t, text) {
   const inp = $('#reply'), m = { id: 'tmp' + Date.now(), f: 'a', t: text, at: Date.now(), pending: true };
-  t.msgs.push(m); if (inp) { inp.value = ''; inp.focus(); } drawThread(true); markRead(t); if (isWide()) renderListKeep();
+  t.msgs.push(m); if (inp) { inp.value = ''; inp.focus(); rpSize(); qrRefresh(); } drawThread(true); markRead(t); if (isWide()) renderListKeep();
   busy.add(t.id);
   try {
     const j = await api('reply', { ticket: t.id, text });
@@ -1921,7 +1968,7 @@ async function replyLive(t, text) {
     applyRow(t, j.ticket); t.mv = undefined;
   } catch (e) {
     t.msgs = t.msgs.filter(x => x !== m); if (detailVisible() && current === t.id) drawThread();
-    const i = $('#reply'); if (i && !i.value) i.value = text;
+    const i = $('#reply'); if (i && !i.value) { i.value = text; rpSize(); }
     toast(e.message === 'resolved' ? 'Tiket ini sudah selesai' : 'Pesan gagal terkirim, coba lagi');
     return;
   } finally { busy.delete(t.id); }
@@ -2009,17 +2056,30 @@ function card(t) {
   const w = waiting(t), pd = w ? pend(t) : null, un = w && unread(t);
   const ribbon = w ? `<div class="ribbon" data-w="${t.id}"><span class="l"><svg class="i" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Menunggu balasan Anda</span><span class="v" data-t="${t.id}:wait">${fmt(Date.now() - pd.since)}</span></div>` : '';
   return `<button class="card${w ? ' wait' : ''}${isWide() && view !== 'dash' && t.id === current ? ' sel' : ''}" data-open="${t.id}" aria-label="Tiket ${t.id} dari ${esc(t.cust)}, sumber ${esc(appOf(t.app).name)}, ${STATUS[t.status]}${w ? ', customer membalas' + (un ? ', ' + pd.n + ' pesan baru' : '') : ''}">
-    <div class="r1"><span style="display:flex;align-items:center">${srcPill(t.app)}${brTag(t)}</span><span style="display:flex;align-items:center">${isAiT(t) ? `<span class="aichip">${AI_LOGO}Nebula AI</span>` : ''}${un ? `<span class="cnt">${pd.n > 99 ? '99+' : pd.n}</span>` : ''}${badge(t.status)}</span></div>
-    <div class="name">${esc(t.cust)}</div><div class="meta">${t.id} · masuk ${when(t.createdAt)}</div>
+    <div class="r1"><span style="display:flex;align-items:center">${srcPill(t.app)}${brTag(t)}</span><span style="display:flex;align-items:center">${isAiT(t) ? `<span class="aichip">${AI_LOGO}Nebula AI</span>` : ''}${un ? `<span class="cnt">${pd.n > 99 ? '99+' : pd.n}</span>` : ''}${Q ? badge(t.status) : ''}</span></div>
+    <div class="name">${esc(t.cust)}</div><div class="meta">masuk ${when(t.createdAt)}</div>
     <p class="snip">${esc(last ? last.t : (t.snip || ''))}</p>${socMeta(t)}
     <div class="r3"><span class="r3l">${flags(t)}${ppHtml(t)}</span><span class="timer" data-t="${t.id}:${kind}" data-sla="${t.status === 'open' ? t.id : ''}"><small>${lbl}</small><span class="v">${fmt(d[kind])}</span></span></div>${ribbon}
   </button>`;
 }
 
+/* Cari tiket: nama, ID, kontak, dan isi chat yang sudah termuat */
+let Q = '', qT = null;
+const qOk = t => { if (!Q) return true; const q = Q.toLowerCase(); return [t.cust, t.id, t.snip, t.contact, t.biz, t.shop].concat((t.msgs || []).map(m => m.t)).some(v => v && String(v).toLowerCase().includes(q)); };
+const searchHtml = () => `<div class="qbox"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="q" type="search" placeholder="Cari nama, ID tiket, kontak, atau isi chat" value="${esc(Q)}" autocomplete="off" enterkeyhint="search" aria-label="Cari tiket">${Q ? '<button type="button" class="qx" data-act="q-clear" aria-label="Hapus pencarian">×</button>' : '<kbd aria-hidden="true">/</kbd>'}</div>`;
+function qRender() {
+  const pos = $('#q') ? $('#q').selectionStart : null;
+  isWide() ? renderListKeep() : render();
+  const el = $('#q'); if (el) { el.focus(); if (pos != null) el.setSelectionRange(pos, pos); }
+}
+document.addEventListener('input', e => { if (e.target.id !== 'q') return; clearTimeout(qT); const v = e.target.value; qT = setTimeout(() => { Q = v.trim(); qRender(); }, 180); });
+document.addEventListener('keydown', e => { if (e.target.id === 'q' && e.key === 'Escape' && Q) { Q = ''; qRender(); } });
+document.addEventListener('click', e => { if (e.target.closest('[data-act="q-clear"]')) { Q = ''; qRender(); } });
+
 /* ======================= LAYAR ======================= */
 function renderList() {
   updLock();
-  const pool = TK().filter(t => (src === 'all' || t.app === src) && inCh(t));
+  const pool = TK().filter(t => (src === 'all' || t.app === src) && inCh(t) && qOk(t));
   const cnt = k => pool.filter(t => t.status === k).length;
   let items = pool.filter(t => t.status === tab && (!LATE || slaInfo(t).cls === 'bad') && (!AIF || isAiT(t)) && picOk(t));
   items.sort((a, b) => tab === 'resolved' ? b.resolvedAt - a.resolvedAt : (tab === 'progress' ? (lastInfo(b).at || 0) - (lastInfo(a).at || 0) : a.createdAt - b.createdAt));
@@ -2033,9 +2093,10 @@ function renderList() {
     listHtml = `<div class="sec"><svg class="i" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Perlu dibalas<span class="cnt">${need.length}</span></div>${need.map(card).join('')}`
       + (rest.length ? `<div class="sec" style="margin-top:8px">Menunggu customer<span style="font-weight:500">· ${rest.length}</span></div>${rest.map(card).join('')}` : '');
   }
-  const emptyTxt = { open: 'Tidak ada tiket baru.<br>Chat masuk dari semua aplikasi akan muncul di sini.', progress: 'Belum ada tiket yang sedang ditangani.', resolved: 'Belum ada tiket yang selesai.' }[tab];
+  const emptyTxt = Q ? `Tidak ada tiket ${STATUS[tab]} yang cocok dengan "${esc(Q)}".` : { open: 'Tidak ada tiket baru.<br>Chat masuk dari semua aplikasi akan muncul di sini.', progress: 'Belum ada tiket yang sedang ditangani.', resolved: 'Belum ada tiket yang selesai.' }[tab];
   $('#view').innerHTML = `<div class="screen">
     <header class="mh">${brPill()}<div class="mh1">${COMET}<h1>Inbox</h1>${connPill()}<button class="bell${upd ? ' has' : ''}" data-act="bell" aria-label="${upd ? 'Notifikasi: versi baru tersedia' : 'Notifikasi: tidak ada pembaruan'}"><svg class="i" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><i class="dot"></i></button></div>${isDesk() && detailVisible() ? '<button class="alltk" data-act="all">← Semua tiket</button>' : ''}<p class="mh2">${cnt('open')} menunggu · ${cnt('progress')} ditangani${src === 'all' ? '' : ' · ' + esc(appOf(src).name)}</p></header>
+    <div class="qwrap">${searchHtml()}</div>
     <div class="pull"><div class="tabs" role="tablist">${['open', 'progress', 'resolved'].map(k => `<button class="tab" role="tab" data-tab="${k}" aria-selected="${tab === k}">${STATUS[k]}<span class="n">${cnt(k)}</span>${k === 'progress' ? `<i class="wd${pool.some(waiting) ? ' on' : ''}" aria-hidden="true"></i>` : ''}</button>`).join('')}</div></div>
     <div class="chips" aria-label="Filter aplikasi sumber">${srcChips()}</div>
     ${bridgeBanner() ? `<div style="padding:12px 16px 0">${bridgeBanner()}</div>` : ''}
@@ -2052,10 +2113,9 @@ function renderDetail() {
   const d = durs(t, Date.now());
   let foot = '';
   if (t.status === 'progress') {
-    foot = `<div class="composer cp"><div id="aistrip">${aiStripHtml(t)}</div><div class="cin"><input id="reply" type="text" placeholder="${aiOwned(t) ? 'Ambil alih untuk membalas…' : `Tulis balasan ke ${esc(t.cust.split(' ')[0])}…`}"${aiOwned(t) ? ' disabled' : ''} autocomplete="off" enterkeyhint="send" aria-label="Balasan"><button class="send" type="button" data-act="send"${aiOwned(t) ? ' disabled' : ''} aria-label="Kirim balasan"><svg class="i" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></button></div>
-      <button class="solve" data-act="solve"><svg class="i" viewBox="0 0 24 24" style="stroke-width:2.6"><path d="M20 6 9 17l-5-5"/></svg>Tandai Solved</button></div>`;
+    foot = `<div class="composer cp"><div id="aistrip">${aiStripHtml(t)}</div>${qrHtml()}<div class="cin"><textarea id="reply" rows="1" placeholder="${aiOwned(t) ? 'Ambil alih untuk membalas…' : `Tulis balasan ke ${esc(t.cust.split(' ')[0])}…  (Shift+Enter baris baru, / balasan cepat)`}"${aiOwned(t) ? ' disabled' : ''} autocomplete="off" enterkeyhint="send" aria-label="Balasan"></textarea><button class="send" type="button" data-act="send"${aiOwned(t) ? ' disabled' : ''} aria-label="Kirim balasan"><svg class="i" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></button></div></div>`;
   } else if (t.status === 'resolved') {
-    foot = `<div class="composer"><div class="cin"><input type="text" disabled placeholder="Tiket sudah Resolved" aria-label="Balasan dikunci"><button class="send" type="button" disabled aria-label="Kirim balasan"><svg class="i" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></button></div><div class="note"><b>Selesai dalam ${fmtLong(d.total)}.</b> Open ${fmtLong(d.open)} + In Progress ${fmtLong(d.prog)}. Kalau customer chat lagi, sistem membuat tiket baru.</div>
+    foot = `<div class="composer"><div class="cin"><input type="text" disabled placeholder="Tiket sudah selesai" aria-label="Balasan dikunci"><button class="send" type="button" disabled aria-label="Kirim balasan"><svg class="i" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></button></div><div class="note"><b>Selesai dalam ${fmtLong(d.total)}.</b> Baru ${fmtLong(d.open)} + Ditangani ${fmtLong(d.prog)}. Kalau customer chat lagi, sistem membuat tiket baru.</div>
       ${MODE === 'demo' ? '<button class="demo" style="margin:0 auto" data-act="sim-again"><b>DEMO</b> · Customer chat lagi</button>' : ''}</div>`;
   }
   const opts = CAT_ORDER.map(k => `<option value="${esc(k)}"${k === t.cat ? ' selected' : ''}>${esc(catN(k))}</option>`).join('');
@@ -2066,15 +2126,15 @@ function renderDetail() {
   const safeUrl = /^https:\/\//.test(t.postUrl || '') ? t.postUrl : '';
   const left = dmLeft(t), locked = left != null && left <= 0;
   if (so && t.status === 'progress') foot = foot.replace('<div class="cin">', `<div class="socnote${so.dm ? '' : ' pub'}">${so.dm ? (left != null ? dmTxt(left) + '. DM hanya bisa dibalas 24 jam sejak pesan terakhir customer.' : 'DM hanya bisa dibalas 24 jam sejak pesan terakhir customer.') : 'Balasan ini terlihat oleh semua orang. Jangan tulis data pribadi.'}</div><div class="cin">`);
-  if (so && locked && t.status === 'progress') foot = foot.replace('id="reply" type="text"', 'id="reply" type="text" disabled').replace('data-act="send"', 'data-act="send" disabled');
+  if (so && locked && t.status === 'progress') foot = foot.replace('id="reply" rows="1"', 'id="reply" rows="1" disabled').replace('data-act="send"', 'data-act="send" disabled');
   const postBox = so && (t.post || t.account || safeUrl) ? `<div class="mrow" style="padding-top:8px">${socMeta(t)}${safeUrl ? `<a class="hint" href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">Buka postingan</a>` : ''}</div>` : '';
   const info = bits.length ? `<div class="mrow" style="padding-top:8px"><span class="hint">${esc(bits.join(' · '))}</span></div>` : '';
   rightEl().innerHTML = `<div class="dwrap"><div class="dmain"><div class="hero" style="padding-bottom:42px"><div class="dh"><button class="back" data-nav="list" aria-label="Kembali ke daftar"><svg class="i" viewBox="0 0 24 24" style="stroke-width:2.4"><path d="m15 18-6-6 6-6"/></svg></button>
-      <div class="grow"><div class="name">${esc(t.cust)}</div><div class="meta">${t.id} · masuk ${when(t.createdAt)}</div></div><span id="ppd">${ppHtml(t)}</span>${badge(t.status)}</div></div>
+      <div class="grow"><div class="name">${esc(t.cust)}</div><div class="meta">${t.id} · masuk ${when(t.createdAt)}</div></div><span id="ppd">${ppHtml(t)}</span>${t.status === 'progress' ? `<button class="hsolve" data-act="solve" title="Tandai tiket selesai"><svg class="i" viewBox="0 0 24 24" style="stroke-width:2.6"><path d="M20 6 9 17l-5-5"/></svg>Selesai</button>` : badge(t.status)}</div></div>
     <div class="thread" id="thread">${t.msgs.length ? t.msgs.map(msgHtml).join('') : (MODE === 'live' ? '<div class="hint" style="text-align:center;padding:16px">Memuat percakapan…</div>' : '')}</div>${foot}</div>
     <aside class="dside" aria-label="Detail tiket">
     <span class="stt">Durasi</span>
-    <div class="panel"><div><small>Open</small><b data-t="${t.id}:open">${fmt(d.open)}</b></div><div><small>In Progress</small><b data-t="${t.id}:prog">${fmt(d.prog)}</b></div><div class="${t.status === 'resolved' ? 'hl' : ''}"><small>Total</small><b data-t="${t.id}:total">${fmt(d.total)}</b></div></div>
+    <div class="panel"><div><small>Baru</small><b data-t="${t.id}:open">${fmt(d.open)}</b></div><div><small>Ditangani</small><b data-t="${t.id}:prog">${fmt(d.prog)}</b></div><div class="${t.status === 'resolved' ? 'hl' : ''}"><small>Total</small><b data-t="${t.id}:total">${fmt(d.total)}</b></div></div>
     <span class="stt">Sumber &amp; kategori</span>
     <div class="mrow">${srcPill(t.app)}<label class="catsel"><svg class="f" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4m0 0h11l-2 4 2 4H5"/></svg><select data-catsel aria-label="Kategori komplain">${opts}</select></label><span class="hint">${t.manual ? 'diubah manual' : 'dikenali otomatis'}</span></div>
     ${info}${postBox}
@@ -2134,7 +2194,7 @@ function kcard(t) {
     : `<span class="kw" data-t="${t.id}:${kind}" data-sla="${t.status === 'open' ? t.id : ''}"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>${t.status === 'open' ? 'menunggu' : t.status === 'progress' ? 'ditangani' : 'selesai'} <span class="v">${fmt(d[kind])}</span></span>`;
   return `<button class="kc${w ? ' wait' : ''}" data-open="${t.id}" aria-label="Tiket ${t.id} dari ${esc(t.cust)}, ${esc(a.name)}, ${STATUS[t.status]}">
     <div class="kp">${(sl => `<span class="ktag sl-${sl.cls}" data-sl="${t.id}">${sl.txt}</span>`)(slaInfo(t))}${un ? `<span class="kun">${pd.n > 99 ? '99+' : pd.n}</span>` : ''}<div class="km"><span class="kav">${ini}</span><div class="kb">${esc(last ? last.t : (t.snip || ''))}</div></div></div>
-    <div class="kn"><b>${esc(t.cust)}${brTag(t)}</b><small>${srcIcon(t.app)}${socOf(t.app) ? '' : esc(a.name) + ' · '}${esc(catN(t.cat))}</small>${typePill(t.app)}${socMeta(t)}${ppHtml(t)}</div>${tm}<span class="kbtn">Buka chat</span></button>`;
+    <div class="kn"><b>${esc(t.cust)}${brTag(t)}</b><small>${srcIcon(t.app)}${socOf(t.app) ? '' : esc(a.name)}</small>${typePill(t.app)}${socMeta(t)}${ppHtml(t)}</div>${tm}</button>`;
 }
 const gridMode = () => isDesk() && view !== 'dash' && !detailVisible();
 const isShp = t => t.app === 'shopee' || t.app === 'dk' || isSB(t.id);
@@ -2155,7 +2215,7 @@ function trow(t) {
   return `<button class="trow${w ? ' wait' : ''}${isWide() && t.id === current ? ' sel' : ''}" data-open="${t.id}"><span class="tc1"><b>${esc(t.cust)}</b><small>${t.id}</small>${ppHtml(t)}</span><span>${srcPill(t.app)}${brTag(t)}</span><span class="tsn">${esc(last ? last.t : (t.snip || ''))}${socMeta(t)}</span><span>${badge(t.status)}</span>${timerOf(t)}</button>`;
 }
 function renderGrid() {
-  const pool = TK().filter(t => (src === 'all' || t.app === src) && inCh(t));
+  const pool = TK().filter(t => (src === 'all' || t.app === src) && inCh(t) && qOk(t));
   const cnt = k => pool.filter(t => t.status === k).length;
   let items = pool.filter(t => t.status === tab && (!LATE || slaInfo(t).cls === 'bad') && (!AIF || isAiT(t)) && picOk(t));
   items.sort((x, y) => tab === 'resolved' ? y.resolvedAt - x.resolvedAt : (tab === 'progress' ? (lastInfo(y).at || 0) - (lastInfo(x).at || 0) : x.createdAt - y.createdAt));
@@ -2164,7 +2224,7 @@ function renderGrid() {
   const total = items.length; if (tab === 'resolved') items = items.slice(0, 30);
   const now = Date.now(), opens = TK().filter(t => t.status === 'open').sort((x, y) => x.createdAt - y.createdAt), oldest = opens[0];
   const late = opens.filter(t => now - t.createdAt > SLA_CRIT);
-  const emptyTxt = { open: 'Tidak ada tiket baru.<br>Chat masuk dari semua aplikasi akan muncul di sini.', progress: 'Belum ada tiket yang sedang ditangani.', resolved: 'Belum ada tiket yang selesai.' }[tab];
+  const emptyTxt = Q ? `Tidak ada tiket ${STATUS[tab]} yang cocok dengan "${esc(Q)}".` : { open: 'Tidak ada tiket baru.<br>Chat masuk dari semua aplikasi akan muncul di sini.', progress: 'Belum ada tiket yang sedang ditangani.', resolved: 'Belum ada tiket yang selesai.' }[tab];
   const body = items.length ? (LAYOUT === 'list'
     ? `<div class="gtable"><div class="th"><span>Pelanggan</span><span>Sumber</span><span>Pesan terakhir</span><span>Status</span><span>Waktu</span></div>${items.map(trow).join('')}</div>`
     : `<div class="ggrid">${items.map(kcard).join('')}</div>`) : `<div class="empty">${MODE === 'live' && !loaded ? 'Memuat tiket…' : emptyTxt}</div>`;
@@ -2174,6 +2234,7 @@ function renderGrid() {
       <button class="bell${upd ? ' has' : ''}" data-act="bell" aria-label="${upd ? 'Notifikasi: versi baru tersedia' : 'Notifikasi: tidak ada pembaruan'}"><svg class="i" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><i class="dot"></i></button><div class="ava" aria-hidden="true">${esc(initials())}</div></header>
     ${bridgeBanner()}
     <div class="gbody"><div class="gmain">
+      ${searchHtml()}
       <div class="gtools"><div class="tabs" role="tablist">${['open', 'progress', 'resolved'].map(k => `<button class="tab" role="tab" data-tab="${k}" aria-selected="${tab === k}">${STATUS[k]}<span class="n">${cnt(k)}</span>${k === 'progress' ? `<i class="wd${pool.some(waiting) ? ' on' : ''}" aria-hidden="true"></i>` : ''}</button>`).join('')}</div>
         <span class="seg2" role="group" aria-label="Tampilan daftar"><button data-lay="card" aria-pressed="${LAYOUT === 'card'}">Kartu</button><button data-lay="list" aria-pressed="${LAYOUT === 'list'}">List</button></span></div>
       <div class="chips" aria-label="Filter aplikasi sumber" style="padding:12px 0 4px">${srcChips()}</div>
@@ -2182,7 +2243,7 @@ function renderGrid() {
       ${tab === 'resolved' && total > items.length ? `<div class="more">Menampilkan ${items.length} dari ${total} tiket terbaru</div>` : ''}
       ${MODE === 'demo' ? `<button class="demo" data-act="sim-new"><b>DEMO</b> · ${tab === 'progress' ? 'Simulasi customer membalas' : 'Simulasi chat masuk'}</button>` : ''}
     </div>
-    <aside class="gaside"><div class="gcard"><h3>Antrean tertua</h3>${oldest ? `<div class="oq"><b>${esc(oldest.cust)}</b><small>${oldest.id} · ${esc(appOf(oldest.app).name)}</small><p>${esc(oldest.snip || (oldest.msgs[0] && oldest.msgs[0].t) || '')}</p>${timerOf(oldest)}</div><button class="solve" data-open="${oldest.id}">Ambil tiket tertua</button>` : '<p class="hint">Tidak ada tiket Open. Antrean kosong.</p>'}</div>
+    <aside class="gaside"><div class="gcard"><h3>Antrean tertua</h3>${oldest ? `<div class="oq"><b>${esc(oldest.cust)}</b><small>${oldest.id} · ${esc(appOf(oldest.app).name)}</small><p>${esc(oldest.snip || (oldest.msgs[0] && oldest.msgs[0].t) || '')}</p>${timerOf(oldest)}</div><button class="solve" data-open="${oldest.id}">Ambil tiket tertua</button>` : '<p class="hint">Tidak ada tiket baru. Antrean kosong.</p>'}</div>
       <div class="gcard"><div class="gch"><h3>Lewat SLA</h3><span class="chip-bad">${late.length}</span></div>${late.length ? late.slice(0, 4).map(t => `<button class="lrow" data-open="${t.id}"><span><b>${esc(t.cust)}</b><small>${esc(catN(t.cat))}</small></span><span class="dl up">+${fmt(now - t.createdAt - SLA_CRIT)}</span></button>`).join('') : '<p class="hint">Semua tiket masih dalam batas SLA.</p>'}</div></aside></div>
   </div>`;
   const s2 = $('#pane .screen'); if (s2) s2.scrollTop = y0;
@@ -2198,6 +2259,10 @@ const dbName = k => { const so = socOf(k); return so ? so.n + (so.dm ? ' DM' : '
 // satu tiket dihitung ke satu penanggung jawab: yang terakhir memegang
 const dbAgent = t => { const a = t.assigned === 'BUTUH HUMAN' ? '' : (t.assigned || t.agent || ''); return a === 'Duta Agent' ? 'Nebula' : a.trim().split(/\s+/)[0] || 'Tanpa agen'; };
 const dbDur = ms => { if (ms == null) return '—'; const m = Math.round(ms / 6e4); return m < 1 ? '<1 mnt' : m < 60 ? m + ' mnt' : m < 1440 ? Math.floor(m / 60) + ' j ' + (m % 60) + ' m' : Math.floor(m / 1440) + ' hari ' + Math.floor(m % 1440 / 60) + ' j'; };
+// SLA: waktu dari tiket masuk sampai mulai ditangani (Baru -> Ditangani)
+const dbTake = t => t.inProgressAt != null && t.inProgressAt >= t.createdAt ? t.inProgressAt - t.createdAt : null;
+const dbMed = a => { if (!a.length) return null; const b = a.slice().sort((x, y) => x - y), m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; };
+const dbSla = (L, now) => { const tk = L.map(dbTake).filter(v => v != null), miss = L.filter(t => t.inProgressAt == null && t.status === 'open' && now - t.createdAt > SLA_CRIT).length, n = tk.length + miss; return n ? Math.round(tk.filter(v => v <= SLA_CRIT).length / n * 100) : null; };
 const dbAvg = L => { const d = L.filter(t => t.status === 'resolved' && t.resolvedAt && t.resolvedAt >= t.createdAt).map(t => t.resolvedAt - t.createdAt); return d.length ? d.reduce((x, y) => x + y, 0) / d.length : null; };
 function dbRange() {
   const d0 = new Date(); d0.setHours(0, 0, 0, 0);
@@ -2238,15 +2303,18 @@ function renderDash() {
   for (let x = from; x < to; x += step * 864e5) days.push({ l: step > 1 || nd > 7 ? new Date(x).getDate() : new Date(x).toLocaleDateString('id-ID', { weekday: 'short' }), n: L.filter(t => t.createdAt >= x && t.createdAt < x + step * 864e5).length });
   const max = Math.max(1, ...days.map(d => d.n)), diff = prev.length ? Math.round((L.length - prev.length) / prev.length * 100) : null;
   const kpi = (t, v, sub, extra) => `<div class="db-c" ${extra || ''}><div class="db-m">${t}</div><b>${v}</b><div class="db-m">${sub}</div></div>`;
-  const rows = chans.map(c => { const g = L.filter(t => dbChan(t) === c); return `<tr><td><i class="db-dot" style="background:${col[c]}"></i>${esc(dbName(c))}</td><td><b>${g.length}</b></td><td>${Math.round(g.length / L.length * 100)}%</td><td>${dbDur(dbAvg(g))}</td></tr>`; }).join('');
+  const now = Date.now(), med = dbMed(L.map(dbTake).filter(v => v != null)), sla = dbSla(L, now), slaM = Math.round(SLA_CRIT / 6e4);
+  const hrs = Array.from({ length: 24 }, (_, h) => L.filter(t => new Date(t.createdAt).getHours() === h).length), hmax = Math.max(1, ...hrs), hpk = hrs.indexOf(Math.max(...hrs));
+  const rows = chans.map(c => { const g = L.filter(t => dbChan(t) === c), gs = dbSla(g, now); return `<tr><td><i class="db-dot" style="background:${col[c]}"></i>${esc(dbName(c))}</td><td><b>${g.length}</b></td><td>${Math.round(g.length / L.length * 100)}%</td><td class="${gs != null && gs < 80 ? 'db-low' : ''}">${gs == null ? '—' : gs + '%'}</td><td>${dbDur(dbAvg(g))}</td></tr>`; }).join('');
   const el = rightEl(), old = el.querySelector('.db'), y = old ? old.scrollTop : 0;
   el.innerHTML = `<div class="screen db">
     ${brPill()}<div class="db-r"><h1>Dashboard${curBr() === 'all' ? '' : ' · ' + esc(brName(curBr()))}</h1>${[['1', 'Hari ini'], ['7', '7 hari'], ['30', '30 hari'], ['x', 'Pilih tanggal']].map(([v, l]) => `<button class="db-chip" data-db="${v}" aria-pressed="${DB_P === v}">${l}</button>`).join('')}
       ${DB_P === 'x' ? `<input type="date" class="db-date" data-dbd="from" value="${esc(DB_FROM)}" aria-label="Dari tanggal"><input type="date" class="db-date" data-dbd="to" value="${esc(DB_TO)}" aria-label="Sampai tanggal">` : ''}</div>
     ${MODE === 'demo' ? '<div class="db-m">Data contoh</div>' : !loaded ? '<div class="db-m">Memuat tiket…</div>' : ''}${bridgeBanner()}
-    <div class="db-k">${kpi('Tiket masuk', L.length, diff == null ? 'belum ada pembanding' : (diff >= 0 ? '+' : '') + diff + '% vs periode sebelumnya')}${kpi('Selesai', done.length, L.length ? Math.round(done.length / L.length * 100) + '% dari masuk' : '—')}${kpi('Rata-rata resolusi', dbDur(dbAvg(L)), 'dari masuk sampai selesai')}${kpi('Belum ditangani', idle.length, 'ketuk untuk lihat', 'data-sk="idle" role="button" tabindex="0"')}</div>
+    <div class="db-k">${kpi('Ditangani dalam', dbDur(med), 'median, dari masuk sampai mulai ditangani')}${kpi(`Tepat SLA ${slaM} mnt`, sla == null ? '—' : sla + '%', sla == null ? 'belum ada data' : sla >= 80 ? 'ditangani sebelum lewat SLA' : 'banyak yang lewat SLA', sla != null && sla < 80 ? 'data-low' : '')}${kpi('Tiket masuk', L.length, diff == null ? 'belum ada pembanding' : (diff >= 0 ? '+' : '') + diff + '% vs periode sebelumnya')}${kpi('Selesai', done.length, L.length ? Math.round(done.length / L.length * 100) + '% dari masuk' : '—')}${kpi('Rata-rata resolusi', dbDur(dbAvg(L)), 'dari masuk sampai selesai')}${kpi('Belum ditangani', idle.length, 'ketuk untuk lihat', 'data-sk="idle" role="button" tabindex="0"')}</div>
     <div class="db-2"><div class="db-c"><b>Tiket masuk ${step > 1 ? 'per ' + step + ' hari' : 'per hari'}</b><div class="db-bars">${days.map(d => `<div>${d.n || ''}<i style="height:${d.n / max * 150}px"></i>${d.l}</div>`).join('')}</div></div>
-      <div class="db-c"><b>Per channel</b>${L.length ? `<table><tr><th>Channel</th><th>Jumlah</th><th>Porsi</th><th>Avg resolusi</th></tr>${rows}</table>` : '<p class="db-m">Belum ada tiket di periode ini.</p>'}</div></div>
+      <div class="db-c"><b>Per channel</b>${L.length ? `<table><tr><th>Channel</th><th>Jumlah</th><th>Porsi</th><th>Tepat SLA</th><th>Avg resolusi</th></tr>${rows}</table>` : '<p class="db-m">Belum ada tiket di periode ini.</p>'}</div></div>
+    <div class="db-c"><div class="db-r"><b style="flex:1">Jam tersibuk</b><span class="db-m">${L.length ? 'paling ramai jam ' + String(hpk).padStart(2, '0') + '.00' : ''}</span></div>${L.length ? `<div class="db-hrs">${hrs.map((n, h) => `<div title="${String(h).padStart(2, '0')}.00 · ${n} tiket"><i style="height:${n / hmax * 90}px"${h === hpk ? ' class="pk"' : ''}></i>${h % 3 ? '' : h}</div>`).join('')}</div>` : '<p class="db-m">Belum ada tiket di periode ini.</p>'}</div>
     <div class="db-c"><div class="db-r"><b style="flex:1">Alur tiket: masuk → channel → ditangani oleh</b><span class="db-m">ketuk jalur untuk lihat tiketnya</span></div>${L.length ? dbSankey(L, chans, col, agents, agCol) : '<p class="db-m">Belum ada tiket di periode ini.</p>'}</div>
   </div>`;
   el.querySelector('.db').scrollTop = y;
@@ -2778,7 +2846,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) koSy
 function openTicket(id) {
   const t = find(id); if (!t) return;
   if (MODE === 'live') return openLive(id);
-  if (t.status === 'open') { t.status = 'progress'; t.inProgressAt = Date.now(); save(); toast(`${t.id} otomatis menjadi In Progress`); }
+  if (t.status === 'open') { t.status = 'progress'; t.inProgressAt = Date.now(); save(); toast(`${t.id} otomatis jadi Ditangani`); }
   go('detail', id);
 }
 function addTicket(cust, app, text) {
@@ -2800,14 +2868,70 @@ function simAgain() {
   const t = addTicket(old.cust, old.app, 'Masalah ini muncul lagi: ' + first);
   toast(`Tiket baru ${t.id} dibuat untuk ${old.cust.split(' ')[0]}`); tab = 'open'; src = 'all'; go('list');
 }
+/* Selesai dengan jeda 5 detik untuk Urungkan; tiket baru dikirim ke server setelah jeda habis */
+let SOLVE_P = null;
+function solveNext(t) {
+  const L = TK().filter(x => x.id !== t.id && x.status === 'progress' && waiting(x) && inCh(x) && !aiOwned(x) && !(SOLVE_P && SOLVE_P.id === x.id));
+  L.sort((a, b) => pend(a).since - pend(b).since);
+  return L[0] || null;
+}
 function solve() {
-  const t = find(current); if (!t || t.status !== 'progress') return;
+  const t = find(current); if (!t || t.status !== 'progress' || busy.has(t.id)) return;
+  if (SOLVE_P) solveFlush();
+  const nx = solveNext(t);
+  SOLVE_P = { id: t.id, timer: setTimeout(solveFlush, 5000) };
+  undoShow(`${t.cust.split(' ')[0]} selesai${nx ? ' · membuka chat berikutnya' : ''}`);
+  if (nx) openTicket(nx.id); else { current = null; go('list'); }
+}
+function solveFlush() {
+  if (!SOLVE_P) return;
+  clearTimeout(SOLVE_P.timer); const t = find(SOLVE_P.id); SOLVE_P = null; undoHide();
+  if (!t || t.status !== 'progress') return;
   if (MODE === 'live') return solveLive(t);
   t.status = 'resolved'; t.resolvedAt = Date.now(); save();
-  toast(`${t.id} selesai · total ${fmtLong(t.resolvedAt - t.createdAt)}`);
-  if (isWide()) { tab = t.status; renderListKeep(); }
-  renderDetail();
+  if (isWide()) renderListKeep(); else if (view === 'list') render();
+  if (detailVisible() && current === t.id) renderDetail();
 }
+function solveUndo() {
+  if (!SOLVE_P) return;
+  clearTimeout(SOLVE_P.timer); const id = SOLVE_P.id; SOLVE_P = null; undoHide();
+  toast('Dibatalkan, tiket tetap Ditangani'); openTicket(id);
+}
+let undoT = null;
+function undoShow(msg) {
+  let el = $('#undo'); if (!el) { el = document.createElement('div'); el.id = 'undo'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
+  el.innerHTML = `<span>${esc(msg)}</span><button type="button" data-act="undo">Urungkan</button><i></i>`;
+  el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
+}
+function undoHide() { const el = $('#undo'); if (el) el.classList.remove('show'); }
+document.addEventListener('visibilitychange', () => { if (document.hidden) solveFlush(); });
+window.addEventListener('pagehide', solveFlush);
+/* Balasan cepat: template disimpan di perangkat ini */
+const QR_DEF = ['Halo kak, terima kasih sudah menghubungi kami. Ada yang bisa kami bantu?', 'Baik kak, mohon ditunggu sebentar ya, kami cek dulu.', 'Boleh minta nomor pesanannya kak?', 'Terima kasih kak. Kalau ada pertanyaan lain, silakan chat lagi ya.'];
+let QR = (() => { try { const v = JSON.parse(localStorage.getItem('comet-qr')); return Array.isArray(v) ? v.filter(x => typeof x === 'string') : QR_DEF.slice(); } catch (e) { return QR_DEF.slice(); } })();
+const qrStore = () => { try { localStorage.setItem('comet-qr', JSON.stringify(QR)); } catch (e) {} };
+const qrLbl = x => x.length > 30 ? x.slice(0, 28).trim() + '…' : x;
+const qrMatch = v => { const q = String(v || '').replace(/^\//, '').trim().toLowerCase(); return QR.map((x, i) => ({ x, i })).filter(o => !q || o.x.toLowerCase().includes(q)); };
+function qrHtml(v) {
+  const sl = /^\//.test(v || ''), L = sl ? qrMatch(v) : QR.map((x, i) => ({ x, i }));
+  return `<div class="qr" id="qr" aria-label="Balasan cepat"><span class="qrl">Balasan cepat</span>${L.map(o => `<button type="button" class="qrc" data-qr="${o.i}" title="${esc(o.x)}">${esc(qrLbl(o.x))}</button>`).join('')}${sl && !L.length ? '<span class="qrl">Tidak ada yang cocok</span>' : ''}<button type="button" class="qrc qrm" data-act="qr-manage">Atur</button></div>`;
+}
+function qrUse(i, swap) {
+  const x = QR[i], rp = $('#reply'); if (x == null || !rp || rp.disabled) return;
+  rp.value = swap || !rp.value.trim() || /^\//.test(rp.value) ? x : rp.value.replace(/\s*$/, ' ') + x;
+  rp.focus(); rpSize(); qrRefresh();
+}
+function qrRefresh() { const el = $('#qr'), rp = $('#reply'); if (el) el.outerHTML = qrHtml(rp ? rp.value : ''); }
+function rpSize() { const rp = $('#reply'); if (!rp) return; rp.style.height = 'auto'; rp.style.height = Math.min(rp.scrollHeight + 2, 168) + 'px'; }
+function qrManage() {
+  const rp = $('#reply'), cur = rp && !/^\//.test(rp.value) ? rp.value.trim() : '';
+  $('#sheet').innerHTML = `<h3 id="sh-t">Balasan cepat</h3><p class="hint">Tersimpan di perangkat ini. Ketik / di kotak balas untuk mencari.</p><div class="qrlist">${QR.map((x, i) => `<div class="qri"><span>${esc(x)}</span><button type="button" class="sel-btn" data-act="qr-del" data-i="${i}">Hapus</button></div>`).join('') || '<p class="hint">Belum ada template.</p>'}</div>${cur ? `<button class="btn" data-act="qr-save">Simpan teks di kotak balas jadi template</button>` : '<p class="hint">Tulis balasan di kotak balas, lalu buka Atur lagi untuk menyimpannya.</p>'}<button class="btn sec" data-act="upd-close">Tutup</button>`;
+  $('#ovl').classList.add('show');
+}
+function qrSave() { const rp = $('#reply'), v = rp ? rp.value.trim() : ''; if (!v) return; if (!QR.includes(v)) QR.push(v); qrStore(); toast('Template disimpan'); qrManage(); qrRefresh(); }
+function qrDel(i) { if (QR[i] == null) return; QR.splice(i, 1); qrStore(); qrManage(); qrRefresh(); }
+document.addEventListener('click', e => { const b = e.target.closest('[data-qr]'); if (b) qrUse(+b.dataset.qr, false); });
+document.addEventListener('input', e => { if (e.target.id !== 'reply') return; rpSize(); const sl = /^\//.test(e.target.value); if (sl || e.target.dataset.sl === '1') qrRefresh(); e.target.dataset.sl = sl ? '1' : ''; });
 function reply(text) {
   const t = find(current); if (!t || t.status !== 'progress' || !text.trim()) return;
   if (dmLeft(t) != null && dmLeft(t) <= 0) return toast('Batas balas DM 24 jam sudah habis');
@@ -2831,7 +2955,7 @@ document.addEventListener('click', e => {
   if (b.dataset.per) { per = b.dataset.per; return isWide() ? renderDash() : render(); }
   if (b.dataset.nav) { if (b.dataset.nav === 'qa') { view = 'qa'; return render(); } if (b.dataset.nav === 'mon') { closeSheet(); view = 'mon'; return render(); } if (b.dataset.nav === 'dk') { closeSheet(); view = 'dk'; render(); return dkOpen(); } if (b.dataset.nav === 'promo') { closeSheet(); view = 'promo'; PM.f = null; PM.stat = null; PM.prev = null; render(); return pmLoad(); } if (b.dataset.nav === 'toko') { closeSheet(); view = 'toko'; PT.sel = null; render(); return ptLoad(); } if (b.dataset.nav === 'pros') { view = 'pros'; render(); return prDo('list'); } if (b.dataset.nav === 'kon') { view = 'kon'; render(); return koDo('list'); } if (isDesk() && b.dataset.nav !== 'dash') current = null; return go(b.dataset.nav === 'dash' ? 'dash' : 'list'); }
   const a = b.dataset.act;
-  if (a === 'g-in') gIn(); else if (a === 'sim-new') simNew(); else if (a === 'sim-again') simAgain(); else if (a === 'solve') solve();
+  if (a === 'g-in') gIn(); else if (a === 'sim-new') simNew(); else if (a === 'sim-again') simAgain(); else if (a === 'solve') solve(); else if (a === 'undo') solveUndo(); else if (a === 'qr-manage') qrManage(); else if (a === 'qr-save') qrSave(); else if (a === 'qr-del') qrDel(+b.dataset.i);
   else if (a === 'send') reply($('#reply').value);
   else if (a === 'handback') { const hb = find(current); if (hb && !busy.has(hb.id)) handbackLive(hb); }
   else if (a === 'takeover') { const tk = find(current); if (tk && !busy.has(tk.id)) takeoverLive(tk); }
@@ -2849,7 +2973,12 @@ document.addEventListener('change', e => {
 });
 // Kirim pakai Enter. Sengaja tanpa <form>: jendela preview yang disandbox memblokir submit form.
 document.addEventListener('keydown', e => {
-  if (e.target.id === 'reply' && e.key === 'Enter' && !e.isComposing) { e.preventDefault(); reply(e.target.value); }
+  if (e.target.id === 'reply' && e.key === 'Enter' && !e.isComposing && !e.shiftKey) {
+    e.preventDefault();
+    if (/^\//.test(e.target.value)) { const m = qrMatch(e.target.value); if (m.length) qrUse(m[0].i, true); return; }
+    reply(e.target.value);
+  }
+  if (e.key === '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && !e.target.isContentEditable && $('#q') && !e.metaKey && !e.ctrlKey) { e.preventDefault(); $('#q').focus(); }
   if ((e.target.id === 'lg-pass' || e.target.id === 'lg-email') && e.key === 'Enter' && !e.isComposing) { e.preventDefault(); login(); }
 });
 
