@@ -1191,10 +1191,254 @@ body:has(#dk.show) .rsz{display:none!important}
   .rail .ava{align-self:flex-start;margin-left:10px}
 }
 @media (max-width:1279px){.rail .rg{display:none}}
+/* ===== Comet v2: minimalis, satu aksen hijau ===== */
+.app.v2{--g:#1F7A55;--gh:#18664A;--gt:#E4F1EA;--ink:#17201B;--mu2:#6E7871;--ln2:#E6E9E4;--soft:#F4F6F3;--amb:#A35F00;--red:#C13B2A;--cv:#ECEFEA;color:var(--ink);background:#fff}
+body:has(.app.v2:not(.lgm)){background:#fff}
+.app.v2 :focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.app.v2 .i{stroke-width:1.9}
+/* avatar inisial: warna lembut, tetap terbaca */
+.app.v2 :is(.rav,.dav){flex:none;display:grid;place-items:center;border-radius:50%;font-weight:700;color:#2B3A31;background:#E7ECE6}
+.app.v2 :is(.rav,.dav).t1{background:#E4F1EA;color:#1F5E44}.app.v2 :is(.rav,.dav).t2{background:#F3EBDD;color:#7A5418}
+.app.v2 :is(.rav,.dav).t3{background:#E6EAF3;color:#34466E}.app.v2 :is(.rav,.dav).t4{background:#F1E6EA;color:#7A3550}
+.app.v2 :is(.rav,.dav).t5{background:#E8EEE0;color:#4B5E21}
+
+/* ---- daftar: header, cari, tab teks ---- */
+.app.v2 .left{background:#fff}
+.app.v2 .left .screen{background:#fff}
+.app.v2 .mh{padding:18px 20px 6px;background:#fff;color:var(--ink)}
+.app.v2 .mh1{gap:10px}
+.app.v2 .mh1 h1{font-size:22px;font-weight:700;letter-spacing:-.02em;color:var(--ink);margin:0}
+.app.v2 .mh1 img,.app.v2 .mh1 svg:not(.i){width:26px;height:26px}
+.app.v2 .mh2{margin:2px 0 0;font-size:13px;color:var(--mu2);font-weight:500}
+.app.v2 .qwrap{padding:10px 20px 0}
+.app.v2 .qbox{height:40px;border-radius:10px;background:var(--soft);border:1px solid transparent}
+.app.v2 .qbox:focus-within{background:#fff;border-color:var(--g)}
+.app.v2 .qbox kbd{background:#fff}
+.app.v2 .pull{margin:12px 20px 0;padding:0}
+.app.v2 .tabs{background:none;box-shadow:none;padding:0;gap:22px;border-radius:0;border-bottom:1px solid var(--ln2);width:auto}
+.app.v2 .tab{flex:none;background:none;border-radius:0;padding:10px 0 11px;margin-bottom:-1px;border-bottom:2px solid transparent;color:var(--mu2);font-weight:600;font-size:14px;gap:6px}
+.app.v2 .tab .n{background:none;color:inherit;font-weight:600;min-width:0;height:auto;padding:0;font-size:13px}
+.app.v2 .tab[aria-selected=true]{background:none;color:var(--ink);border-bottom-color:var(--g)}
+.app.v2 .tab[aria-selected=true] .n{background:none;color:var(--g)}
+.app.v2 .tab .wd{box-shadow:none}
+.app.v2 .tab .wd.on{background:var(--g)}
+/* bar filter */
+.app.v2 .fbar{display:flex;align-items:center;gap:10px;padding:12px 20px 4px;min-height:44px}
+.app.v2 .fbtn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--ln2);font-size:13px;font-weight:600;color:var(--ink);touch-action:manipulation}
+.app.v2 .fbtn svg{width:15px;height:15px}
+.app.v2 .fbtn:hover,.app.v2 .fbtn[aria-expanded=true]{border-color:#C9CFC7;background:var(--soft)}
+.app.v2 .fbtn.on{border-color:var(--g);color:var(--g)}
+.app.v2 .fbtn .fn{background:var(--g);color:#fff;border-radius:99px;min-width:18px;height:18px;font-size:11px;display:inline-grid;place-items:center;padding:0 5px;font-variant-numeric:tabular-nums}
+.app.v2 .fcnt{flex:1;min-width:0;font-size:12.5px;color:var(--mu2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app.v2 .fbar .sel-tools{padding:0;margin:0;display:flex;gap:6px}
+.app.v2 .sel-btn{height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--ln2);background:#fff;color:var(--ink);font-size:13px;font-weight:600}
+.app.v2 .sel-btn[aria-pressed=true]{border-color:var(--ink)}
+.app.v2 .chips{flex-wrap:wrap;overflow:visible;padding:6px 20px 4px;gap:6px}
+.app.v2 .fc{border-radius:8px;border:1px solid var(--ln2);background:#fff;color:var(--ink);font-weight:600;box-shadow:none}
+.app.v2 .fc[aria-pressed=true],.app.v2 .fc.on{background:var(--gt);border-color:var(--gt);color:var(--g)}
+.app.v2 .bnw{padding:8px 20px 0}
+/* ---- baris tiket ---- */
+.app.v2 .list.rows{display:flex;flex-direction:column;gap:0;padding:6px 8px 24px;grid-template-columns:none}
+.app.v2 .card.rw{display:flex;align-items:flex-start;gap:12px;width:100%;padding:13px 12px;border:0;border-radius:12px;background:#fff;box-shadow:none;color:var(--ink);text-align:left;transform:none;position:relative;outline:0;transition:background-color .12s}
+.app.v2 .card.rw+.card.rw::before{content:'';position:absolute;left:60px;right:12px;top:0;border-top:1px solid var(--ln2)}
+.app.v2 .card.rw:hover{background:var(--soft)}
+.app.v2 .card.rw:hover::before,.app.v2 .card.rw:hover+.card.rw::before,.app.v2 .card.rw.sel::before,.app.v2 .card.rw.sel+.card.rw::before{border-color:transparent}
+.app.v2 .card.rw.sel{background:#fff;outline:0;box-shadow:0 1px 2px rgba(23,32,27,.06),0 6px 20px rgba(23,32,27,.08);z-index:1}
+.app.v2 .card.rw.wait,.app.v2 .list .card.rw.wait{background:#fff;color:var(--ink);box-shadow:none;border:0}
+.app.v2 .card.rw.wait:hover{background:var(--soft)}
+.app.v2 .card.rw.wait.sel{box-shadow:0 1px 2px rgba(23,32,27,.06),0 6px 20px rgba(23,32,27,.08)}
+.app.v2 .card.rw.picked{background:var(--gt)}
+.app.v2 .card.rw:focus-visible{outline:2px solid var(--g);outline-offset:-2px}
+.app.v2 .rav{width:36px;height:36px;font-size:14px;margin-top:1px}
+.app.v2 .rbd{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.app.v2 .rl1{display:flex;align-items:center;gap:8px;min-width:0}
+.app.v2 .rn{font-size:14.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.app.v2 .rs{display:inline-flex;align-items:center;gap:5px;flex:none;font-size:12.5px;color:var(--mu2);font-weight:500}
+.app.v2 .rs .sic{width:16px;height:16px;border-radius:4px;font-size:9px}
+.app.v2 .rsn{font-size:13.5px;line-height:1.4;color:#4A544D;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app.v2 .card.rw.wait .rsn{color:var(--ink);font-weight:600}
+.app.v2 .rl3{display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-height:0}
+.app.v2 .rl3:not(:has(*:not(:empty))){display:none}
+.app.v2 .rsl{font-size:12px;font-weight:600}
+.app.v2 .rsl:empty{display:none}
+.app.v2 .rsl.sl-bad{color:var(--red)}.app.v2 .rsl.sl-warn{color:var(--amb)}
+.app.v2 .rl3 .aichip{margin:0}
+.app.v2 .rl3 .flag{background:var(--soft);color:var(--mu2);font-weight:600;padding:2px 8px;font-size:11.5px}
+.app.v2 .rl3 .pp{margin-left:0}
+.app.v2 .rl3 .badge{padding:2px 8px;font-size:11px}
+.app.v2 .rr{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:6px;padding-top:2px}
+.app.v2 .rt{font-size:12.5px;font-weight:600;color:var(--mu2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.app.v2 .rt.warn{color:var(--amb)}.app.v2 .rt.crit{color:var(--red)}
+.app.v2 .card.rw.wait .rt{color:var(--ink)}
+.app.v2 .card.rw.wait .rt.warn{color:var(--amb)}.app.v2 .card.rw.wait .rt.crit{color:var(--red)}
+.app.v2 .rr .cnt{background:var(--g);color:#fff;font-size:11px;font-weight:700;min-width:20px;height:20px;padding:0 6px;border-radius:99px;display:inline-grid;place-items:center;font-variant-numeric:tabular-nums}
+.app.v2 .sec{margin:14px 12px 4px;font-size:12.5px;font-weight:600;color:var(--mu2)}
+.app.v2 .sec svg.i{display:none}
+.app.v2 .sec .cnt{background:none;color:var(--g);font-weight:700;padding:0;min-width:0}
+.app.v2 .empty{padding:48px 24px;color:var(--mu2);text-align:center;line-height:1.6}
+.app.v2 .more{color:var(--mu2);font-size:12.5px;text-align:center;padding:12px}
+@media (prefers-reduced-motion:reduce){.app.v2 .card.rw{transition:none}}
+
+/* ---- percakapan ---- */
+.app.v2 .pane{background:#fff}
+.app.v2 .dmain>.hero,.app.v2 .hero:has(.dh){background:#fff!important;color:var(--ink);border-radius:0;padding:14px 20px!important;border-bottom:1px solid var(--ln2)}
+.app.v2 .hero:has(.dh)::after{display:none}
+.app.v2 .dh{gap:12px}
+.app.v2 .dh .back{color:var(--ink);background:none}
+.app.v2 .dav{width:40px;height:40px;font-size:15px}
+.app.v2 .dh .name{color:var(--ink);font-size:18px;font-weight:700;letter-spacing:-.01em;margin:0}
+.app.v2 .dh .meta{color:var(--mu2);font-size:12.5px;margin-top:1px}
+.app.v2 .hinfo{flex:none;height:34px;padding:0 14px;border-radius:99px;border:1px solid var(--ln2);font-size:13px;font-weight:600;color:var(--ink);touch-action:manipulation}
+.app.v2 .hinfo:hover{border-color:#C9CFC7}
+.app.v2 .hinfo[aria-pressed=true]{background:var(--soft);border-color:var(--soft)}
+.app.v2 .hsolve{height:34px;padding:0 16px;background:var(--g);border:0;color:#fff;font-weight:700;font-size:13px}
+.app.v2 .hsolve:hover{background:var(--gh)}
+.app.v2 .dh .badge{background:var(--soft);color:var(--mu2)}
+.app.v2 .thread{background:#fff;gap:8px}
+.app.v2 .msg{font-size:14px;line-height:1.5;padding:9px 14px;border-radius:16px;box-shadow:none}
+.app.v2 .msg.c{background:var(--soft);color:var(--ink);border-bottom-left-radius:5px}
+.app.v2 .msg.a{background:var(--g);color:#fff;border-bottom-right-radius:5px}
+.app.v2 .msg.a.ai{background:#EEF0FA;color:var(--ink)}
+.app.v2 .msg time{font-weight:500;opacity:.7}
+.app.v2 .composer{background:#fff;border-top:1px solid var(--ln2);gap:8px;position:relative}
+.app.v2 .wline{font-size:12.5px;font-weight:600;color:var(--amb)}
+.app.v2 .wline.crit{color:var(--red)}
+.app.v2 .wline .v{font-variant-numeric:tabular-nums}
+.app.v2 .cin{gap:8px;align-items:flex-end}
+.app.v2 .cin :is(textarea,input){border:1px solid var(--ln2);background:var(--soft);border-radius:14px;padding:11px 14px;font-size:15px;line-height:1.45;box-shadow:none}
+.app.v2 .cin textarea:focus{background:#fff;border-color:var(--g);box-shadow:0 0 0 3px rgba(31,122,85,.12)}
+.app.v2 .send{width:44px;height:44px;background:var(--g);color:#fff}
+.app.v2 .send:not(:disabled):hover{background:var(--gh)}
+.app.v2 .rhint{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 2px;font-size:12px;color:var(--mu2)}
+.app.v2 .qro{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--g);padding:4px 2px;touch-action:manipulation}
+.app.v2 .qro kbd{font:inherit;font-size:11px;color:var(--mu2);border:1px solid var(--ln2);border-radius:5px;padding:0 5px}
+.app.v2 .qr0{display:none}
+.app.v2 .qrp{position:absolute;left:16px;right:16px;bottom:calc(100% - 4px);max-width:520px;max-height:min(320px,50vh);overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;flex-wrap:nowrap;gap:0;padding:6px;background:#fff;border:1px solid var(--ln2);border-radius:14px;box-shadow:0 12px 32px rgba(23,32,27,.14);z-index:5}
+.app.v2 .qrt{display:flex;align-items:center;justify-content:space-between;padding:6px 10px 4px;font-size:12px;font-weight:600;color:var(--mu2)}
+.app.v2 .qrt .qrm{font-size:12.5px;font-weight:600;color:var(--g);background:none;border:0;padding:2px 0}
+.app.v2 .qrp .qrc{display:block;width:100%;text-align:left;white-space:normal;background:none;border:0;border-radius:10px;padding:9px 10px;font-size:13.5px;line-height:1.4;color:var(--ink)}
+.app.v2 .qrp .qrc:first-of-type{background:var(--soft)}
+.app.v2 .qrp .qrc:hover{background:var(--gt)}
+.app.v2 .qre{padding:10px;font-size:13px;color:var(--mu2)}
+/* detail tiket: hanya tampil saat Info aktif */
+.app.v2 .dwrap:not(.info) .dside{display:none}
+.app.v2.desk .dwrap:not(.info){grid-template-columns:minmax(0,1fr)}
+.app.v2.desk .dside{background:#fff;border-left:1px solid var(--ln2);margin:0;border-radius:0}
+.app.v2.desk .dside .panel,.app.v2.desk .dside .cust{background:var(--soft)}
+.app.v2 .dside .stt{text-transform:none;letter-spacing:0;font-size:13px;font-weight:600;color:var(--mu2)}
+/* panel kosong */
+.app.v2 .ph2{flex:1;display:grid;place-items:center;padding:32px;background:#fff;overflow-y:auto}
+.app.v2 .phc{width:100%;max-width:380px}
+.app.v2 .phc h2{margin:0;font-size:20px;font-weight:700;letter-spacing:-.01em}
+.app.v2 .phc>p{margin:4px 0 18px;color:var(--mu2)}
+.app.v2 .phgo{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;padding:14px 16px;border-radius:12px;background:var(--g);color:#fff;font-weight:700;font-size:14.5px;text-align:left}
+.app.v2 .phgo small{font-weight:500;font-size:12.5px;opacity:.85}
+.app.v2 .phgo:hover{background:var(--gh)}
+.app.v2 .phl{margin-top:24px}
+.app.v2 .phl h3{margin:0 0 4px;font-size:13px;font-weight:600;color:var(--mu2);display:flex;gap:6px}
+.app.v2 .phl h3 span{color:var(--red)}
+.app.v2 .phl button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:10px 0;border-top:1px solid var(--ln2);text-align:left}
+.app.v2 .phl button:first-of-type{border-top:0}
+.app.v2 .phl b{display:block;font-size:14px}.app.v2 .phl small{color:var(--mu2);font-size:12.5px}
+.app.v2 .phl .dl{color:var(--red);font-weight:600;font-size:13px;font-variant-numeric:tabular-nums}
+.app.v2 .phl button:hover b{text-decoration:underline}
+
+/* ---- dashboard ---- */
+.app.v2 .screen.db{background:#fff;padding:24px 28px 40px}
+.app.v2 .db h1{font-size:22px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.app.v2 .db-badge{display:none}
+.app.v2 .db-chip{border-radius:8px;border:1px solid var(--ln2);background:#fff;color:var(--mu2);font-weight:600;box-shadow:none}
+.app.v2 .db-chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.app.v2 .db-c,.app.v2 .db-new{background:#fff;border:0;box-shadow:none;border-radius:0;padding:0}
+.app.v2 .db-k{gap:0;margin:20px 0 8px;border-top:1px solid var(--ln2);border-bottom:1px solid var(--ln2)}
+.app.v2 .db-k>.db-c{padding:18px 20px 18px 0}
+.app.v2 .db-k>.db-c+.db-c{padding-left:20px;border-left:1px solid var(--ln2)}
+.app.v2 .db-k b{font-size:30px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.app.v2 .db-k .db-c[data-low] b{color:var(--red)}
+.app.v2 .db-m{color:var(--mu2);font-weight:500}
+.app.v2 .db-kb{border-radius:0}
+.app.v2 .db-kb:hover{background:var(--soft)}
+.app.v2 .db-kb b{color:var(--red)}
+.app.v2 .db-red{color:var(--mu2)}
+.app.v2 .db-pb i{background:var(--g)}
+.app.v2 .db-2{gap:40px;margin-top:28px}
+.app.v2 .db-2>.db-c>.db-r b,.app.v2 .db-2>.db-c>b,.app.v2 .db>.db-c>.db-r b{font-size:15px;font-weight:700}
+.app.v2 .db-pk{font-weight:600;color:var(--ink)}
+.app.v2 .db-hrs i{background:#DDE2DB;border-radius:4px}
+.app.v2 .db-hrs i.pk{background:var(--g)}
+.app.v2 .db-bars i{background:#DDE2DB}
+.app.v2 .db-late b{color:var(--red)}
+.app.v2 .db-late button{border-top-color:var(--ln2)}
+.app.v2 .db table th{font-weight:600;color:var(--mu2);text-transform:none;letter-spacing:0}
+.app.v2 .db table td,.app.v2 .db table th{border-color:var(--ln2)}
+.app.v2 .db-low{color:var(--red)}
+.app.v2 .db-k2{margin-top:28px}
+.app.v2 .db>.db-c:last-child{margin-top:32px}
+@media (max-width:767px){
+  .app.v2 .screen.db{padding:16px 16px 32px}
+  .app.v2 .db-k>.db-c:nth-child(odd){padding-left:0;border-left:0}
+  .app.v2 .db-k>.db-c:nth-child(n+3){border-top:1px solid var(--ln2)}
+  .app.v2 .db-k b{font-size:24px}
+}
+
+/* ---- desktop: panel putih melayang di atas kanvas, menu berlabel ---- */
+@media (min-width:1100px){
+  body:has(.app.v2.desk){background:var(--cv,#ECEFEA);padding:0}
+  .app.v2.desk{--rw:76px;margin:14px;width:calc(100% - 28px);height:calc(100dvh - 28px);max-width:none;border-radius:20px;background:#fff;padding:0;overflow:hidden;transform:translateZ(0);box-shadow:0 1px 2px rgba(23,32,27,.05),0 18px 48px rgba(23,32,27,.10)}
+  .app.v2.desk .rail{width:var(--rw);background:#fff;border-right:1px solid var(--ln2);padding:16px 10px;gap:2px;align-items:center}
+  .app.v2.desk .rail .logo{margin:0 0 14px}
+  .app.v2.desk .rail .rg{display:none}
+  .app.v2.desk .rail .rb{width:48px;height:44px;border-radius:10px;color:var(--mu2);flex-direction:row;justify-content:center;gap:12px;padding:0}
+  .app.v2.desk .rail .rb:hover{background:var(--soft);color:var(--ink)}
+  .app.v2.desk .rail .rb[aria-current=page]{background:var(--gt);color:var(--g)}
+  .app.v2.desk .rail .rb.out{color:var(--mu2)}
+  .app.v2.desk .rail .rb.wt::after{background:var(--g);box-shadow:0 0 0 2px #fff;top:8px;right:9px}
+  .app.v2.desk .left{border-radius:0;border-right:1px solid var(--ln2);background:#fff}
+  .app.v2.desk .pane{border-radius:0;background:#fff}
+  .app.v2.desk.gm .pane{border-radius:0}
+  .app.v2.desk :is(#mon,#qa,#pros,#kon,#toko,#promo,#dk){inset:0 0 0 var(--rw);border-radius:0}
+  .app.v2.desk #brail.show{border-radius:0;margin:0}
+  .app.v2.desk:not(.gm) .left .mh{padding:20px 20px 6px}
+  .app.v2.desk:not(.gm) .left .mh1 h1{font-size:22px}
+  .app.v2.desk .dmain>.hero{padding:14px 28px!important}
+  .app.v2.desk .pane .thread{padding:20px max(28px,calc((100% - 760px) / 2))}
+  .app.v2.desk .pane .composer{padding:12px max(28px,calc((100% - 760px) / 2)) 16px}
+  .app.v2.desk .dmain>.hero .ava2{display:none}
+}
+@media (min-width:1280px){
+  .app.v2.desk{--rw:208px}
+  .app.v2.desk .rail{align-items:stretch;padding:18px 12px}
+  .app.v2.desk .rail .logo{margin:0 0 18px 10px}
+  .app.v2.desk .rail .rb{width:auto;justify-content:flex-start;padding:0 12px;font-size:14px;font-weight:600}
+  .app.v2.desk .rail .rb span{display:inline}
+  .app.v2.desk .rail .rb.wt::after{top:50%;right:12px;transform:translateY(-50%)}
+  .app.v2.desk .rail .rg{display:block;height:14px;font-size:0;margin:0}
+}
+
+/* ---- HP: menu bawah ikon di atas label ---- */
+@media (max-width:767px){
+  .app.v2 .nav{gap:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--ln2);background:#fff}
+  .app.v2 .nav button{flex:1;flex-direction:column;gap:3px;padding:6px 2px;border-radius:10px;background:none;font-size:11px;font-weight:600;color:var(--mu2);touch-action:manipulation}
+  .app.v2 .nav button svg.i{width:22px;height:22px}
+  .app.v2 .nav button[aria-current=page]{background:none;color:var(--g)}
+  .app.v2 .nav button.wt::after{position:absolute;margin:0 0 0 16px;width:7px;height:7px;background:var(--g)}
+  .app.v2 .nav button{position:relative}
+  .app.v2 .mh{padding:calc(14px + env(safe-area-inset-top)) 16px 4px}
+  .app.v2 .qwrap,.app.v2 .fbar,.app.v2 .chips,.app.v2 .bnw{padding-left:16px;padding-right:16px}
+  .app.v2 .pull{margin:10px 16px 0}
+  .app.v2 .list.rows{padding:4px 4px 20px}
+  .app.v2 .hero:has(.dh){padding:calc(10px + env(safe-area-inset-top)) 12px 10px!important}
+  .app.v2 .dh{gap:8px}
+  .app.v2 .dav{width:34px;height:34px;font-size:13px}
+  .app.v2 .dh .name{font-size:16px}
+  .app.v2 .hinfo,.app.v2 .hsolve{height:32px;padding:0 12px}
+  .app.v2 .dh #ppd{display:none}
+  .app.v2 .dwrap.info .dside{display:contents}
+}
 </style>
 </head>
 <body>
-<div class="app" id="app">
+<div class="app v2" id="app">
   <aside class="rail" id="rail" aria-label="Menu">
     <div class="logo" aria-hidden="true"><span class="cmt"><i class="tl t1"></i><i class="tl t2"></i><i class="tl t3"></i><i class="sp s1"></i><i class="sp s2"></i><i class="sp s3"></i><img src="comet.png" alt=""></span></div>
     <div class="rg" aria-hidden="true">Kerja</div>
@@ -1222,7 +1466,7 @@ body:has(#dk.show) .rsz{display:none!important}
     <button data-nav="dash"><svg class="i" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 16v-5M12 16V8M17 16v-3"/></svg>Dashboard</button>
     <button data-nav="qa"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Audit QA</button>
     <button data-nav="pros"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>Prospek</button>
-    <button data-act="menu"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Pengaturan</button>
+    <button data-act="menu"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Lainnya</button>
   </nav>
   </div>
   <div class="rsz" id="rsz" role="separator" aria-orientation="vertical" aria-label="Geser untuk mengubah lebar daftar chat" tabindex="0" title="Geser untuk mengubah lebar · klik dua kali untuk ukuran awal"></div>
@@ -2096,17 +2340,21 @@ const srcPill = a => `<span class="srcw"><span class="src${socOf(a) ? ' solo' : 
 const badge = s => `<span class="badge b-${s}"><i></i>${STATUS[s]}</span>`;
 const flags = t => `<span class="flags">${t.tags.map(k => `<span class="flag">${FLAG}${catN(k)}</span>`).join('')}</span>`;
 
+const avTint = v => { let h = 0; for (const c of String(v || '')) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h % 6; };
+const avIni = v => esc((String(v || '?').trim().charAt(0) || '?').toUpperCase());
+const slTxt = i => i.cls === 'bad' ? 'Lewat SLA' : i.cls === 'warn' ? 'Dekat batas SLA' : '';
 function card(t) {
   const d = durs(t, Date.now()), last = t.msgs[t.msgs.length - 1];
   const kind = t.status === 'open' ? 'open' : t.status === 'progress' ? 'prog' : 'total';
-  const lbl = t.status === 'open' ? 'menunggu' : t.status === 'progress' ? 'ditangani' : 'total';
-  const w = waiting(t), pd = w ? pend(t) : null, un = w && unread(t);
-  const ribbon = w ? `<div class="ribbon" data-w="${t.id}"><span class="l"><svg class="i" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Menunggu balasan Anda</span><span class="v" data-t="${t.id}:wait">${fmt(Date.now() - pd.since)}</span></div>` : '';
-  return `<button class="card${w ? ' wait' : ''}${isWide() && view !== 'dash' && t.id === current ? ' sel' : ''}" data-open="${t.id}" aria-label="Tiket ${t.id} dari ${esc(t.cust)}, sumber ${esc(appOf(t.app).name)}, ${STATUS[t.status]}${w ? ', customer membalas' + (un ? ', ' + pd.n + ' pesan baru' : '') : ''}">
-    <div class="r1"><span style="display:flex;align-items:center">${srcPill(t.app)}${brTag(t)}</span><span style="display:flex;align-items:center">${isAiT(t) ? `<span class="aichip">${AI_LOGO}Nebula AI</span>` : ''}${un ? `<span class="cnt">${pd.n > 99 ? '99+' : pd.n}</span>` : ''}${Q ? badge(t.status) : ''}</span></div>
-    <div class="name">${esc(t.cust)}</div><div class="meta">masuk ${when(t.createdAt)}</div>
-    <p class="snip">${esc(last ? last.t : (t.snip || ''))}</p>${socMeta(t)}
-    <div class="r3"><span class="r3l">${flags(t)}${ppHtml(t)}</span><span class="timer" data-t="${t.id}:${kind}" data-sla="${t.status === 'open' ? t.id : ''}"><small>${lbl}</small><span class="v">${fmt(d[kind])}</span></span></div>${ribbon}
+  const w = waiting(t), pd = w ? pend(t) : null, un = w && unread(t), sl = slaInfo(t);
+  const tm = w ? `<span class="rt" data-t="${t.id}:wait"><span class="v">${fmt(Date.now() - pd.since)}</span></span>`
+    : `<span class="rt" data-t="${t.id}:${kind}" data-sla="${t.status === 'open' ? t.id : ''}"><span class="v">${fmt(d[kind])}</span></span>`;
+  return `<button class="card rw${w ? ' wait' : ''}${isWide() && view !== 'dash' && t.id === current ? ' sel' : ''}" data-open="${t.id}" aria-label="Tiket ${t.id} dari ${esc(t.cust)}, sumber ${esc(appOf(t.app).name)}, ${STATUS[t.status]}${w ? ', customer membalas' + (un ? ', ' + pd.n + ' pesan baru' : '') : ''}">
+    <span class="rav t${avTint(t.cust)}" aria-hidden="true">${avIni(t.cust)}</span>
+    <span class="rbd"><span class="rl1"><b class="rn">${esc(t.cust)}</b>${brTag(t)}<span class="rs">${srcIcon(t.app)}<span>${esc(appOf(t.app).name)}</span></span></span>
+      <span class="rsn">${esc(last ? last.t : (t.snip || ''))}</span>
+      <span class="rl3"><span class="rsl sl-${sl.cls}" data-sl2="${t.id}">${slTxt(sl)}</span>${isAiT(t) ? `<span class="aichip">${AI_LOGO}Nebula AI</span>` : ''}${t.tags && t.tags.length ? flags(t) : ''}${ppHtml(t)}${socMeta(t)}${Q ? badge(t.status) : ''}</span></span>
+    <span class="rr">${tm}${un ? `<span class="cnt">${pd.n > 99 ? '99+' : pd.n}</span>` : ''}</span>
   </button>`;
 }
 
@@ -2142,25 +2390,43 @@ function renderList() {
   }
   const emptyTxt = Q ? `Tidak ada tiket ${STATUS[tab]} yang cocok dengan "${esc(Q)}".` : { open: 'Tidak ada tiket baru.<br>Chat masuk dari semua aplikasi akan muncul di sini.', progress: 'Belum ada tiket yang sedang ditangani.', resolved: 'Belum ada tiket yang selesai.' }[tab];
   $('#view').innerHTML = `<div class="screen">
-    <header class="mh">${brPill()}<div class="mh1">${COMET}<h1>Inbox</h1>${connPill()}<button class="bell${upd ? ' has' : ''}" data-act="bell" aria-label="${upd ? 'Notifikasi: versi baru tersedia' : 'Notifikasi: tidak ada pembaruan'}"><svg class="i" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><i class="dot"></i></button></div>${isDesk() && detailVisible() ? '<button class="alltk" data-act="all">← Semua tiket</button>' : ''}<p class="mh2">${cnt('open')} menunggu · ${cnt('progress')} ditangani${src === 'all' ? '' : ' · ' + esc(appOf(src).name)}</p></header>
+    <header class="mh">${brPill()}<div class="mh1">${COMET}<h1>Inbox</h1>${connPill()}<button class="bell${upd ? ' has' : ''}" data-act="bell" aria-label="${upd ? 'Notifikasi: versi baru tersedia' : 'Notifikasi: tidak ada pembaruan'}"><svg class="i" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><i class="dot"></i></button></div><p class="mh2">${cnt('open')} baru, ${cnt('progress')} ditangani${src === 'all' ? '' : ', ' + esc(appOf(src).name)}</p></header>
     <div class="qwrap">${searchHtml()}</div>
     <div class="pull"><div class="tabs" role="tablist">${['open', 'progress', 'resolved'].map(k => `<button class="tab" role="tab" data-tab="${k}" aria-selected="${tab === k}">${STATUS[k]}<span class="n">${cnt(k)}</span>${k === 'progress' ? `<i class="wd${pool.some(waiting) ? ' on' : ''}" aria-hidden="true"></i>` : ''}</button>`).join('')}</div></div>
-    <div class="chips" aria-label="Filter aplikasi sumber">${srcChips()}</div>
-    ${bridgeBanner() ? `<div style="padding:12px 16px 0">${bridgeBanner()}</div>` : ''}
-    ${selToolsHtml()}<div class="vt"><span>${total} tiket · urut ${tab === 'open' ? 'SLA mendesak' : 'terbaru'}</span><span class="seg2" role="group" aria-label="Tampilan daftar"><button data-lay="card" aria-pressed="${LAYOUT === 'card'}">Kartu</button><button data-lay="list" aria-pressed="${LAYOUT === 'list'}">List</button></span></div>
-    <div class="list${LAYOUT === 'list' || (isDesk() && detailVisible()) ? ' compact' : ' kgrid'}">${items.length ? (LAYOUT !== 'list' && !(isDesk() && detailVisible()) ? items.map(kcard).join('') : (listHtml || items.map(card).join(''))) : `<div class="empty">${MODE === 'live' && !loaded ? 'Memuat tiket…' : emptyTxt}</div>`}${tab === 'resolved' && total > items.length ? `<div class="more">Menampilkan ${items.length} dari ${total} tiket terbaru</div>` : ''}</div>
+    <div class="fbar"><button type="button" class="fbtn${nFil() ? ' on' : ''}" data-act="filters" aria-expanded="${FOPEN}" aria-controls="fchips"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filter${nFil() ? `<span class="fn">${nFil()}</span>` : ''}</button><span class="fcnt">${total} tiket, ${tab === 'open' ? 'paling lama di atas' : 'terbaru di atas'}</span>${selToolsHtml()}</div>
+    ${FOPEN ? `<div class="chips" id="fchips" aria-label="Filter tiket">${srcChips()}</div>` : ''}
+    ${bridgeBanner() ? `<div class="bnw">${bridgeBanner()}</div>` : ''}
+    <div class="list rows">${items.length ? (listHtml || items.map(card).join('')) : `<div class="empty">${MODE === 'live' && !loaded ? 'Memuat tiket…' : emptyTxt}</div>`}${tab === 'resolved' && total > items.length ? `<div class="more">Menampilkan ${items.length} dari ${total} tiket terbaru</div>` : ''}</div>
     ${MODE === 'demo' ? `<button class="demo" data-act="sim-new"><b>DEMO</b> · ${tab === 'progress' ? 'Simulasi customer membalas' : 'Simulasi chat masuk'}</button>` : ''}
   </div>`;
   selDecorate();
 }
 
+let FOPEN = false;
+let INFO = (() => { try { return localStorage.getItem('comet-info') === '1'; } catch (e) { return false; } })();
+const nFil = () => (src !== 'all') + LATE + AIF + !!PIC + !!AGE + (CH !== 'all');
+function phPane() {
+  const now = Date.now(), opens = TK().filter(t => t.status === 'open' && inCh(t)).sort((x, y) => x.createdAt - y.createdAt), oldest = opens[0];
+  const late = opens.filter(t => now - t.createdAt > SLA_CRIT);
+  return `<div class="ph2"><div class="phc"><h2>Pilih tiket di kiri</h2><p>${opens.length ? `${opens.length} tiket baru menunggu.` : 'Tidak ada tiket baru.'}</p>
+    ${oldest ? `<button type="button" class="phgo" data-open="${oldest.id}">Ambil tiket tertua<small>${esc(oldest.cust)}, ${esc(appOf(oldest.app).name)}, menunggu ${fmt(now - oldest.createdAt)}</small></button>` : ''}
+    ${late.length ? `<div class="phl"><h3>Lewat SLA <span>${late.length}</span></h3>${late.slice(0, 4).map(t => `<button type="button" data-open="${t.id}"><span><b>${esc(t.cust)}</b><small>${esc(appOf(t.app).name)}</small></span><span class="dl">+${fmt(now - t.createdAt - SLA_CRIT)}</span></button>`).join('')}</div>` : ''}</div></div>`;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act="filters"],[data-act="info"],[data-act="qr-open"]'); if (!b) return;
+  const a = b.dataset.act;
+  if (a === 'filters') { FOPEN = !FOPEN; if (!FOPEN) SRC_OPEN = false; isWide() ? renderListKeep() : render(); const f = document.querySelector('[data-act="filters"]'); if (f) f.focus(); return; }
+  if (a === 'info') { INFO = !INFO; try { localStorage.setItem('comet-info', INFO ? '1' : '0'); } catch (x) {} const dw = document.querySelector('.dwrap'); if (dw) dw.classList.toggle('info', INFO); b.setAttribute('aria-pressed', INFO); return; }
+  if (a === 'qr-open') { const rp = $('#reply'); if (!rp || rp.disabled) return; if (!/^\//.test(rp.value)) rp.value = '/'; rp.dataset.sl = '1'; rp.focus(); rp.setSelectionRange(rp.value.length, rp.value.length); qrRefresh(); }
+});
+
 function renderDetail() {
   const t = find(current);
-  if (!t) { if (isWide()) { $('#pane').innerHTML = PH; return; } go('list'); return; }
+  if (!t) { if (isWide()) { $('#pane').innerHTML = phPane(); return; } go('list'); return; }
   const d = durs(t, Date.now());
   let foot = '';
   if (t.status === 'progress') {
-    foot = `<div class="composer cp"><div id="aistrip">${aiStripHtml(t)}</div>${qrHtml()}<div class="cin"><textarea id="reply" rows="1" placeholder="${aiOwned(t) ? 'Ambil alih untuk membalas…' : `Tulis balasan ke ${esc(t.cust.split(' ')[0])}…`}"${aiOwned(t) ? ' disabled' : ''} autocomplete="off" enterkeyhint="${touchUI() ? 'enter' : 'send'}" aria-label="Balasan"></textarea><button class="send" type="button" data-act="send"${aiOwned(t) ? ' disabled' : ''} aria-label="Kirim balasan"><svg class="i" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></button></div><div class="rhint">${touchUI() ? 'Enter baris baru · ketuk tombol kirim' : 'Enter kirim · Shift+Enter baris baru'}</div></div>`;
+    foot = `<div class="composer cp">${waiting(t) ? `<div class="wline" data-t="${t.id}:wait">Menunggu balasanmu <span class="v">${fmt(Date.now() - pend(t).since)}</span></div>` : ''}<div id="aistrip">${aiStripHtml(t)}</div>${qrHtml()}<div class="cin"><textarea id="reply" rows="1" placeholder="${aiOwned(t) ? 'Ambil alih untuk membalas…' : `Tulis balasan ke ${esc(t.cust.split(' ')[0])}…`}"${aiOwned(t) ? ' disabled' : ''} autocomplete="off" enterkeyhint="${touchUI() ? 'enter' : 'send'}" aria-label="Balasan"></textarea><button class="send" type="button" data-act="send"${aiOwned(t) ? ' disabled' : ''} aria-label="Kirim balasan"><svg class="i" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></button></div><div class="rhint"><span>${touchUI() ? 'Enter baris baru, ketuk kirim' : 'Enter kirim, Shift+Enter baris baru'}</span><button type="button" class="qro" data-act="qr-open">Template <kbd aria-hidden="true">/</kbd></button></div></div>`;
   } else if (t.status === 'resolved') {
     foot = `<div class="composer"><div class="cin"><input type="text" disabled placeholder="Tiket sudah selesai" aria-label="Balasan dikunci"><button class="send" type="button" disabled aria-label="Kirim balasan"><svg class="i" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></button></div><div class="note"><b>Selesai dalam ${fmtLong(d.total)}.</b> Baru ${fmtLong(d.open)} + Ditangani ${fmtLong(d.prog)}. Kalau customer chat lagi, sistem membuat tiket baru.</div>
       ${MODE === 'demo' ? '<button class="demo" style="margin:0 auto" data-act="sim-again"><b>DEMO</b> · Customer chat lagi</button>' : ''}</div>`;
@@ -2176,8 +2442,8 @@ function renderDetail() {
   if (so && locked && t.status === 'progress') foot = foot.replace('id="reply" rows="1"', 'id="reply" rows="1" disabled').replace('data-act="send"', 'data-act="send" disabled');
   const postBox = so && (t.post || t.account || safeUrl) ? `<div class="mrow" style="padding-top:8px">${socMeta(t)}${safeUrl ? `<a class="hint" href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">Buka postingan</a>` : ''}</div>` : '';
   const info = bits.length ? `<div class="mrow" style="padding-top:8px"><span class="hint">${esc(bits.join(' · '))}</span></div>` : '';
-  rightEl().innerHTML = `<div class="dwrap"><div class="dmain"><div class="hero" style="padding-bottom:42px"><div class="dh"><button class="back" data-nav="list" aria-label="Kembali ke daftar"><svg class="i" viewBox="0 0 24 24" style="stroke-width:2.4"><path d="m15 18-6-6 6-6"/></svg></button>
-      <div class="grow"><div class="name">${esc(t.cust)}</div><div class="meta">${esc(appOf(t.app).name)} · ${t.id} · masuk ${when(t.createdAt)}</div></div><span id="ppd">${ppHtml(t)}</span>${t.status === 'progress' ? `<button class="hsolve" data-act="solve" title="Tandai tiket selesai"><svg class="i" viewBox="0 0 24 24" style="stroke-width:2.6"><path d="M20 6 9 17l-5-5"/></svg>Selesai</button>` : badge(t.status)}</div></div>
+  rightEl().innerHTML = `<div class="dwrap${INFO ? ' info' : ''}"><div class="dmain"><div class="hero"><div class="dh"><button class="back" data-nav="list" aria-label="Kembali ke daftar"><svg class="i" viewBox="0 0 24 24" style="stroke-width:2.4"><path d="m15 18-6-6 6-6"/></svg></button>
+      <span class="dav t${avTint(t.cust)}" aria-hidden="true">${avIni(t.cust)}</span><div class="grow"><div class="name">${esc(t.cust)}</div><div class="meta">${esc(appOf(t.app).name)}, ${t.id}, masuk ${when(t.createdAt)}</div></div><span id="ppd">${ppHtml(t)}</span><button type="button" class="hinfo" data-act="info" aria-pressed="${INFO}" title="Tampilkan detail tiket">Info</button>${t.status === 'progress' ? `<button class="hsolve" data-act="solve" title="Tandai tiket selesai"><svg class="i" viewBox="0 0 24 24" style="stroke-width:2.6"><path d="M20 6 9 17l-5-5"/></svg>Selesai</button>` : badge(t.status)}</div></div>
     <div class="thread" id="thread">${t.msgs.length ? t.msgs.map(msgHtml).join('') : (MODE === 'live' ? '<div class="hint" style="text-align:center;padding:16px">Memuat percakapan…</div>' : '')}</div>${foot}</div>
     <aside class="dside" aria-label="Detail tiket">
     <span class="stt">Durasi</span>
@@ -2244,7 +2510,7 @@ function kcard(t) {
     <div class="k2h"><span class="kav" aria-hidden="true">${ini}</span><div class="kn"><b>${esc(t.cust)}${brTag(t)}</b><small>${srcIcon(t.app)}${socOf(t.app) ? '' : esc(a.name)}</small>${typePill(t.app)}${socMeta(t)}${ppHtml(t)}</div></div>
     <p class="k2b">${esc(last ? last.t : (t.snip || ''))}</p>${tm}</button>`;
 }
-const gridMode = () => isDesk() && view !== 'dash' && !detailVisible();
+const gridMode = () => false;
 const isShp = t => t.app === 'shopee' || t.app === 'dk' || isSB(t.id);
 function bridgeBanner() {
   let m = '';
@@ -2398,12 +2664,13 @@ document.addEventListener('change', e => { const k = e.target.dataset.dbd; if (!
 let SELM = false, SEL = new Set(), SEL_BUSY = false;
 const selBox = () => gridMode() ? $('#pane') : $('#view');
 const selCards = () => [...selBox().querySelectorAll('.kc[data-open],.card[data-open],.trow[data-open]')];
+const selView = () => view === 'list' || (isWide() && view === 'detail');
 const selReplied = t => t.status === 'progress' && !waiting(t);
 const selToolsHtml = () => tab === 'resolved' ? '' : `<div class="sel-tools"><button class="sel-btn" data-sel="mode" aria-pressed="${SELM}">${SELM ? 'Batal pilih' : 'Pilih'}</button>${SELM ? '<button class="sel-btn" data-sel="all">Pilih semua</button><button class="sel-btn" data-sel="replied">Sudah dibalas saja</button>' : ''}</div>`;
 function selDecorate() {
   const bar = $('#selbar');
   if (tab === 'resolved') SELM = false;
-  const on = SELM && view === 'list';
+  const on = SELM && selView();
   $('#app').classList.toggle('selmode', on);
   if (on) {
     const cards = selCards(), shown = new Set(cards.map(c => c.dataset.open));
@@ -2443,7 +2710,7 @@ let selHold = null, selSkip = 0;
 document.addEventListener('click', e => {
   const card = e.target.closest('.kc[data-open],.card[data-open],.trow[data-open]');
   if (card && Date.now() < selSkip) { e.preventDefault(); e.stopPropagation(); return; }
-  if (card && SELM && view === 'list') { e.preventDefault(); e.stopPropagation(); if (!SEL_BUSY) { const id = card.dataset.open; SEL.has(id) ? SEL.delete(id) : SEL.add(id); selDecorate(); } return; }
+  if (card && SELM && selView()) { e.preventDefault(); e.stopPropagation(); if (!SEL_BUSY) { const id = card.dataset.open; SEL.has(id) ? SEL.delete(id) : SEL.add(id); selDecorate(); } return; }
   const b = e.target.closest('[data-sel]'); if (!b) return;
   e.stopPropagation();
   const a = b.dataset.sel;
@@ -2490,7 +2757,7 @@ function render() {
   $('#app').classList.toggle('wide', w);
   $('#app').classList.toggle('lgm', full);
   $('#app').classList.toggle('desk', w && window.matchMedia('(min-width:1100px)').matches);
-  $('#app').classList.toggle('gm', w && window.matchMedia('(min-width:1100px)').matches && (view === 'dash' || view === 'pros' || view === 'kon' || view === 'qa' || view === 'mon' || view === 'toko' || view === 'promo' || view === 'dk' || !detailVisible()));
+  $('#app').classList.toggle('gm', w && window.matchMedia('(min-width:1100px)').matches && (view === 'dash' || view === 'pros' || view === 'kon' || view === 'qa' || view === 'mon' || view === 'toko' || view === 'promo' || view === 'dk'));
   $('#nav').style.display = (full || (!w && view === 'detail')) ? 'none' : 'flex';
   document.querySelectorAll('#nav button,#rail [data-nav]').forEach(b => b.removeAttribute('aria-current'));
   if (!full) document.querySelectorAll(`#nav [data-nav="${['dash', 'pros', 'kon', 'qa', 'mon', 'toko', 'promo', 'dk'].includes(view) ? view : 'list'}"],#rail [data-nav="${['dash', 'pros', 'kon', 'qa', 'mon', 'toko', 'promo', 'dk'].includes(view) ? view : 'list'}"]`).forEach(b => b.setAttribute('aria-current', 'page'));
@@ -2499,7 +2766,7 @@ function render() {
   $('#app').classList.toggle('dt', !full && !w && view === 'detail');
   $('#app').classList.toggle('dv', !full && w && view !== 'dash' && !!current && !!find(current));
   applyLW(); setTitle(); brailDraw();
-  if (view !== 'list') $('#selbar').classList.remove('show');
+  if (!selView()) $('#selbar').classList.remove('show');
   if (view === 'login') return renderLogin();
   if (view === 'boot') return renderBoot('Menyambung ke server…', false);
   if (view === 'pros') return prDraw();
@@ -2976,8 +3243,9 @@ const touchUI = () => window.matchMedia('(pointer:coarse)').matches && !window.m
 const qrLbl = x => x.length > 30 ? x.slice(0, 28).trim() + '…' : x;
 const qrMatch = v => { const q = String(v || '').replace(/^\//, '').trim().toLowerCase(); return QR.map((x, i) => ({ x, i })).filter(o => !q || o.x.toLowerCase().includes(q)); };
 function qrHtml(v) {
-  const sl = /^\//.test(v || ''), L = sl ? qrMatch(v) : QR.map((x, i) => ({ x, i }));
-  return `<div class="qr" id="qr" aria-label="Balasan cepat"><span class="qrl">Balasan cepat</span><span class="qrh">ketik / untuk cari</span>${L.map(o => `<button type="button" class="qrc" data-qr="${o.i}" title="${esc(o.x)}">${esc(qrLbl(o.x))}</button>`).join('')}${sl && !L.length ? '<span class="qrl">Tidak ada yang cocok</span>' : ''}<button type="button" class="qrc qrm" data-act="qr-manage">Atur</button></div>`;
+  if (!/^\//.test(v || '')) return '<div class="qr qr0" id="qr" aria-hidden="true"></div>';
+  const L = qrMatch(v);
+  return `<div class="qr qrp" id="qr" role="listbox" aria-label="Template balasan"><div class="qrt"><span>Template</span><button type="button" class="qrm" data-act="qr-manage">Atur template</button></div>${L.map(o => `<button type="button" class="qrc" role="option" data-qr="${o.i}" title="${esc(o.x)}">${esc(o.x)}</button>`).join('')}${!L.length ? `<span class="qre">${QR.length ? 'Tidak ada yang cocok' : 'Belum ada template'}</span>` : ''}</div>`;
 }
 function qrUse(i, swap) {
   const x = QR[i], rp = $('#reply'); if (x == null || !rp || rp.disabled) return;
@@ -3051,10 +3319,11 @@ function tick() {
   document.querySelectorAll('[data-t]').forEach(el => {
     const [id, kind] = el.dataset.t.split(':'), t = find(id); if (!t) return;
     const dd = durs(t, now), txt = fmt(kind === 'wait' ? now - pend(t).since : dd[kind]);
-    if (kind === 'wait') { const rb = el.closest('.ribbon'); if (rb) rb.classList.toggle('crit', now - pend(t).since > SLA_CRIT); }
+    if (kind === 'wait') { const rb = el.closest('.ribbon'), el2 = now - pend(t).since; if (rb) rb.classList.toggle('crit', el2 > SLA_CRIT); el.classList.toggle('crit', el2 > SLA_CRIT); el.classList.toggle('warn', el2 > SLA_WARN && el2 <= SLA_CRIT); if (el.classList.contains('wline')) el.hidden = !waiting(t); }
     const v = el.querySelector('.v') || el; if (v.textContent !== txt) v.textContent = txt;
     if (el.dataset.sla) { el.classList.toggle('crit', dd.open > SLA_CRIT); el.classList.toggle('warn', dd.open > SLA_WARN && dd.open <= SLA_CRIT); }
   });
+  document.querySelectorAll('[data-sl2]').forEach(el => { const t = find(el.dataset.sl2); if (!t) return; const i = slaInfo(t, now), c = 'rsl sl-' + i.cls, x = slTxt(i); if (el.className !== c) el.className = c; if (el.textContent !== x) el.textContent = x; });
   document.querySelectorAll('[data-sl]').forEach(el => { const t = find(el.dataset.sl); if (!t) return; const i = slaInfo(t, now), c = 'ktag sl-' + i.cls; if (el.className !== c) el.className = c; if (el.textContent !== i.txt) el.textContent = i.txt; });
   const lg = document.querySelector('[data-longest]');
   if (lg) { const o = TK().filter(t => t.status === 'open').map(t => now - t.createdAt).sort((a, b) => b - a)[0]; lg.textContent = o == null ? '—' : fmtLong(o); }
