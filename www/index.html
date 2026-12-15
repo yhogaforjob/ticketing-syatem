@@ -1435,6 +1435,35 @@ body:has(.app.v2:not(.lgm)){background:#fff}
   .app.v2 .dh #ppd{display:none}
   .app.v2 .dwrap.info .dside{display:contents}
 }
+
+/* ---- v2 rapikan: sisa gaya lama yang muncul dengan data asli ---- */
+.app.v2 #brail,.app.v2.wide #brail.show{display:none}
+.app.v2 .brp,.app.v2.wide .brp{display:inline-flex;min-height:30px;margin:0 0 6px;padding:0 10px 0 8px;gap:6px;border:1px solid var(--ln2);border-radius:8px;background:#fff;color:var(--mu2);font-size:12.5px;font-weight:600}
+.app.v2 .brp:hover{background:var(--soft);color:var(--ink)}
+.app.v2 .brp i{width:8px;height:8px}
+.app.v2 .brp img{width:18px;height:18px;border-radius:5px}
+.app.v2 .brp em{background:var(--g);font-weight:700}
+.app.v2 .brs{min-height:46px;border:1px solid var(--ln2);border-radius:10px;font-weight:600;color:var(--ink)}
+.app.v2 .brs:hover{background:var(--soft)}
+.app.v2 .brs[aria-pressed=true]{border-color:var(--g);background:var(--gt)}
+.app.v2 .mh1 .cmt{display:none}
+.app.v2 .mh1 .bell:not(.has){display:none}
+.app.v2 .mh1 .bell{border:1px solid var(--ln2);color:var(--g)}
+.app.v2 .mh1 .bell .dot{background:var(--g)}
+.app.v2 .mh1 h1+.cpill,.app.v2 .mh1 h1+.bell{margin-left:auto}
+.app.v2 .cpill{height:30px;padding:0 10px;border:1px solid var(--ln2);font-size:12px;font-weight:600;color:var(--ink)}
+.app.v2 .cpill.ok{width:30px;padding:0;justify-content:center;border:0;font-size:0;gap:0}
+.app.v2 .cpill i{width:8px;height:8px;border-radius:50%}
+@media (min-width:1100px){
+  .app.v2.desk:not(.gm) .left{width:clamp(340px,27vw,420px)}
+}
+@media all{
+  .app.v2 .nav{margin:0;height:auto;border-radius:0;align-items:stretch;gap:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom));border:0;border-top:1px solid var(--ln2);background:#fff;box-shadow:none}
+  .app.v2 .nav button{position:relative;flex:1;height:auto;flex-direction:column;gap:3px;padding:6px 2px;border-radius:10px;background:none;font-size:11px;font-weight:600;color:var(--mu2);touch-action:manipulation}
+  .app.v2 .nav button svg.i{width:22px;height:22px}
+  .app.v2 .nav button[aria-current=page]{background:none;color:var(--g)}
+  .app.v2 .nav button.wt::after,.app.v2 .nav button[aria-current=page].wt::after{position:absolute;top:6px;right:calc(50% - 16px);margin:0;width:7px;height:7px;background:var(--g);box-shadow:0 0 0 2px #fff}
+}
 </style>
 </head>
 <body>
@@ -2488,7 +2517,7 @@ function srcChips() {
 function connPill() {
   if (MODE !== 'live' || !SB_OK || !BRIDGES.length) return '';
   const on = BRIDGES.some(b => b.status === 'online'), lg = BRIDGES.some(b => b.status === 'login_required');
-  return `<button class="cpill" data-act="conn"><i style="background:${on ? '#2DB36B' : '#D92D20'}"></i>${on ? 'Shopee tersambung' : lg ? 'Shopee: login ulang' : 'Shopee terputus'}</button>`;
+  return `<button class="cpill${on ? ' ok' : ''}" data-act="conn" title="${on ? 'Shopee tersambung' : lg ? 'Shopee: login ulang' : 'Shopee terputus'}" aria-label="${on ? 'Shopee tersambung' : lg ? 'Shopee: login ulang' : 'Shopee terputus'}"><i style="background:${on ? '#2DB36B' : '#D92D20'}"></i>${on ? 'Shopee tersambung' : lg ? 'Shopee: login ulang' : 'Shopee terputus'}</button>`;
 }
 function slaInfo(t, now) {
   now = now || Date.now();
