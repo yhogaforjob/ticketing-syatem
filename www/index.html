@@ -1126,12 +1126,16 @@ body:has(#dk.show) .rsz{display:none!important}
 .thm button{flex:1;border:0;background:none;color:#c9cfc6;border-radius:8px;padding:7px;font:700 12px inherit;cursor:pointer}
 .thm button[aria-pressed=true]{background:#B7F23C;color:#111}
 .app.desk #pros,.app.desk #kon,.app.desk #qa,.app.desk #mon,.app.desk #toko,.app.desk #promo,.app.desk #dk{left:196px}
-.app.desk.hastop #top{display:flex;flex-direction:column;gap:12px;position:absolute;z-index:4;top:8px;right:8px;left:204px;height:158px;box-sizing:border-box;padding:12px 16px;background:#F3F4EF;border-radius:22px 22px 0 0}
-.app.desk.hastop:has(#brail.show) #top{left:274px}
-.app.desk.hastop .left,.app.desk.hastop .pane,.app.desk.hastop .rsz{margin-top:158px}
-.app.desk.hastop .left{border-radius:0 0 0 22px}.app.desk.hastop .pane{border-radius:0 0 22px 0}
-.app.desk.hastop.gm .pane{border-radius:0 0 22px 22px}
+.app.desk.hastop{display:grid;grid-template-columns:auto 196px auto auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+.app.desk.hastop .rail{grid-column:2;grid-row:1/3;min-height:0}
+.app.wide.desk.hastop #brail.show{grid-column:1;grid-row:1/3}
+.app.desk.hastop #top{display:flex;flex-direction:column;gap:12px;grid-column:3/6;grid-row:1;min-width:0;padding:12px 16px;background:#F3F4EF;border-radius:22px 22px 0 0}
+.app.desk.hastop .left{grid-column:3;grid-row:2;min-height:0;border-radius:0 0 0 22px}
+.app.desk.hastop .rsz{grid-column:4;grid-row:2}
+.app.desk.hastop .pane{grid-column:5;grid-row:2;min-width:0;min-height:0;border-radius:0 0 22px 0}
+.app.desk.hastop.gm .pane{grid-column:3/6;border-radius:0 0 22px 22px}
 .app.desk.hastop .gridv .gh,.app.desk.hastop .left .mh1{display:none}
+.tpx{display:flex;align-items:center;gap:8px;flex:none}.tpx>*{margin:0!important;white-space:nowrap}
 .tp1{display:flex;align-items:center;gap:12px;color:#11140f}.tp1 h1{margin:0;font-size:24px;letter-spacing:-.03em}.tp1 .d{font-size:12px;color:#7b8275;flex:1}
 .tp1 input{width:min(340px,32vw);border:1px solid #e6e8e0;border-radius:12px;padding:10px 13px;font:600 13px inherit;background:#fff;color:#11140f}
 .tkps{flex:none;align-items:start;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
@@ -1556,6 +1560,20 @@ html[data-theme=dark] .db svg.sk{fill:#f2f5ee}
 html[data-theme=dark] .app.desk.hastop #top .bell{color:#f2f5ee;background:#141815;border-color:#ffffff1c}
 html[data-theme=dark] body,html[data-theme=dark] .app,html[data-theme=dark] .app.desk{background:#070908}
 html[data-theme=dark] .app.desk .list.compact .ring{background:conic-gradient(var(--rc) var(--rp),#ffffff1c 0)}
+
+/* ===== Comet v5.1: semua halaman melengkung dan seragam ===== */
+.app.desk :is(#pros,#kon,#qa,#mon,#toko,#promo,#dk){inset:8px 8px 8px 196px;border-radius:22px}
+.app :is(.pt h1,.qa-h h1,.pr-col h1,.db h1){font-family:inherit;font-size:24px;font-weight:800;letter-spacing:-.03em}
+.app :is(.pt-c,.qa-c){border:1px solid var(--ln);box-shadow:none;border-radius:18px}
+.app .pt-tabs,.qa-tabs{display:flex;flex-wrap:wrap;gap:4px;background:#ecede7;border-radius:12px;padding:4px;align-self:flex-start}
+.app .pt-tabs .pt-chip,.qa-tabs button{border:0;background:none;border-radius:9px;padding:8px 16px;font:700 13px inherit;color:#5f655c;cursor:pointer}
+.app .pt-tabs .pt-chip[aria-pressed=true],.qa-tabs button[aria-pressed=true]{background:#111;color:#fff}
+.db-k>:first-child{background:#141414;color:#fff}.db-k>:first-child *{color:#fff}
+html[data-theme=dark] :is(.app .pt-tabs,.qa-tabs){background:#ffffff0f}
+html[data-theme=dark] :is(.app .pt-tabs .pt-chip,.qa-tabs button){color:#98a094}
+html[data-theme=dark] :is(.app .pt-tabs .pt-chip,.qa-tabs button)[aria-pressed=true]{background:#f2f5ee;color:#0c0f0d}
+html[data-theme=dark] .qa-hero{background:#1d2417}
+html[data-theme=dark] .db-k>:first-child{background:#b7f23c}html[data-theme=dark] .db-k>:first-child,html[data-theme=dark] .db-k>:first-child *{color:#10140a}
 </style>
 </head>
 <body>
@@ -2456,6 +2474,7 @@ const ringHtml = t => {
   return `<span class="ring" aria-hidden="true" style="--rc:${c};--rp:${t.status === 'resolved' ? 100 : Math.round(r * 100)}%"><b>${esc(ini)}</b></span>`;
 };
 const spark = (a, c) => { const hi = Math.max(1, ...a); return `<svg viewBox="0 0 70 26" aria-hidden="true" stroke="${c}"><polyline points="${a.map((v, i) => (2 + i * 11) + ',' + (23 - v / hi * 20).toFixed(1)).join(' ')}"/></svg>`; };
+const shortDur = ms => { const m = Math.round(ms / 6e4), n = v => String(v).replace('.', ','); return m < 60 ? m + 'm' : m < 2880 ? n(Math.round(m / 6) / 10) + ' jam' : n(Math.round(m / 144) / 10) + ' hari'; };
 function drawTop() {
   const el = $('#top'), app = $('#app'); if (!el) return;
   const on = app.classList.contains('desk') && (view === 'list' || view === 'detail');
@@ -2473,7 +2492,7 @@ function drawTop() {
     k('Menunggu', open.length, open.filter(t => Date.now() - t.createdAt > SLA_CRIT).length + ' lewat SLA', per('createdAt', l => l.length), '#e5484d') +
     k('Ditangani', prog.length, prog.filter(waiting).length + ' perlu dibalas', per('inProgressAt', l => l.length), '#e08a00') +
     k('Selesai hari ini', done, inc + ' masuk hari ini', per('resolvedAt', l => l.length), '#6aa800') +
-    k('Rata resolusi', week.length ? Math.round(avg(week) / 6e4) + 'm' : '—', '7 hari', per('resolvedAt', avg), '#6aa800');
+    k('Rata resolusi', week.length ? shortDur(avg(week)) : '—', '7 hari', per('resolvedAt', avg), '#6aa800');
   el.querySelector('.d').textContent = new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long' }) + (curBr() === 'all' ? '' : ' · ' + brName(curBr()));
   el.querySelector('.tpx').innerHTML = connPill() + `<button class="bell${upd ? ' has' : ''}" data-act="bell" aria-label="Notifikasi"><svg class="i" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><i class="dot"></i></button>`;
 }
@@ -2751,7 +2770,7 @@ function renderDash() {
     ${brPill()}<div class="db-r"><h1>Dashboard${curBr() === 'all' ? '' : ' · ' + esc(brName(curBr()))}</h1>${[['1', 'Hari ini'], ['7', '7 hari'], ['30', '30 hari'], ['x', 'Pilih tanggal']].map(([v, l]) => `<button class="db-chip" data-db="${v}" aria-pressed="${DB_P === v}">${l}</button>`).join('')}
       ${DB_P === 'x' ? `<input type="date" class="db-date" data-dbd="from" value="${esc(DB_FROM)}" aria-label="Dari tanggal"><input type="date" class="db-date" data-dbd="to" value="${esc(DB_TO)}" aria-label="Sampai tanggal">` : ''}</div>
     ${MODE === 'demo' ? '<div class="db-m">Data contoh</div>' : !loaded ? '<div class="db-m">Memuat tiket…</div>' : ''}${bridgeBanner()}
-    <div class="db-k">${kpi('Tiket masuk', L.length, diff == null ? 'belum ada pembanding' : (diff >= 0 ? '+' : '') + diff + '% vs periode sebelumnya')}${kpi('Selesai', done.length, L.length ? Math.round(done.length / L.length * 100) + '% dari masuk' : '—')}${kpi('Rata-rata resolusi', dbDur(dbAvg(L)), 'dari masuk sampai selesai')}${kpi('Belum ditangani', idle.length, 'ketuk untuk lihat', 'data-sk="idle" role="button" tabindex="0"')}</div>
+    <div class="db-k">${kpi('Belum ditangani', idle.length, 'ketuk untuk lihat', 'data-sk="idle" role="button" tabindex="0"')}${kpi('Tiket masuk', L.length, diff == null ? 'belum ada pembanding' : (diff >= 0 ? '+' : '') + diff + '% vs periode sebelumnya')}${kpi('Selesai', done.length, L.length ? Math.round(done.length / L.length * 100) + '% dari masuk' : '—')}${kpi('Rata-rata resolusi', dbDur(dbAvg(L)), 'dari masuk sampai selesai')}</div>
     <div class="db-2"><div class="db-c"><b>Tiket masuk ${step > 1 ? 'per ' + step + ' hari' : 'per hari'}</b><div class="db-bars">${days.map(d => `<div>${d.n || ''}<i style="height:${d.n / max * 150}px"></i>${d.l}</div>`).join('')}</div></div>
       <div class="db-c"><b>Per channel</b>${L.length ? `<table><tr><th>Channel</th><th>Jumlah</th><th>Porsi</th><th>Avg resolusi</th></tr>${rows}</table>` : '<p class="db-m">Belum ada tiket di periode ini.</p>'}</div></div>
     <div class="db-c"><div class="db-r"><b style="flex:1">Alur tiket: masuk → channel → ditangani oleh</b><span class="db-m">ketuk jalur untuk lihat tiketnya</span></div>${L.length ? dbSankey(L, chans, col, agents, agCol) : '<p class="db-m">Belum ada tiket di periode ini.</p>'}</div>
@@ -3109,7 +3128,7 @@ function prDetail(i) {
 }
 function prDraw() {
   const el = $('#pros'); if (!el || view !== 'pros') return;
-  const w = window.innerWidth, three = w >= 1100, two = w >= 768;
+  const w = window.innerWidth, three = false, two = w >= 768;
   const ys = [...el.querySelectorAll('.pr-col')].map(c => c.scrollTop);
   const cmpOn = i => !PR.cmp || i.kind === 'competitor';
   const of = k => PR.items.filter(i => cmpOn(i) && (k === 'new' ? i.status === 'new' || i.status === 'sending' : k === 'follow' ? prDue(i) : i.status === k));
@@ -3221,7 +3240,7 @@ function koDraw() {
       ${i.note ? `<div class="pr-warn">Perlu cek: ${esc(i.note)}</div>` : ''}
       <div class="pr-row" style="margin:8px 0">${[['ulang', 'Buat ulang'], ['singkat', 'Lebih singkat'], ['santai', 'Lebih santai'], ['tajam', 'Pembuka menarik']].map(([v, l]) => `<button class="pr-chip" data-ko="re" data-id="${esc(i.id)}" data-v="${v}">${l}</button>`).join('')}</div>
       <div class="pr-row" style="margin:8px 0"><label class="pr-m" for="ko-at-${esc(i.id)}">Tayang:</label><input type="datetime-local" id="ko-at-${esc(i.id)}" data-ko-at="${esc(i.id)}" value="${esc(KO.at[i.id] || '')}"><span class="pr-m">${KO.at[i.id] ? '' : 'kosong = ' + koFmt(koWhen(i))}</span></div>
-      <div class="pr-row"><button class="pr-go pr-sp" data-ko="ask" data-id="${esc(i.id)}" ${KO.busy ? 'disabled' : ''}>${KO.busy ? 'Memproses…' : 'Setujui dan jadwalkan'}</button><button class="pr-gh" data-ko="no" data-id="${esc(i.id)}">Tolak</button></div></div>`
+      <div class="pr-row"><button class="pr-go pr-sp" data-ko="ask" data-id="${esc(i.id)}" ${KO.busy ? 'disabled' : ''}>${KO.busy ? 'Memproses…' : 'Jadwalkan ' + (KO.at[i.id] ? '' : koFmt(koWhen(i)))}</button><button class="pr-gh" data-ko="no" data-id="${esc(i.id)}">Tolak</button></div></div>`
     : `<div class="ko-card"><div class="pr-row"><span class="pr-tag ${i.status === 'scheduled' ? 'hot' : ''}">${i.status === 'scheduled' ? 'Terjadwal ' + (i.scheduledAt ? koFmt(i.scheduledAt) : '') : 'Ditolak'}</span></div><p class="pr-body">${esc(i.text)}</p></div>`;
   el.innerHTML = `<div class="pr-col"><div class="pr-row"><button class="pr-chip" data-nav="pros">‹ Prospek</button><h1 style="margin-left:6px">Konten</h1><span class="pr-sp"></span><button class="pr-chip on" data-ko="gen">${KO.generating || KO.until ? 'Membuat…' : 'Buat draf'}</button></div>
     <div class="pr-m" style="margin:8px 0">${MODE === 'demo' ? 'Data contoh · ' : ''}1 draf otomatis tiap 06.00 WIB · Threads @dutaapps · ${KO.pending} menunggu</div>
@@ -3787,17 +3806,18 @@ function qaDraw() {
   const S = (d.summaries || [])[0], R = d.reports || [];
   const dayKey = S ? S.report_date : '';
   const day = R.filter(r => String(r.audited_at).slice(0, 10) === dayKey || !dayKey);
-  const need = R.filter(r => r.needs_human).length;
-  const low = R.filter(r => r.score <= 3).length;
+  const need = day.filter(r => r.needs_human).length;
+  const low = day.filter(r => r.score <= 3).length;
   const top = S ? (() => { try { return JSON.parse(S.top_issues || '[]'); } catch (e) { return []; } })() : [];
   const kb = R.map(r => r.kb_gap).filter(Boolean).slice(0, 5);
   el.innerHTML = `<div class="qa-w">
     <div class="qa-h"><div><h1>Audit QA</h1><small>Nebula AI${S ? ' · ' + esc(S.report_date) : ''}</small></div><button class="qa-btn o" type="button" data-qa="refresh">Muat ulang</button></div>
     ${S ? `<div class="qa-k"><div class="qa-c qa-hero"><small>Rata-rata skor</small><b>${esc(String(S.avg_score).replace('.', ','))}<span style="font-size:14px;color:#bbb"> / 5</span></b></div>
       <div class="qa-c"><small>Diaudit</small><b>${S.total_audited}</b></div><div class="qa-c"><small>Skor 3 ke bawah</small><b>${low}</b></div><div class="qa-c"><small>Perlu tim manusia</small><b>${need}</b></div></div>
-      <div class="qa-c"><h2>Masalah teratas</h2><ol class="qa-ul">${top.map(i => `<li>${esc(qaIssueTxt(i))}</li>`).join('') || '<li>Belum ada.</li>'}</ol></div>
-      <div class="qa-c"><h2>Saran perbaikan untuk Nebula AI</h2><div class="qa-sg" id="qa-imp">${esc(S.improvements || '')}</div><div style="margin-top:10px"><button class="qa-btn" type="button" data-qa="copy">Salin saran</button></div>${kb.length ? `<h2 style="margin-top:14px">Celah knowledge base</h2><ul class="qa-ul">${kb.map(k => `<li>${esc(k)}</li>`).join('')}</ul>` : ''}</div>` : '<div class="qa-c"><div class="hint">Belum ada ringkasan harian. Agen QA berjalan tiap pagi jam 06.00 WIB.</div></div>'}
-    <div class="qa-c"><h2>Percakapan diaudit</h2>${R.slice(0, 40).map(r => `<button class="qa-row" type="button" data-qa="open" data-id="${esc(r.ticket_id)}"><span><b style="display:inline;font-size:14px">${esc(r.ticket_id)}</b><br><small>${esc(r.source_app || '')} · ${esc(String(r.audited_at).slice(0, 10))}</small></span><span class="qa-pill ${qaCls(r.score)}">${r.score} · ${qaVerd(r.verdict)}</span></button>`).join('') || '<div class="hint">Belum ada.</div>'}</div></div>`;
+      <div class="qa-tabs" role="group" aria-label="Isi audit">${[['chat', 'Percakapan'], ['saran', 'Saran perbaikan']].map(([k, l]) => `<button type="button" data-qa="tab" data-v="${k}" aria-pressed="${(QA.tab || 'chat') === k}">${l}</button>`).join('')}</div>
+      ${QA.tab === 'saran' ? `<div class="qa-c"><h2>Masalah teratas</h2><ol class="qa-ul">${top.map(i => `<li>${esc(qaIssueTxt(i))}</li>`).join('') || '<li>Belum ada.</li>'}</ol></div>
+      <div class="qa-c"><h2>Saran perbaikan untuk Nebula AI</h2><div class="qa-sg" id="qa-imp">${esc(S.improvements || '')}</div><div style="margin-top:10px"><button class="qa-btn" type="button" data-qa="copy">Salin saran</button></div>${kb.length ? `<h2 style="margin-top:14px">Celah knowledge base</h2><ul class="qa-ul">${kb.map(k => `<li>${esc(k)}</li>`).join('')}</ul>` : ''}</div>` : ''}` : '<div class="qa-c"><div class="hint">Belum ada ringkasan harian. Agen QA berjalan tiap pagi jam 06.00 WIB.</div></div>'}
+      <div class="qa-c"${QA.tab === 'saran' ? ' hidden' : ''}><h2>Percakapan diaudit</h2>${R.slice(0, 40).map(r => `<button class="qa-row" type="button" data-qa="open" data-id="${esc(r.ticket_id)}"><span><b style="display:inline;font-size:14px">${esc(r.ticket_id)}</b><br><small>${esc(r.source_app || '')} · ${esc(String(r.audited_at).slice(0, 10))}</small></span><span class="qa-pill ${qaCls(r.score)}">${r.score} · ${qaVerd(r.verdict)}</span></button>`).join('') || '<div class="hint">Belum ada.</div>'}</div></div>`;
 }
 function qaInner(t) {
   const r = qaFor(t.id); if (!r) return '';
@@ -3808,6 +3828,7 @@ function qaCardHtml(t) { if (MODE === 'live') qaLoad(false); return `<div id="qa
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-qa]'); if (!b) return;
   const a = b.dataset.qa;
+  if (a === 'tab') { QA.tab = b.dataset.v; return qaDraw(); }
   if (a === 'refresh') { QA.at = 0; return qaLoad(true); }
   if (a === 'open') { current = b.dataset.id; return find(current) ? go('detail', current) : toast('Tiket sudah diarsipkan, tidak ada di daftar'); }
   let txt = '';
