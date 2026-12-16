@@ -1574,6 +1574,48 @@ html[data-theme=dark] :is(.app .pt-tabs .pt-chip,.qa-tabs button){color:#98a094}
 html[data-theme=dark] :is(.app .pt-tabs .pt-chip,.qa-tabs button)[aria-pressed=true]{background:#f2f5ee;color:#0c0f0d}
 html[data-theme=dark] .qa-hero{background:#1d2417}
 html[data-theme=dark] .db-k>:first-child{background:#b7f23c}html[data-theme=dark] .db-k>:first-child,html[data-theme=dark] .db-k>:first-child *{color:#10140a}
+
+/* ===== Comet v5.2: alur knowledge berkelompok dan audit QA ===== */
+.al-sum{display:flex;flex-wrap:wrap;gap:8px;font-size:12.5px;font-weight:700}.al-sum span{background:var(--cd);border:1px solid var(--ln);border-radius:99px;padding:6px 12px}.al-sum .w{background:#fff3d6;color:#8a5a00;border-color:#f3dc9d}
+.app .al{display:flex;gap:14px;align-items:flex-start;flex-wrap:nowrap}
+.app .al-map{position:static;width:auto;flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}
+.al-g{display:flex;flex-direction:column;gap:8px;background:var(--cd);border:1px solid var(--ln);border-radius:18px;padding:12px}
+.al.w .al-g{display:grid;grid-template-columns:minmax(0,1.3fr) 80px minmax(0,1fr);gap:0;align-items:center}
+.al.w .al-g.none .al-kb{grid-column:3}.al.w .al-g.loose{grid-template-columns:minmax(0,1.3fr) 80px minmax(0,1fr)}.al-g.loose{border-style:dashed}.al.w .al-g.loose>.al-lb{grid-column:1/4;margin-bottom:8px}
+.al-free{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.al-free .al-kb{background:var(--cd)!important}
+.al-doors{display:flex;flex-direction:column;gap:8px;min-width:0}
+.app .al-door{position:static;width:100%;height:54px;flex:none;display:flex;align-items:center;gap:10px;padding:0 12px;border:1.5px solid var(--ln);border-radius:13px;background:none;color:#151515}
+.al-door>span{flex:1;min-width:0}.app .al-door b{color:var(--ink,#151515)}html[data-theme=dark] .app .al-door b{color:#f2f5ee}.al-door b,.al-door small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.al-door small{font-size:11.5px;color:var(--mu);margin-top:2px}
+.app .al-door[aria-pressed=true]{border-color:#111;background:#f7fbe9;box-shadow:none}
+.al-ic{flex:none;width:30px;height:30px;border-radius:9px;color:#fff;font:800 11px/30px 'Plus Jakarta Sans',sans-serif;text-align:center}
+.app .al-door .al-pill{position:static;flex:none;font-style:normal;min-height:0;min-width:0;padding:5px 11px}.al-pill.auto{background:#d9f79b;color:#2f4a00}
+.app .al-wires{position:static;fill:none;stroke-width:2.5}
+.app .al-kb{position:static;width:100%;height:auto;display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;background:none;color:inherit}
+.al-kb>span:last-child{min-width:0}.app .al-kb small{margin-top:3px}
+.app .al-side{flex:0 0 310px;display:flex;flex-direction:column;gap:10px;position:sticky;top:12px}.app .al:not(.w) .al-side{position:static;flex:none}
+.al:not(.w) .al-map{width:100%}
+.al-lb{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--mu)}
+.al-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#ecede7;border-radius:11px;padding:4px}.al-seg button{border:0;background:none;border-radius:8px;min-height:36px;font:700 13px inherit;color:#5f655c;cursor:pointer}.al-seg button[aria-pressed=true]{background:#111;color:#fff}
+.qa-k{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}.qa-c b small{display:inline}
+.qa-bars{display:flex;gap:6px;align-items:flex-end;height:56px;margin-top:8px}.qa-bars i{flex:1;border-radius:5px;background:#dfe3d6}.qa-bars i:last-child{background:#b7f23c}
+.qa-top{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:600;margin-top:7px}.qa-top span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.qa-f,.qa-btns,.qa-h .pr-g{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.qa-src{min-height:38px;border-radius:11px;border:1px solid var(--ln);padding:0 10px;background:var(--cd);color:inherit;font:700 13px inherit}
+.qa-b{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}@media (min-width:1000px){.qa-b{grid-template-columns:minmax(0,380px) minmax(0,1fr)}}
+.qa-l{display:flex;flex-direction:column;gap:8px;max-height:60vh;overflow:auto}
+.app .qa-l .qa-row{flex:none;justify-content:flex-start;align-items:flex-start;gap:12px;border:1.5px solid var(--ln);border-radius:14px;padding:12px;background:var(--cd);color:inherit}
+.app .qa-l .qa-row[aria-pressed=true]{border-color:#111;background:#f7fbe9}
+.qa-row i{flex:none;width:36px;height:36px;border-radius:11px;font:800 15px/36px 'Plus Jakarta Sans',sans-serif;text-align:center}.qa-row span{min-width:0;flex:1}.qa-row b{display:block;font-size:14px}.qa-row small{display:block;font-size:12px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.qa-row em{display:inline-block;margin-top:6px;font-style:normal;font-weight:700;font-size:11px;border-radius:99px;padding:3px 9px}
+.qa-d{display:flex;flex-direction:column;gap:10px}.qa-d h2{margin:0}.qa-d .qa-sg{margin:0}
+.qa-chat{display:flex;flex-direction:column;gap:6px;max-height:240px;overflow:auto}.qa-msg{flex:none;align-self:flex-start;max-width:80%;background:#f0f1ec;border-radius:13px;padding:9px 12px;font-size:13px;white-space:pre-wrap}.qa-msg.me{align-self:flex-end;background:#e6f8bd}
+html[data-theme=dark] .al-sum .w{background:#37311b;color:#ebb18e;border-color:#57481f}
+html[data-theme=dark] :is(.al-g,.al-sum span,.qa-src){background:#141815}
+html[data-theme=dark] .app :is(.al-door,.al-kb){background:none;color:#f2f5ee}
+html[data-theme=dark] .app :is(.al-door[aria-pressed=true],.qa-l .qa-row[aria-pressed=true]){background:#1d2417;border-color:#b7f23c}
+html[data-theme=dark] .app .qa-l .qa-row{background:#141815}
+html[data-theme=dark] :is(.al-seg,.qa-msg){background:#1d221e}html[data-theme=dark] .al-seg button[aria-pressed=true]{background:#f2f5ee;color:#0c0f0d}
+html[data-theme=dark] :is(.al-free .al-kb){background:#141815!important}html[data-theme=dark] .qa-d .qa-btn:not(.o){background:#b7f23c;color:#10140a}
+html[data-theme=dark] .qa-msg.me{background:#2e3d17}html[data-theme=dark] .al-pill.auto{background:#2e3d17;color:#cdf07a}html[data-theme=dark] .qa-bars i{background:#2a302b}html[data-theme=dark] .qa-bars i:last-child{background:#b7f23c}
 </style>
 </head>
 <body>
@@ -3583,49 +3625,45 @@ function ptPill(r, top) {
 const ptNum = k => `<span class="al-n" style="background:${esc(k.color)}">${esc(k.id.toUpperCase())}</span>`;
 const ptCount = k => { const n = ptSplit(k.knowledge).filter(x => x.t !== null && x.b.trim()).length; return n ? n + ' topik' : k.knowledge.trim() ? 'terisi' : 'kosong, belum diisi'; };
 function ptAlurWide() { const el = $('#toko'); return !!el && el.clientWidth >= 860; }
+const AL_IC = { nv: '#4f46e5', web: '#0f766e', ig: '#c13584', fb: '#1877f2', threads: '#111', yt: '#c00', tiktok: '#333', shopee: '#ee4d2d' };
+function alDoor(r, sel) {
+  const m = r.mode || 'mixed', p = r.d[0].split(/[_:]/)[0], ini = p === 'shopee' ? 'SH' : r.n.replace(/[^A-Za-z0-9 ]/g, '').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+  return `<button type="button" class="al-door" data-pt="pickdoor" data-d="${esc(r.key)}" aria-pressed="${sel}"><i class="al-ic" style="background:${AL_IC[p] || '#55605a'}">${esc(ini)}</i><span><b>${esc(r.n)}</b><small>${esc(r.sub)}</small></span><em class="al-pill ${m}">${ptModeName[m] || 'Beda'}</em></button>`;
+}
 function ptSide(r) {
-  const k = r.kb ? ptKbOf(r.kb) : null;
+  const k = r.kb ? ptKbOf(r.kb) : null, dis = PT.busy ? ' disabled' : '';
   const topics = k ? ptSplit(k.knowledge).filter(x => x.t !== null && x.b.trim()).map(x => x.t) : [];
-  const modes = ['auto', 'draft', 'off'];
   return `<aside class="pt-c al-side">
-    <p class="al-hint" role="status">Terpilih: ${esc(r.n)}. Ketuk kartu knowledge untuk menyambungkan.</p>
-    <h2>${esc(r.n)}${k ? ' → ' + esc(k.name) : r.kb === null ? ': sambungannya berbeda' : ': belum tersambung'}</h2>
-    ${r.kb === '' ? '<p class="pt-m">Pintu ini tidak dibalas AI. Sambungan baru mulai dari mode Draf, kecuali pintunya pernah diatur Otomatis.</p>' : `<div class="al-opts" role="group" aria-label="Cara balas">${modes.map(m => `<button type="button" class="pt-chip" data-pt="setmode" data-v="${m}" data-d="${esc(r.key)}" aria-pressed="${r.mode === m}"${PT.busy ? ' disabled' : ''}>${ptModeName[m]}</button>`).join('')}</div><p class="pt-m">${r.mode ? PT_MODE[r.mode][1] : 'DM dan komentar memakai mode berbeda. Pilih satu untuk menyamakan.'}${r.mode === 'auto' && ptShopee(r.d) ? '. Di Shopee, pertanyaan yang butuh manusia tetap jadi draf, dan maksimal 5 balasan otomatis per pembeli per jam.' : ''}</p>`}
-    ${k ? `${topics.map(t => `<div class="al-t">${esc(t)}</div>`).join('')}${k.knowledge.trim() ? '' : `<p class="pt-warn">Knowledge ini masih kosong. ${ptShopee(r.d) && !k.base ? 'Draf tidak dibuat sampai diisi.' : 'Bot belum punya fakta untuk menjawab.'}</p>`}
+    <div><h2>${esc(r.n)}</h2><p class="pt-m">${esc(r.sub)}</p></div>
+    <span class="al-lb">CARA BALAS</span>
+    ${r.kb === '' ? '<p class="pt-m">Pintu ini tidak dibalas AI. Pilih knowledge untuk menyambungkan; mulai dari mode Draf, kecuali pernah diatur Otomatis.</p>' : `<div class="al-seg" role="group" aria-label="Cara balas">${['auto', 'draft', 'off'].map(m => `<button type="button" data-pt="setmode" data-v="${m}" data-d="${esc(r.key)}" aria-pressed="${r.mode === m}"${dis}>${ptModeName[m]}</button>`).join('')}</div><p class="pt-m">${r.mode ? PT_MODE[r.mode][1] : 'DM dan komentar memakai mode berbeda. Pilih satu untuk menyamakan.'}${r.mode === 'auto' && ptShopee(r.d) ? '. Di Shopee, pertanyaan soal pesanan tetap diteruskan ke tim' : ''}.</p>`}
+    <span class="al-lb">KNOWLEDGE${r.kb === null ? ' (DM dan komentar berbeda)' : ''}</span>
+    <div class="al-opts" role="group" aria-label="Knowledge">${PT.knowledge.map(x => `<button type="button" class="pt-chip al-pick" data-pt="wire" data-v="${x.id}" data-d="${esc(r.key)}" aria-pressed="${r.kb === x.id}"${r.kb === x.id ? ` style="background:${esc(x.color)};border-color:${esc(x.color)};color:#fff"` : ''}${dis}>${esc(x.name)}</button>`).join('')}</div>
+    ${k ? `${topics.length ? '<span class="al-lb">TOPIK</span>' : ''}${topics.slice(0, 5).map(t => `<div class="al-t">${esc(t)}</div>`).join('')}${topics.length > 5 ? `<p class="pt-m">+${topics.length - 5} topik lain</p>` : ''}${k.knowledge.trim() ? '' : `<p class="pt-warn">Knowledge ini masih kosong. ${ptShopee(r.d) && !k.base ? 'Draf tidak dibuat sampai diisi.' : 'Bot belum punya fakta untuk menjawab.'}</p>`}
     <button type="button" class="pt-btn p" data-pt="editkb" data-v="${k.id}">Edit isi knowledge</button>
-    <button type="button" class="pt-btn" data-pt="unplug" data-d="${esc(r.key)}"${PT.busy ? ' disabled' : ''}>Putuskan sambungan</button>` : ''}</aside>`;
+    <button type="button" class="pt-btn" data-pt="unplug" data-d="${esc(r.key)}"${dis}>Putuskan sambungan</button>` : ''}</aside>`;
 }
 function ptAlurTab() {
-  const rows = ptRows();
-  if (!ptAlurWide()) {
-    return `<p class="pt-m">Tiap pintu tinggal pilih knowledge dan cara balasnya. Ketuk lagi knowledge yang aktif untuk memutuskan.</p>${rows.map(r => `<div class="pt-c al-row" data-row="${esc(r.key)}">
-      <div class="pt-r" style="flex-wrap:nowrap"><b style="flex:1;min-width:0">${esc(r.n)}</b>${ptPill(r)}</div>
-      <p class="pt-m">${esc(r.sub)}</p>
-      <div class="al-opts" role="group" aria-label="Knowledge untuk ${esc(r.n)}">${PT.knowledge.map(k => `<button type="button" class="pt-chip" data-pt="wire" data-v="${k.id}" data-d="${esc(r.key)}" aria-pressed="${r.kb === k.id}"${r.kb === k.id ? ` style="background:${esc(k.color)};border-color:${esc(k.color)}"` : ''}${PT.busy ? ' disabled' : ''}>${esc(k.name)}</button>`).join('')}</div></div>`).join('')}`;
-  }
-  const sel = rows.find(r => r.key === PT.door) || rows[0];
-  PT.door = sel.key;
-  const H = Math.max(rows.length * 96 - 14, PT.knowledge.length * 144 - 16);
-  const at = id => PT.knowledge.findIndex(k => k.id === id);
-  let wires = '', top = '', dots = '', doors = '';
-  rows.forEach((r, i) => {
-    const n = r.kb ? at(r.kb) : -1, on = r.key === sel.key, color = n < 0 ? '#C9CDC4' : PT.knowledge[n].color, y = i * 96 + 41;
-    if (n >= 0) {
-      // garis lengkung putus-putus seperti n8n; garis pintu terpilih digambar paling atas
-      const d = `M280 ${y} C400 ${y} 400 ${n * 144 + 64} 520 ${n * 144 + 64}`;
-      const line = `<path d="${d}" stroke="${esc(color)}" stroke-width="${on ? 3.5 : 2}" stroke-dasharray="7 7" opacity="${on ? 1 : .6}"/>`;
-      if (on) top += line; else wires += line;
-      // titik berjalan = pintu ini aktif; pintu yang Mati garisnya diam
-      if (r.mode !== 'off') dots += [0, 1, 2].map(j => `<i class="al-dot" aria-hidden="true" style="offset-path:path('${d}');border-color:${esc(color)};animation-delay:-${(j * 1.2 + i * .17).toFixed(2)}s"></i>`).join('');
-    }
-    doors += `<button type="button" class="al-door" data-pt="pickdoor" data-d="${esc(r.key)}" aria-pressed="${on}" style="top:${i * 96}px"><b>${esc(r.n)}</b><span>${esc(r.sub)}</span></button>${ptPill(r, i * 96 + 24)}<i class="al-port" aria-hidden="true" style="left:274px;top:${y - 6}px;background:${esc(color)}"></i>`;
+  const rows = ptRows(), wide = ptAlurWide();
+  let sel = rows.find(r => r.key === PT.door);
+  if (!sel && wide) { sel = rows[0]; PT.door = sel && sel.key; }
+  const count = m => rows.filter(r => r.kb && r.mode === m).length;
+  const loose = rows.filter(r => !ptKbOf(r.kb));
+  const empty = PT.knowledge.filter(k => !k.knowledge.trim() && rows.some(r => r.kb === k.id)).length;
+  const doors = list => list.map(r => alDoor(r, sel === r) + (!wide && sel === r ? ptSide(r) : '')).join('');
+  const groups = PT.knowledge.map(k => {
+    const list = rows.filter(r => r.kb === k.id);
+    const card = `<button type="button" class="al-kb${k.knowledge.trim() ? '' : ' empty'}" data-pt="editkb" data-v="${k.id}" style="border-color:${esc(k.color)}">${ptNum(k)}<span><b>${esc(k.name)}</b><small>${ptCount(k)} · ${list.length ? 'dipakai ' + list.length + ' pintu' : 'belum dipakai'}</small></span></button>`;
+    if (!list.length) return { free: card };
+    // tiap pintu setinggi 54 + jarak 8, jadi garis bisa digambar tanpa mengukur halaman
+    const H = list.length * 62 - 8, mid = H / 2;
+    const wires = wide ? `<svg class="al-wires" width="80" height="${H}" aria-hidden="true" stroke="${esc(k.color)}">${list.map((r, i) => `<path d="M0 ${i * 62 + 27}C45 ${i * 62 + 27} 35 ${mid} 80 ${mid}"${r.mode === 'off' ? ' stroke-dasharray="5 6"' : ''}/>`).join('')}</svg>` : '';
+    return `<section class="al-g">${wide ? '' : card}<div class="al-doors">${doors(list)}</div>${wires}${wide ? card : ''}</section>`;
   });
-  const cards = PT.knowledge.map((k, n) => {
-    const used = rows.filter(r => r.kb === k.id).length;
-    return `<button type="button" class="al-kb${k.knowledge.trim() ? '' : ' empty'}" data-pt="wire" data-v="${k.id}" data-d="${esc(sel.key)}" aria-label="Sambungkan ${esc(sel.n)} ke ${esc(k.name)}" style="top:${n * 144}px${sel.kb === k.id ? ';border-color:' + esc(k.color) : ''}"${PT.busy ? ' disabled' : ''}><span class="pt-r">${ptNum(k)}<b>${esc(k.name)}</b></span><small>${ptCount(k)}</small><strong>${used ? 'Dipakai ' + used + ' pintu' : 'Belum dipakai'}</strong></button><i class="al-port" aria-hidden="true" style="left:514px;top:${n * 144 + 58}px;background:${used ? esc(k.color) : '#C9CDC4'}"></i>`;
-  }).join('');
-  return `<p class="pt-m">Ketuk satu pintu masuk, lalu ketuk knowledge yang dipakainya. Label di kanan pintu mengatur cara balasnya. Perubahan langsung tersimpan.</p>
-    <div class="al"><div class="al-canvas"><div class="al-head"><span>PINTU MASUK</span><span>KNOWLEDGE (4 SLOT)</span></div><div class="al-map" style="height:${H}px"><svg class="al-wires" width="790" height="${H}" aria-hidden="true">${wires}${top}</svg>${dots}${doors}${cards}</div></div>${ptSide(sel)}</div>`;
+  const chip = (t, w) => `<span${w ? ' class="w"' : ''}>${t}</span>`;
+  return `<div class="al-sum">${chip(rows.length + ' pintu masuk')}${chip(count('auto') + ' otomatis')}${chip(count('draft') + ' draf')}${chip(count('off') + ' mati')}${loose.length ? chip(loose.length + ' belum tersambung', true) : ''}${empty ? chip(empty + ' knowledge dipakai tapi kosong', true) : ''}</div>
+    <p class="pt-m">Ketuk satu pintu untuk mengatur knowledge dan cara balasnya. Perubahan langsung tersimpan.</p>
+    <div class="al${wide ? ' w' : ''}"><div class="al-map">${groups.filter(g => typeof g === 'string').join('')}${groups.some(g => g.free) ? `<div class="al-free">${groups.map(g => g.free || '').join('')}</div>` : ''}${loose.length ? `<section class="al-g loose"><span class="al-lb">BELUM TERSAMBUNG / BERBEDA</span><div class="al-doors">${doors(loose)}</div></section>` : ''}</div>${wide && sel ? ptSide(sel) : ''}</div>`;
 }
 function ptBranchTab() {
   const doors = `<p class="pt-m">Ketuk nama branch di tiap pintu. Branch menentukan chat tampil di inbox mana. Knowledge dan cara balas diatur di tab Alur knowledge.</p>
@@ -3744,7 +3782,7 @@ document.addEventListener('click', async e => {
   if (a === 'wire') {
     PT.door = b.dataset.d;
     const off = ptWireOf(keys).kb === v;
-    if (off && b.classList.contains('al-kb')) return;
+    if (off && b.classList.contains('al-pick')) return;
     return ptWire(keys, { kb: off ? '' : v }, off ? 'Sambungan diputus' : 'Tersambung ke ' + ptKbOf(v).name);
   }
   if (a === 'unplug') return ptWire(keys, { kb: '' }, 'Sambungan diputus');
@@ -3797,28 +3835,70 @@ async function qaLoad(force) {
   const el = $('#qacard'); if (el && current && find(current)) el.outerHTML = qaCardHtml(find(current));
 }
 function qaFor(id) { return QA.data ? (QA.data.reports || []).find(r => r.ticket_id === id) : null; }
+const qaDay = x => String(x || '').slice(0, 10);
+const qaBack = (day, n) => new Date(Date.parse(day + 'T00:00:00Z') - n * 864e5).toISOString().slice(0, 10);
+const qaAct = r => r.score <= 3 || !!r.needs_human;
+const qaAvg = a => a.length ? a.reduce((s, r) => s + Number(r.score), 0) / a.length : null;
+const qaNum = n => (Math.round(n * 10) / 10).toString().replace('.', ',');
 function qaDraw() {
   const el = $('#qa'); if (!el) return;
   qaLoad(false);
-  if (MODE !== 'live') { el.innerHTML = '<div class="qa-w"><div class="qa-c"><h2>Audit QA</h2><div class="hint">Tersedia di mode live setelah masuk.</div></div></div>'; return; }
+  const msg = t => { el.innerHTML = `<div class="qa-w"><div class="qa-h"><div><h1>Audit QA</h1><small>Nebula AI</small></div></div><div class="qa-c"><div class="hint">${t}</div></div></div>`; };
+  if (MODE !== 'live') return msg('Tersedia di mode live setelah masuk.');
   const d = QA.data;
-  if (!d) { el.innerHTML = `<div class="qa-w"><div class="qa-h"><div><h1>Audit QA</h1><small>Nebula AI</small></div></div><div class="qa-c"><div class="hint">${esc(QA.err || 'Memuat hasil audit…')}</div></div></div>`; return; }
-  const S = (d.summaries || [])[0], R = d.reports || [];
-  const dayKey = S ? S.report_date : '';
-  const day = R.filter(r => String(r.audited_at).slice(0, 10) === dayKey || !dayKey);
-  const need = day.filter(r => r.needs_human).length;
-  const low = day.filter(r => r.score <= 3).length;
-  const top = S ? (() => { try { return JSON.parse(S.top_issues || '[]'); } catch (e) { return []; } })() : [];
-  const kb = R.map(r => r.kb_gap).filter(Boolean).slice(0, 5);
+  if (!d) return msg(esc(QA.err || 'Memuat hasil audit…') + (QA.err ? ' <button class="qa-btn o" type="button" data-qa="refresh">Coba lagi</button>' : ''));
+  const sums = d.summaries || [], all = d.reports || [], S = sums[0];
+  const last = [qaDay(S && S.report_date), qaDay(all[0] && all[0].audited_at)].sort().pop();
+  if (!last) return msg('Belum ada hasil audit. Agen QA berjalan tiap pagi jam 06.00 WIB.');
+  const range = QA.range || 7, from = qaBack(last, range - 1);
+  const inR = all.filter(r => qaDay(r.audited_at) >= from);
+  const prev = all.filter(r => qaDay(r.audited_at) < from && qaDay(r.audited_at) >= qaBack(from, range));
+  // satu tiket bisa diaudit beberapa kali: daftar memakai hasil terbaru saja
+  const seen = new Set(), R = inR.filter(r => !seen.has(r.ticket_id) && seen.add(r.ticket_id));
+  const act = R.filter(qaAct), man = R.filter(r => r.needs_human);
+  const f = QA.f || 'act', src = QA.src || '';
+  const list = (f === 'act' ? act : f === 'man' ? man : R).filter(r => !src || r.source_app === src);
+  const sel = list.find(r => String(r.id) === QA.sel) || list[0];
+  const avg = qaAvg(inR), before = qaAvg(prev), diff = avg !== null && before !== null ? Math.round((avg - before) * 10) / 10 : null;
+  const tally = {};
+  inR.forEach(r => qaIssues(r).forEach(i => { const k = typeof i === 'string' ? i : (i && (i.jenis || i.penjelasan)); if (k) tally[k] = (tally[k] || 0) + 1; }));
+  const top = Object.entries(tally).sort((a, b) => b[1] - a[1]).slice(0, 3);
+  const bars = sums.filter(s => qaDay(s.report_date) >= qaBack(last, Math.max(range, 7) - 1)).slice().reverse();
+  const seg = (k, v, l, on) => `<button type="button" data-qa="${k}" data-v="${v}" aria-pressed="${on}">${l}</button>`;
+  const why = r => { const i = qaIssues(r).map(qaIssueTxt).filter(Boolean)[0]; return i || r.suggestion || qaVerd(r.verdict); };
+  let side = '';
+  if (f === 'day') side = `<h2>Saran harian ${S ? esc(S.report_date) : ''}</h2><div class="qa-sg">${esc((S && S.improvements) || 'Belum ada ringkasan harian.')}</div>${S && S.improvements ? '<div class="qa-btns"><button class="qa-btn" type="button" data-qa="copy">Salin saran</button></div>' : ''}`;
+  else if (sel) {
+    const t = find(sel.ticket_id), is = qaIssues(sel).map(qaIssueTxt).filter(Boolean);
+    side = `<div class="qa-h"><div><h2>${esc(sel.ticket_id)} · ${esc(sel.source_app || '')}</h2><small>${esc(qaDay(sel.audited_at))} · skor ${esc(sel.score)} dari 5 · ${qaVerd(sel.verdict)}${sel.needs_human ? ' · perlu tim manusia' : ''}</small></div>${t ? `<button class="qa-btn" type="button" data-qa="open" data-id="${esc(sel.ticket_id)}">Buka tiket</button>` : ''}</div>
+      <span class="al-lb">PERCAKAPAN</span>${t ? `<div class="qa-chat">${(t.msgs || []).slice(-8).map(m => `<div class="qa-msg${m.f === 'c' ? '' : ' me'}">${esc(m.t || '')}</div>`).join('')}</div>` : '<div class="hint">Tiket sudah diarsipkan, percakapannya tidak ada di daftar.</div>'}
+      <span class="al-lb">TEMUAN AUDITOR</span>${is.map(i => `<div class="qa-sg">${esc(i)}</div>`).join('') || '<div class="hint">Tidak ada temuan.</div>'}
+      ${sel.kb_gap ? `<span class="al-lb">CELAH KNOWLEDGE</span><div class="qa-sg">${esc(sel.kb_gap)}</div>` : ''}
+      ${sel.suggestion ? `<span class="al-lb">SARAN</span><div class="qa-sg">${esc(sel.suggestion)}</div>` : ''}
+      ${sel.suggestion || sel.kb_gap ? `<div class="qa-btns"><button class="qa-btn" type="button" data-qa="tokb" data-id="${esc(sel.id)}">Tambahkan ke knowledge</button><button class="qa-btn o" type="button" data-qa="copy-one" data-id="${esc(sel.id)}">Salin saran</button></div>` : ''}`;
+  }
   el.innerHTML = `<div class="qa-w">
-    <div class="qa-h"><div><h1>Audit QA</h1><small>Nebula AI${S ? ' · ' + esc(S.report_date) : ''}</small></div><button class="qa-btn o" type="button" data-qa="refresh">Muat ulang</button></div>
-    ${S ? `<div class="qa-k"><div class="qa-c qa-hero"><small>Rata-rata skor</small><b>${esc(String(S.avg_score).replace('.', ','))}<span style="font-size:14px;color:#bbb"> / 5</span></b></div>
-      <div class="qa-c"><small>Diaudit</small><b>${S.total_audited}</b></div><div class="qa-c"><small>Skor 3 ke bawah</small><b>${low}</b></div><div class="qa-c"><small>Perlu tim manusia</small><b>${need}</b></div></div>
-      <div class="qa-tabs" role="group" aria-label="Isi audit">${[['chat', 'Percakapan'], ['saran', 'Saran perbaikan']].map(([k, l]) => `<button type="button" data-qa="tab" data-v="${k}" aria-pressed="${(QA.tab || 'chat') === k}">${l}</button>`).join('')}</div>
-      ${QA.tab === 'saran' ? `<div class="qa-c"><h2>Masalah teratas</h2><ol class="qa-ul">${top.map(i => `<li>${esc(qaIssueTxt(i))}</li>`).join('') || '<li>Belum ada.</li>'}</ol></div>
-      <div class="qa-c"><h2>Saran perbaikan untuk Nebula AI</h2><div class="qa-sg" id="qa-imp">${esc(S.improvements || '')}</div><div style="margin-top:10px"><button class="qa-btn" type="button" data-qa="copy">Salin saran</button></div>${kb.length ? `<h2 style="margin-top:14px">Celah knowledge base</h2><ul class="qa-ul">${kb.map(k => `<li>${esc(k)}</li>`).join('')}</ul>` : ''}</div>` : ''}` : '<div class="qa-c"><div class="hint">Belum ada ringkasan harian. Agen QA berjalan tiap pagi jam 06.00 WIB.</div></div>'}
-      <div class="qa-c"${QA.tab === 'saran' ? ' hidden' : ''}><h2>Percakapan diaudit</h2>${R.slice(0, 40).map(r => `<button class="qa-row" type="button" data-qa="open" data-id="${esc(r.ticket_id)}"><span><b style="display:inline;font-size:14px">${esc(r.ticket_id)}</b><br><small>${esc(r.source_app || '')} · ${esc(String(r.audited_at).slice(0, 10))}</small></span><span class="qa-pill ${qaCls(r.score)}">${r.score} · ${qaVerd(r.verdict)}</span></button>`).join('') || '<div class="hint">Belum ada.</div>'}</div></div>`;
+    <div class="qa-h"><div><h1>Audit QA</h1><small>Nebula AI · sampai ${esc(last)}</small></div><div class="pr-g"><div class="qa-tabs" role="group" aria-label="Rentang">${[[1, 'Terbaru'], [7, '7 hari'], [14, '14 hari']].map(([v, l]) => seg('range', v, l, range === v)).join('')}</div><button class="qa-btn o" type="button" data-qa="refresh">Muat ulang</button></div></div>
+    <div class="qa-k">
+      <div class="qa-c"><small>Skor rata-rata per hari</small><div class="qa-bars">${bars.map(s => `<i style="height:${Math.max(4, Number(s.avg_score) * 20)}%" title="${esc(s.report_date)}: ${esc(s.avg_score)}"></i>`).join('') || '<span class="hint">Belum ada.</span>'}</div></div>
+      <div class="qa-c"><small>Rata-rata</small><b>${avg === null ? '—' : qaNum(avg)}<small> / 5</small></b><small>${diff === null ? inR.length + ' hasil audit' : diff === 0 ? 'sama dengan periode sebelumnya' : (diff > 0 ? 'naik ' : 'turun ') + qaNum(Math.abs(diff)) + ' dari periode sebelumnya'}</small></div>
+      <div class="qa-c"><small>Perlu tindakan</small><b>${act.length}</b><small>dari ${R.length} percakapan diaudit</small></div>
+      <div class="qa-c"><small>Masalah tersering</small>${top.map(([k, n]) => `<div class="qa-top"><span title="${esc(k)}">${esc(k)}</span><span>${n}×</span></div>`).join('') || '<div class="hint">Tidak ada.</div>'}</div></div>
+    <div class="qa-f"><div class="qa-tabs" role="group" aria-label="Saring">${seg('f', 'act', 'Perlu tindakan ' + act.length, f === 'act')}${seg('f', 'man', 'Perlu tim manusia ' + man.length, f === 'man')}${seg('f', 'all', 'Semua ' + R.length, f === 'all')}${seg('f', 'day', 'Saran harian', f === 'day')}</div>
+      <select class="qa-src" data-qasrc aria-label="Sumber"><option value="">Semua sumber</option>${[...new Set(R.map(r => r.source_app).filter(Boolean))].map(x => `<option${x === src ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select></div>
+    <div class="qa-b"><div class="qa-l">${list.slice(0, 60).map(r => `<button class="qa-row" type="button" data-qa="sel" data-v="${esc(r.id)}" aria-pressed="${r === sel && f !== 'day'}"><i class="${qaCls(r.score)}">${esc(r.score)}</i><span><b>${esc(r.ticket_id)} · ${esc(r.source_app || '')}</b><small>${esc(why(r))}</small>${r.needs_human ? '<em class="qa-bad">Perlu tim manusia</em>' : ''}</span></button>`).join('') || '<div class="qa-c"><div class="hint">Tidak ada di rentang ini.</div></div>'}</div>
+      <div class="qa-c qa-d">${side || '<div class="hint">Pilih percakapan.</div>'}</div></div></div>`;
 }
+async function qaToKb(r) {
+  if (!PT.loaded) await ptLoad();
+  const t = find(r.ticket_id), w = t && PT.doors[doorOf(t)], k = w && ptKbOf(w.kb);
+  if (!k) return toast('Pintu tiket ini belum tersambung ke knowledge. Atur dulu di Branch.');
+  const topics = ptTopics(k);
+  topics.push({ t: 'Dari audit ' + r.ticket_id, b: r.suggestion || r.kb_gap });
+  PT.kb = k.id; PT.tab = 'isi'; PT.open = { [k.id + ':' + (topics.length - 1)]: true };
+  go('toko'); toast('Periksa topik barunya, lalu tekan Simpan');
+}
+document.addEventListener('change', e => { if (e.target.dataset && e.target.dataset.qasrc !== undefined) { QA.src = e.target.value; QA.sel = ''; qaDraw(); } });
 function qaInner(t) {
   const r = qaFor(t.id); if (!r) return '';
   const is = qaIssues(r).map(qaIssueTxt).filter(Boolean);
@@ -3828,12 +3908,15 @@ function qaCardHtml(t) { if (MODE === 'live') qaLoad(false); return `<div id="qa
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-qa]'); if (!b) return;
   const a = b.dataset.qa;
-  if (a === 'tab') { QA.tab = b.dataset.v; return qaDraw(); }
+  if (a === 'range') { QA.range = +b.dataset.v; QA.sel = ''; return qaDraw(); }
+  if (a === 'f') { QA.f = b.dataset.v; QA.sel = ''; return qaDraw(); }
+  if (a === 'sel') { QA.sel = b.dataset.v; if (QA.f === 'day') QA.f = 'all'; return qaDraw(); }
+  if (a === 'tokb') { const r = ((QA.data && QA.data.reports) || []).find(x => String(x.id) === b.dataset.id); return r && qaToKb(r); }
   if (a === 'refresh') { QA.at = 0; return qaLoad(true); }
   if (a === 'open') { current = b.dataset.id; return find(current) ? go('detail', current) : toast('Tiket sudah diarsipkan, tidak ada di daftar'); }
   let txt = '';
   if (a === 'copy') txt = ((QA.data && QA.data.summaries[0]) || {}).improvements || '';
-  if (a === 'copy-one') { const r = qaFor(b.dataset.id); txt = r ? r.suggestion || '' : ''; }
+  if (a === 'copy-one') { const r = ((QA.data && QA.data.reports) || []).find(x => String(x.id) === b.dataset.id) || qaFor(b.dataset.id); txt = r ? r.suggestion || '' : ''; }
   if (!txt) return;
   try { await navigator.clipboard.writeText(txt); toast('Saran disalin'); } catch (er) { toast('Tidak bisa menyalin, salin manual'); }
 });
