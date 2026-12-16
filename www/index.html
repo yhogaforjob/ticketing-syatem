@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('comet-theme')==='light'?'light':'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#111111">
@@ -1100,6 +1101,461 @@ body:has(#dk.show) .rsz{display:none!important}
 .dk-k{gap:2px}.dk-k b{font-size:26px;font-family:'Fraunces',Georgia,serif}
 .dk-lg{display:inline-block;width:10px;height:10px;border-radius:3px;background:#C3C8C0;vertical-align:-1px}.dk-lg.c{background:#1F8A4C}
 .dk-id{display:inline!important;padding:2px 6px!important}
+
+/* ===== Comet v5: menu berkelompok, angka ringkas, cari, cincin SLA, tema ===== */
+#top,.rail small,.rail .thm{display:none}
+.ring{display:none}
+.brrow{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 8px}
+.brrow button{position:relative;flex:none;width:42px;height:42px;border-radius:50%;border:2px solid transparent;background:#222622;color:#fff;font:800 12px inherit;display:grid;place-items:center;padding:0;overflow:visible}
+.brrow button[aria-pressed=true]{border-color:#B7F23C}
+.brrow button img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.brrow button i{position:absolute;top:-4px;right:-5px;background:#e5392c;color:#fff;font-style:normal;font-size:10px;border-radius:9px;padding:1px 5px}
+.app:not(.wide) .mh>.brp{display:none}
+.app.desk .rail{width:196px;align-items:stretch;gap:2px;padding:14px 12px;overflow-y:auto;scrollbar-width:none;order:-1}
+.app.wide #brail.show{order:-2;margin:0 0 0 8px}
+.app.desk .rail .logo{display:flex;align-items:center;gap:9px;width:auto;height:auto;margin:0 4px 8px;color:#fff;font-size:20px;font-weight:800;place-items:unset}
+.app.desk .rail .logo::after{content:"Comet"}
+.app.desk .rail small{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#6f776e;margin:10px 10px 4px;font-weight:700}
+.app.desk .rail .rb{flex:none;flex-direction:row;justify-content:flex-start;width:auto;height:36px;gap:11px;padding:0 10px;font-size:13px;font-weight:700;border-radius:10px;color:#c9cfc6}
+.app.desk .rail .rb span{display:inline}
+.app.desk .rail .rb[aria-current=page]{background:rgba(255,255,255,.09);color:#fff;box-shadow:inset 2px 0 0 #B7F23C}
+.app.desk .rail .rb.wt::after{top:14px;right:10px}
+.app.desk .rail .rb.out{color:#FF8F6B}
+.app.desk .rail .sp{flex:1;min-height:8px}
+.app.desk .rail .thm{display:flex;flex:none;background:rgba(255,255,255,.07);border-radius:10px;padding:3px;margin-bottom:4px}
+.thm button{flex:1;border:0;background:none;color:#c9cfc6;border-radius:8px;padding:7px;font:700 12px inherit;cursor:pointer}
+.thm button[aria-pressed=true]{background:#B7F23C;color:#111}
+.app.desk #pros,.app.desk #kon,.app.desk #qa,.app.desk #mon,.app.desk #toko,.app.desk #promo,.app.desk #dk{left:196px}
+.app.desk.hastop #top{display:flex;flex-direction:column;gap:12px;position:absolute;z-index:4;top:8px;right:8px;left:204px;height:158px;box-sizing:border-box;padding:12px 16px;background:#F3F4EF;border-radius:22px 22px 0 0}
+.app.desk.hastop:has(#brail.show) #top{left:274px}
+.app.desk.hastop .left,.app.desk.hastop .pane,.app.desk.hastop .rsz{margin-top:158px}
+.app.desk.hastop .left{border-radius:0 0 0 22px}.app.desk.hastop .pane{border-radius:0 0 22px 0}
+.app.desk.hastop.gm .pane{border-radius:0 0 22px 22px}
+.app.desk.hastop .gridv .gh,.app.desk.hastop .left .mh1{display:none}
+.tp1{display:flex;align-items:center;gap:12px;color:#11140f}.tp1 h1{margin:0;font-size:24px;letter-spacing:-.03em}.tp1 .d{font-size:12px;color:#7b8275;flex:1}
+.tp1 input{width:min(340px,32vw);border:1px solid #e6e8e0;border-radius:12px;padding:10px 13px;font:600 13px inherit;background:#fff;color:#11140f}
+.tkps{flex:none;align-items:start;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tkp{position:relative;background:#fff;border:1px solid #e6e8e0;border-radius:16px;padding:10px 14px;color:#11140f;overflow:hidden}
+.tkp small{display:block;font-size:11.5px;color:#7b8275;font-weight:700}.tkp b{font-size:27px;font-weight:800;letter-spacing:-.04em;margin-right:8px}.tkp em{font-style:normal;font-size:11px;color:#7b8275}
+.tkp svg{position:absolute;right:12px;top:14px;width:70px;height:26px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:1350px){.tkp svg{display:none}}
+.app.desk.hastop:not(.gm) .left{width:370px}
+.app.desk.hastop .left .mh{display:none}
+.app.desk.hastop #top .bell{color:#11140f;border-color:#e6e8e0;background:#fff}
+.app.desk.hastop:not(.gm) .left .back{display:none}
+.app.desk.hastop .composer.cp:has(.brn) .cin{flex:1 1 0;min-width:240px}
+.app.desk.hastop .dside{margin-top:12px}
+.app.desk .list.compact .card{position:relative;padding-left:66px}
+.app.desk .list.compact .card:not(.wait){background:#fff}
+.app.desk .list.compact .ring{display:grid;place-items:center;position:absolute;left:13px;top:15px;width:42px;height:42px;border-radius:50%;background:conic-gradient(var(--rc) var(--rp),#e6e8e0 0)}
+.app.desk .list.compact .ring b{width:36px;height:36px;border-radius:50%;background:#fff;color:#11140f;display:grid;place-items:center;font-size:12px}
+.app.desk .list.compact .card .ribbon{margin-left:-66px}
+.app.desk .list.compact .card.sel{outline:1px solid #b7d96a;background:#f4fce2}
+
+/* ===== Tema gelap (turunan otomatis dari warna terang) ===== */
+html[data-theme=dark]{--bg:#101311;--cd:#141815;--tx:#f2f5ee;--mu:#98a094;--ln:#ffffff1c;--mint:#1d221e;color-scheme:dark}
+html[data-theme=dark] body{background:#1d221e;color:#f2f5ee}
+html[data-theme=dark] button:focus-visible,html[data-theme=dark] input:focus-visible,html[data-theme=dark] select:focus-visible{outline:2px solid rgba(183,242,60,.5)}
+html[data-theme=dark] .app{background:#1d221e}
+html[data-theme=dark] .pane{background:#1d221e}
+html[data-theme=dark] .ph{color:#98a094}
+html[data-theme=dark] .ph svg{color:#f2f5ee}
+html[data-theme=dark] .ph b{color:#f2f5ee}
+@media (min-width:768px){html[data-theme=dark] .app.wide .left{border-right:1px solid rgba(255,255,255,.11)}
+html[data-theme=dark] .app.wide .card.sel{outline:2px solid rgba(183,242,60,.5)}
+html[data-theme=dark] body{background:#1d221e}}
+@media (min-width:1100px){html[data-theme=dark] body{background:#1d221e}
+html[data-theme=dark] .app.desk .left{background:#141815;border-right:1px solid rgba(255,255,255,.11)}
+html[data-theme=dark] .app.desk .card{border:1px solid rgba(255,255,255,.11)}
+html[data-theme=dark] .app.desk .card:hover{border-color:#366352;background:#141815}
+html[data-theme=dark] .app.desk .card.wait{border-color:rgba(183,242,60,.5)}
+html[data-theme=dark] .app.desk .card.sel{outline:2px solid rgba(183,242,60,.5)}
+html[data-theme=dark] .app.desk .pane{background:#1d221e}
+html[data-theme=dark] .app.desk .dside{background:#141815;border-left:1px solid rgba(255,255,255,.11)}
+html[data-theme=dark] .app.desk .dmain>.hero{background:#141815;color:#f2f5ee;border-bottom:1px solid rgba(255,255,255,.11)}
+html[data-theme=dark] .app.desk .thread{background:radial-gradient(circle at 1px 1px,rgba(46,74,60,.06) 1px,transparent 0) 0 0/22px 22px,#1d221e}
+html[data-theme=dark] .app.desk .composer{background:#141815;border-top:1px solid rgba(255,255,255,.11)}
+html[data-theme=dark] .app.desk .cin input{background:#1d221e}
+html[data-theme=dark] .app.desk .dside .panel{background:#1d221e}
+html[data-theme=dark] .app.desk .dside .panel div+div{border-top:1px solid rgba(255,255,255,.11)}
+html[data-theme=dark] .app.desk .dside .stt{color:#98a094}
+html[data-theme=dark] .app.desk .dside .cust{background:#1d221e}}
+html[data-theme=dark] .hero{background:linear-gradient(160deg,#f2f5ee,#f2f5ee);color:#0c0f0d}
+html[data-theme=dark] .bell .dot{border:2px solid rgba(183,242,60,.5)}
+html[data-theme=dark] .sheet{background:#141815}
+html[data-theme=dark] .sheet p{color:#98a094}
+html[data-theme=dark] .sheet .tag.ok{background:#1b3724;color:#8eebb2}
+html[data-theme=dark] .btn.sec{color:#98a094}
+html[data-theme=dark] .bar{background:#1d221e}
+html[data-theme=dark] .sheet .note2{color:#98a094}
+html[data-theme=dark] .cust{background:#141815}
+html[data-theme=dark] .cust h4{color:#98a094}
+html[data-theme=dark] .cust .kv span{color:#98a094}
+html[data-theme=dark] .lnk2{color:#f2f5ee}
+html[data-theme=dark] .rs-o{background:#1d221e}
+html[data-theme=dark] .rs-o small{color:#98a094}
+html[data-theme=dark] .rs-code{background:#1d221e}
+html[data-theme=dark] .lnk{color:#98a094}
+html[data-theme=dark] .tabs{background:#141815}
+html[data-theme=dark] .tab{color:#98a094}
+html[data-theme=dark] .tab .n{background:#1d221e;color:#f2f5ee}
+html[data-theme=dark] .tab[aria-selected=true]{background:#f2f5ee;color:#0c0f0d}
+html[data-theme=dark] .fc{background:#141815;border:1.5px solid rgba(255,255,255,.11)}
+html[data-theme=dark] .fc[aria-pressed=true]{background:#1d221e;border-color:rgba(183,242,60,.5)}
+html[data-theme=dark] .card{background:#141815}
+html[data-theme=dark] .b-open{background:#37311b;color:#ebb18e}
+html[data-theme=dark] .b-progress{background:#1b2c37;color:#8ecbeb}
+html[data-theme=dark] .b-resolved{background:#1b3724;color:#8eebb2}
+html[data-theme=dark] .meta{color:#98a094}
+html[data-theme=dark] .card.wait{background:#f2f5ee;color:#0c0f0d}
+html[data-theme=dark] .ribbon{background:#37311b;color:#ebb18e}
+html[data-theme=dark] .ribbon.crit{background:#371d1b;color:#eb958e}
+html[data-theme=dark] .sec{color:#98a094}
+html[data-theme=dark] .sec svg.i{color:#f2f5ee}
+html[data-theme=dark] .snip{color:#f2f5ee}
+html[data-theme=dark] .flag{background:#1d221e;color:#f2f5ee}
+html[data-theme=dark] .timer small{color:#98a094}
+html[data-theme=dark] .timer.warn{color:#ebb18e}
+html[data-theme=dark] .timer.crit{color:#eb958e}
+html[data-theme=dark] .empty{color:#98a094}
+html[data-theme=dark] .more{color:#98a094}
+html[data-theme=dark] .demo{background:#141815;color:#98a094}
+html[data-theme=dark] .demo b{color:#f2f5ee}
+html[data-theme=dark] .panel{background:#141815}
+html[data-theme=dark] .panel small{color:#98a094}
+html[data-theme=dark] .catsel{background:#1d221e;color:#f2f5ee}
+html[data-theme=dark] .hint{color:#98a094}
+html[data-theme=dark] .msg.c{background:#141815}
+html[data-theme=dark] .msg.a{background:#f2f5ee;color:#0c0f0d}
+html[data-theme=dark] .composer{background:#1d221e}
+html[data-theme=dark] .cin input{border:1.5px solid rgba(255,255,255,.11);background:#141815;color:#f2f5ee}
+html[data-theme=dark] .cin input::placeholder{color:#98a094}
+html[data-theme=dark] .send{background:#f2f5ee;color:#0c0f0d}
+html[data-theme=dark] .cin input:disabled{background:#1d221e;color:#98a094}
+html[data-theme=dark] .note{background:#141815;color:#98a094}
+html[data-theme=dark] .note b{color:#f2f5ee}
+html[data-theme=dark] .seg{background:#141815}
+html[data-theme=dark] .seg button{color:#98a094}
+html[data-theme=dark] .seg button[aria-pressed=true]{background:#f2f5ee;color:#0c0f0d}
+html[data-theme=dark] .tile{background:#141815}
+html[data-theme=dark] .t-open b,html[data-theme=dark] .t-open small{color:#ebb18e}
+html[data-theme=dark] .t-progress b,html[data-theme=dark] .t-progress small{color:#8ecbeb}
+html[data-theme=dark] .t-resolved b,html[data-theme=dark] .t-resolved small{color:#8eebb2}
+html[data-theme=dark] .box{background:#141815}
+html[data-theme=dark] .box .sub{color:#98a094}
+html[data-theme=dark] .insight{background:#1d221e;color:#f2f5ee}
+html[data-theme=dark] .insight svg{color:#f2f5ee}
+html[data-theme=dark] .tr+.tr{border-top:1px solid rgba(255,255,255,.11)}
+html[data-theme=dark] .tr .lbl svg{color:#f2f5ee}
+html[data-theme=dark] .trk{background:#1d221e}
+html[data-theme=dark] .dl.up{background:#371d1b;color:#eb958e}
+html[data-theme=dark] .dl.dn{background:#1b3724;color:#8eebb2}
+html[data-theme=dark] .dl.eq{background:#1d221e;color:#98a094}
+html[data-theme=dark] .dl.nw{background:#37311b;color:#ebb18e}
+html[data-theme=dark] .stat+.stat{border-top:1px solid rgba(255,255,255,.11)}
+html[data-theme=dark] .stat span{color:#98a094}
+html[data-theme=dark] .ap+.ap{border-top:1px solid rgba(255,255,255,.11)}
+html[data-theme=dark] .ap .m{color:#98a094}
+html[data-theme=dark] .fine{color:#98a094}
+html[data-theme=dark] .card{border:1px solid rgba(255,255,255,.11)}
+html[data-theme=dark] .card.wait{border-color:rgba(183,242,60,.5)}
+html[data-theme=dark] .tile,html[data-theme=dark] .box{background:#141815}
+html[data-theme=dark] .vt{color:#98a094}
+html[data-theme=dark] .seg2{background:#141815;border:1px solid rgba(255,255,255,.11)}
+html[data-theme=dark] .seg2 button{color:#98a094}
+html[data-theme=dark] .seg2 button[aria-pressed=true]{background:#f2f5ee;color:#0c0f0d}
+@media (min-width:1100px){html[data-theme=dark] .app.desk .left{background:#141815}}
+html[data-theme=dark] .st{background:#141815}
+html[data-theme=dark] .bnr{background:#1d221e;color:#eb978e}
+html[data-theme=dark] .gs{color:#98a094}
+html[data-theme=dark] .gridv,html[data-theme=dark] .dashv{background:#141815}
+html[data-theme=dark] .gh .bell{background:#141815;border:1px solid rgba(255,255,255,.11);color:#f2f5ee}
+html[data-theme=dark] .gtools .tabs{background:#1d221e}
+html[data-theme=dark] .gtable .th{color:#98a094}
+html[data-theme=dark] .trow{background:#1d221e}
+html[data-theme=dark] .trow:hover{background:#1d221e}
+html[data-theme=dark] .trow.wait{background:#f2f5ee;color:#0c0f0d}
+html[data-theme=dark] .trow.sel{outline:2px solid rgba(183,242,60,.5)}
+html[data-theme=dark] .tc1 small{color:#98a094}
+html[data-theme=dark] .tsn{color:#f2f5ee}
+html[data-theme=dark] .gcard{background:#1d221e}
+html[data-theme=dark] .oq small{color:#98a094}
+html[data-theme=dark] .oq p{color:#f2f5ee}
+html[data-theme=dark] .chip-bad{background:#371f1b;color:#eb978e}
+html[data-theme=dark] .lrow{background:#141815}
+html[data-theme=dark] .lrow small{color:#98a094}
+html[data-theme=dark] .bhero{background:linear-gradient(135deg,#f2f5ee,#f2f5ee);color:#0c0f0d}
+html[data-theme=dark] .bcard{background:#1d221e}
+html[data-theme=dark] .ring div{background:#1d221e}
+html[data-theme=dark] .rt span,html[data-theme=dark] .rt small{color:#98a094}
+html[data-theme=dark] .kpi span{color:#98a094}
+html[data-theme=dark] .kpi em{color:#abeb8e}
+html[data-theme=dark] .kpi.k1{background:#2e371b}
+html[data-theme=dark] .kpi.k1 span{color:#f2f5ee}
+html[data-theme=dark] .pb{background:#1d221e}
+html[data-theme=dark] .lgd{color:#98a094}
+html[data-theme=dark] .bars{border-bottom:1px solid rgba(255,255,255,.11)}
+html[data-theme=dark] .bl{color:#98a094}
+html[data-theme=dark] .cr i{background:#1d221e}
+html[data-theme=dark] .hs span{color:#98a094}
+@media (min-width:1100px){html[data-theme=dark] .app.desk.gm .pane{background:#141815}}
+@media (max-width:899px){html[data-theme=dark] .dashv{background:#1d221e}
+html[data-theme=dark] .bcard,html[data-theme=dark] .gcard{background:#141815}
+html[data-theme=dark] .ring div{background:#141815}}
+html[data-theme=dark] body{background:#1d221e;color:#f2f5ee}
+html[data-theme=dark] .hero{background:#141815;color:#f2f5ee;border-bottom:1px solid rgba(255,255,255,.11)}
+html[data-theme=dark] .dh .name{color:#f2f5ee}
+html[data-theme=dark] .dh .meta{color:#98a094}
+html[data-theme=dark] .back{background:#141815;border:1px solid rgba(255,255,255,.11);color:#f2f5ee}
+html[data-theme=dark] .panel{background:#1d221e}
+html[data-theme=dark] .mh{background:#141815}
+html[data-theme=dark] .mh1 .bell{background:#141815;border:1px solid rgba(255,255,255,.11);color:#f2f5ee}
+html[data-theme=dark] .mh1 .bell .dot{border-color:rgba(255,255,255,.11)}
+html[data-theme=dark] .mh2{color:#98a094}
+html[data-theme=dark] .alltk{color:#f2f5ee;background:#1d221e}
+html[data-theme=dark] .cpill{border:1px solid rgba(255,255,255,.11);background:#141815;color:#f2f5ee}
+html[data-theme=dark] .left .screen,html[data-theme=dark] .left #view{background:#141815}
+html[data-theme=dark] .tabs{background:#1d221e}
+html[data-theme=dark] .tab[aria-selected=true]{background:#f2f5ee;color:#0c0f0d}
+html[data-theme=dark] .tab .n{background:#141815;color:#f2f5ee}
+html[data-theme=dark] .fc{border:1px solid rgba(255,255,255,.11);background:#141815}
+html[data-theme=dark] .fc .cn{background:#1d221e}
+html[data-theme=dark] .fc[aria-pressed=true]{background:#f2f5ee;color:#0c0f0d;border-color:rgba(183,242,60,.5)}
+html[data-theme=dark] .seg2{background:#1d221e}
+html[data-theme=dark] .seg2 button[aria-pressed=true]{background:#f2f5ee;color:#0c0f0d}
+html[data-theme=dark] .msg.c{background:#1d221e}
+html[data-theme=dark] .card.sel,html[data-theme=dark] .app.wide .card.sel,html[data-theme=dark] .app.desk .card.sel{outline:2px solid rgba(183,242,60,.5)}
+html[data-theme=dark] .card.wait,html[data-theme=dark] .app.desk .card.wait{border-color:rgba(183,242,60,.5)}
+html[data-theme=dark] .kc{background:#141815;border:1px solid rgba(255,255,255,.11)}
+html[data-theme=dark] .kc:hover{border-color:rgba(255,255,255,.11)}
+html[data-theme=dark] .kp{background:#1d221e}
+html[data-theme=dark] .kb{background:#141815;color:#f2f5ee}
+html[data-theme=dark] .kn small{color:#98a094}
+html[data-theme=dark] .kw{color:#98a094}
+html[data-theme=dark] .kw.warn{color:#ebb08e}
+html[data-theme=dark] .kbtn{border:1px solid rgba(255,255,255,.11);color:#f2f5ee}
+html[data-theme=dark] .kc.wait{border-color:rgba(183,242,60,.5)}
+html[data-theme=dark] .kc.wait .kbtn{background:#f2f5ee;color:#0c0f0d;border-color:rgba(183,242,60,.5)}
+html[data-theme=dark] .lnk3{color:#f2f5ee}
+@media (min-width:1100px){html[data-theme=dark] body{background:#1d221e}
+html[data-theme=dark] .app.desk .left{border-right:1px solid rgba(255,255,255,.11)}
+html[data-theme=dark] .app.desk .pane{background:#141815}
+html[data-theme=dark] .app.desk .dside{background:#1d221e}
+html[data-theme=dark] .app.desk .dmain>.hero{background:#141815}
+html[data-theme=dark] .app.desk .thread{background:#141815}
+html[data-theme=dark] .app.desk .composer{border-top:1px solid rgba(255,255,255,.11)}
+html[data-theme=dark] .app.desk .cin input{background:#1d221e}
+html[data-theme=dark] .gcard{background:#1d221e}
+html[data-theme=dark] .app.desk .list.compact .card{background:#141815}}
+html[data-theme=dark] .tabs{background:#1d221e}
+html[data-theme=dark] .tab{color:#98a094}
+html[data-theme=dark] .tab .n{color:#98a094}
+html[data-theme=dark] .tab[aria-selected=true]{background:#f2f5ee;color:#0c0f0d}
+html[data-theme=dark] .fc .cn{background:#1d221e;color:#f2f5ee}
+html[data-theme=dark] .fc.fl .cn{background:#371d1b}
+html[data-theme=dark] .fc.fl[aria-pressed=true] .cn{background:#141815}
+html[data-theme=dark] .sl-dark{background:#f2f5ee;color:#0c0f0d}
+html[data-theme=dark] .sl-warn{color:#f2f5ee}
+html[data-theme=dark] .sl-mut{background:#1d221e;color:#f2f5ee}
+html[data-theme=dark] .sl-ok{background:#1b3724;color:#8eebb2}
+html[data-theme=dark] .soonv{background:#141815}
+html[data-theme=dark] .soonc p{color:#98a094}
+html[data-theme=dark] .lgor{color:#98a094}
+html[data-theme=dark] .lgor::before,html[data-theme=dark] .lgor::after{background:#1d221e}
+html[data-theme=dark] .card.wait,html[data-theme=dark] .list .card.wait,html[data-theme=dark] .app.desk .card.wait,html[data-theme=dark] .app.wide .card.wait,html[data-theme=dark] .app.desk .list.compact .card.wait{background:#1d221e;color:#f2f5ee}
+html[data-theme=dark] .app.desk .card.wait:hover{background:#2f371b}
+html[data-theme=dark] .card.wait .name,html[data-theme=dark] .card.wait .timer{color:#f2f5ee}
+html[data-theme=dark] .card.wait .meta,html[data-theme=dark] .card.wait .timer small{color:#b8eb8e}
+html[data-theme=dark] .card.wait .snip{color:#f2f5ee}
+html[data-theme=dark] .ribbon{background:#37271b;color:#ebaa8e}
+html[data-theme=dark] .ribbon.crit{background:#371d1b;color:#eb958e}
+html[data-theme=dark] .trow.wait{background:#1d221e;color:#f2f5ee}
+html[data-theme=dark] .trow.wait .tc1 small,html[data-theme=dark] .trow.wait .timer small{color:#b8eb8e}
+html[data-theme=dark] .trow.wait .timer,html[data-theme=dark] .trow.wait .tsn{color:#f2f5ee}
+html[data-theme=dark] .kc.wait{border-color:#576336}
+html[data-theme=dark] .msg.a.ai{background:#1d221e;color:#968eeb;border:1px dashed #3a3663}
+html[data-theme=dark] .aib{color:#978eeb}
+html[data-theme=dark] .aichip{background:#1d221e;color:#978eeb}
+html[data-theme=dark] .aistrip{background:#1d221e;color:#978eeb}
+html[data-theme=dark] .fc.fa[aria-pressed=true] .cn{background:#1d221e;color:#978eeb}
+html[data-theme=dark] .aitake{background:#f2f5ee;color:#0c0f0d}
+html[data-theme=dark] #reply:disabled{background:#1d221e}
+html[data-theme=dark] .card.wait,html[data-theme=dark] .list .card.wait,html[data-theme=dark] .app.desk .card.wait,html[data-theme=dark] .app.wide .card.wait,html[data-theme=dark] .app.desk .list.compact .card.wait{background:#141815;color:#f2f5ee}
+html[data-theme=dark] .app.desk .card.wait:hover{background:#1d221e}
+html[data-theme=dark] .card.wait .meta,html[data-theme=dark] .card.wait .timer small{color:#98a094}
+html[data-theme=dark] .card.wait .r1 .cnt{background:#f2f5ee;color:#0c0f0d}
+html[data-theme=dark] .sec .cnt{background:#f2f5ee;color:#0c0f0d}
+html[data-theme=dark] .ribbon,html[data-theme=dark] .ribbon.crit{color:#98a094;border-top:1px solid rgba(255,255,255,.11)}
+html[data-theme=dark] .ribbon .v{color:#98a094}
+html[data-theme=dark] .trow.wait{background:#141815;color:#f2f5ee}
+html[data-theme=dark] .kc.wait{border-color:rgba(255,255,255,.11)}
+html[data-theme=dark] .pa{border:2px solid rgba(255,255,255,.11)}
+html[data-theme=dark] .pa.ai{background:#1d221e}
+html[data-theme=dark] .pa.mo{background:#1d221e;color:#f2f5ee}
+html[data-theme=dark] .fc.fp::after{color:#98a094}
+html[data-theme=dark] .fc.fp.on{background:#f2f5ee;color:#0c0f0d;border-color:rgba(183,242,60,.5)}
+html[data-theme=dark] .fc.fp.on option{color:#f2f5ee}
+html[data-theme=dark] .aitake.alt{background:#1d221e;color:#978eeb}
+html[data-theme=dark] .aistrip.hand span{color:#b8eb8e}
+html[data-theme=dark] .typ.dm{background:#1d221e;color:#8ebdeb}
+html[data-theme=dark] .typ.km{background:#372c1b;color:#ebc08e}
+html[data-theme=dark] .socm .dml.low{background:#1d221e;color:#eb8e8e}
+html[data-theme=dark] .chseg{background:#141815}
+html[data-theme=dark] .chseg button{color:#f2f5ee}
+html[data-theme=dark] .chseg button[aria-pressed="true"]{background:#f2f5ee;color:#0c0f0d}
+html[data-theme=dark] .socnote{background:#1d221e;color:#8ebdeb}
+html[data-theme=dark] .socnote.pub{background:#372c1b;color:#ebc08e}
+html[data-theme=dark] #qa{background:#1d221e;color:#f2f5ee}
+html[data-theme=dark] .qa-h small{color:#98a094}
+html[data-theme=dark] .qa-c{background:#141815}
+html[data-theme=dark] .qa-c small{color:#98a094}
+html[data-theme=dark] .qa-hero{background:#f2f5ee;color:#0c0f0d}
+html[data-theme=dark] .qa-row{border-top:1px solid rgba(255,255,255,.11)}
+html[data-theme=dark] .qa-ok{background:#1b3724;color:#8eebb3}
+html[data-theme=dark] .qa-mid{background:#37311b;color:#ebb18e}
+html[data-theme=dark] .qa-bad{background:#371b1b;color:#eb8e8e}
+html[data-theme=dark] .qa-sg{background:#1d221e}
+html[data-theme=dark] .qa-btn.o{background:#141815;color:#f2f5ee;border:1px solid rgba(255,255,255,.11)}
+html[data-theme=dark] #pros,html[data-theme=dark] #kon{background:#141815;color:#f2f5ee}
+html[data-theme=dark] #ptr i{border-top-color:rgba(255,255,255,.11)}
+html[data-theme=dark] #ptr.ready i{border-color:rgba(255,255,255,.11)}
+html[data-theme=dark] .ko-card{border:1px solid rgba(255,255,255,.11);background:#141815}
+html[data-theme=dark] .ko-card textarea{border:1px solid rgba(255,255,255,.11)}
+html[data-theme=dark] .ko-card input[type=datetime-local],html[data-theme=dark] .ko-sel{border:1px solid rgba(255,255,255,.11);background:#141815}
+html[data-theme=dark] .pr-par{border-right:1px solid rgba(255,255,255,.11)}
+html[data-theme=dark] .pr-det{border-left:1px solid rgba(255,255,255,.11)}
+html[data-theme=dark] .pr-m{color:#98a094}
+html[data-theme=dark] .pr-seg{background:#1d221e}
+html[data-theme=dark] .pr-seg button.on,html[data-theme=dark] .pr-chip.on{background:#f2f5ee;color:#0c0f0d}
+html[data-theme=dark] .pr-chip{background:#1d221e}
+html[data-theme=dark] .pr-tag{background:#1d221e}
+html[data-theme=dark] .pr-tag.hot{background:#2e371b}
+html[data-theme=dark] .pr-tag.late{background:#372e1b}
+html[data-theme=dark] .pr-card{border:1px solid rgba(255,255,255,.11);background:#141815}
+html[data-theme=dark] .pr-card:focus-visible{outline:2px solid rgba(183,242,60,.5)}
+html[data-theme=dark] .pr-av{color:#f2f5ee}
+html[data-theme=dark] .pr-who small{color:#98a094}
+html[data-theme=dark] .pr-img{border:1px solid rgba(255,255,255,.11)}
+html[data-theme=dark] .pr-why{color:#d1eb8e;background:#2f371b}
+html[data-theme=dark] .pr-ext{color:#f2f5ee}
+html[data-theme=dark] .pr-x{border:1px solid rgba(255,255,255,.11);background:#141815;color:#f2f5ee}
+html[data-theme=dark] .pr-card.sel{border:2px solid rgba(183,242,60,.5)}
+html[data-theme=dark] .pr-q{background:#1d221e}
+html[data-theme=dark] .pr-warn{background:#372f1b;color:#ebca8e}
+html[data-theme=dark] .pr-col textarea,html[data-theme=dark] .pr-col input{border:1px solid rgba(255,255,255,.11)}
+html[data-theme=dark] .pr-gh{border:1px solid rgba(255,255,255,.11)}
+html[data-theme=dark] .pr-sec>b{color:#98a094}
+html[data-theme=dark] .pr-empty{border:1px dashed rgba(255,255,255,.11);color:#98a094}
+html[data-theme=dark] .db{background:#1d221e;color:#f2f5ee}
+html[data-theme=dark] .db-c{background:#141815;border:1px solid rgba(255,255,255,.11)}
+html[data-theme=dark] .db-m{color:#98a094}
+html[data-theme=dark] .db-chip{background:#1d221e}
+html[data-theme=dark] .db-chip[aria-pressed=true]{background:#f2f5ee;color:#0c0f0d}
+html[data-theme=dark] .db-date{border:1px solid rgba(255,255,255,.11)}
+html[data-theme=dark] .db-bars>div{color:#98a094}
+html[data-theme=dark] .db td,html[data-theme=dark] .db th{border-top:1px solid rgba(255,255,255,.11)}
+html[data-theme=dark] .db th{color:#98a094}
+html[data-theme=dark] .db-list button{border-top:1px solid rgba(255,255,255,.11)}
+html[data-theme=dark] .picked{outline:3px solid rgba(183,242,60,.5)!important}
+html[data-theme=dark] .picked::after{border:2px solid rgba(183,242,60,.5)}
+html[data-theme=dark] .sel-btn{background:#1d221e;color:#f2f5ee}
+html[data-theme=dark] .sel-btn[aria-pressed=true]{background:#f2f5ee;color:#0c0f0d}
+html[data-theme=dark] #selbar{background:#f2f5ee;color:#0c0f0d}
+html[data-theme=dark] #selbar button{background:#1d221e;color:#f2f5ee}
+html[data-theme=dark] .brp{border:1.5px solid rgba(255,255,255,.11);background:#141815;color:#f2f5ee}
+html[data-theme=dark] .brs{border:1.5px solid rgba(255,255,255,.11);background:#141815;color:#f2f5ee}
+html[data-theme=dark] .pt-b.pic{background:#141815!important;border:1px solid rgba(255,255,255,.11)}
+html[data-theme=dark] .brs small{color:#98a094}
+html[data-theme=dark] .brs[aria-pressed=true]{border-color:rgba(183,242,60,.5);background:#2e371b}
+html[data-theme=dark] .brn{background:#1d221e;color:#f2f5ee}
+html[data-theme=dark] #toko{background:#1d221e;color:#f2f5ee}
+html[data-theme=dark] .pt-m{color:#98a094}
+html[data-theme=dark] .pt-c{background:#141815;border:1px solid rgba(255,255,255,.11)}
+html[data-theme=dark] .pt-row{background:#141815;border:1px solid rgba(255,255,255,.11)}
+html[data-theme=dark] .pt-tag{background:#1d221e;color:#98a094}
+html[data-theme=dark] .pt-tag.auto{background:#1d221e;color:#b28eeb}
+html[data-theme=dark] .pt-tag.draft{background:#37311b;color:#ebb18e}
+html[data-theme=dark] .pt-btn{border:1.5px solid rgba(255,255,255,.11);background:#141815;color:#f2f5ee}
+html[data-theme=dark] .pt-btn.p{background:#f2f5ee;border-color:rgba(183,242,60,.5);color:#0c0f0d}
+html[data-theme=dark] .pt-btn.d{color:#eb958e}
+html[data-theme=dark] .pt-mode{border:1.5px solid rgba(255,255,255,.11);background:#141815;color:#f2f5ee}
+html[data-theme=dark] .pt-mode span{color:#98a094}
+html[data-theme=dark] .pt-mode[aria-pressed=true]{border-color:rgba(183,242,60,.5);background:#2e371b}
+html[data-theme=dark] .pt label{color:#98a094}
+html[data-theme=dark] .pt input,html[data-theme=dark] .pt textarea{border:1.5px solid rgba(255,255,255,.11);background:#1d221e;color:#f2f5ee}
+html[data-theme=dark] .pt code{background:#1d221e}
+html[data-theme=dark] .pt-sw{border:3px solid rgba(255,255,255,.11)}
+html[data-theme=dark] .pt-chip{border:1.5px solid rgba(255,255,255,.11);background:#141815;color:#f2f5ee}
+html[data-theme=dark] .pt-chip[aria-pressed=true]{background:#f2f5ee;border-color:rgba(183,242,60,.5);color:#0c0f0d}
+html[data-theme=dark] .pt-door{border-top:1px solid rgba(255,255,255,.11)}
+html[data-theme=dark] .pt-top{border:1px solid rgba(255,255,255,.11)}
+html[data-theme=dark] .pt-th{background:#141815;color:#f2f5ee}
+html[data-theme=dark] .pt-ans{background:#1d221e}
+html[data-theme=dark] .pt-warn{background:#37311b;color:#ebb18e}
+html[data-theme=dark] .al-canvas{border:1px solid rgba(255,255,255,.11);background:#141815 radial-gradient(#1d221e 1.2px,transparent 1.2px)}
+html[data-theme=dark] .al-head{color:#98a094}
+html[data-theme=dark] .al-dot{background:#141815}
+html[data-theme=dark] .al-door,html[data-theme=dark] .al-kb{color:#f2f5ee;background:#141815;border:2px solid rgba(255,255,255,.11)}
+html[data-theme=dark] .al-door[aria-pressed=true]{border-color:rgba(183,242,60,.5)}
+html[data-theme=dark] .al-door span{color:#98a094}
+html[data-theme=dark] .al-pill{background:#1d221e;color:#98a094}
+html[data-theme=dark] .al-pill.auto{background:#1d221e;color:#b28eeb}
+html[data-theme=dark] .al-pill.draft{background:#37311b;color:#ebb18e}
+html[data-theme=dark] .al-port{border:2px solid rgba(255,255,255,.11)}
+html[data-theme=dark] .al-kb small{color:#98a094}
+html[data-theme=dark] .al-hint{background:#2e371b}
+html[data-theme=dark] .al-t{border:1px solid rgba(255,255,255,.11)}
+html[data-theme=dark] #promo{background:#1d221e;color:#f2f5ee}
+html[data-theme=dark] #promo select{border:1.5px solid rgba(255,255,255,.11);background:#1d221e;color:#f2f5ee}
+html[data-theme=dark] .pm-th{background:#1d221e}
+html[data-theme=dark] .pt-tag.pm-on{background:#1b3724;color:#8eebb2}
+html[data-theme=dark] .pt-tag.pm-soon{background:#1b2c37;color:#8ecbeb}
+html[data-theme=dark] .pt-tag.pm-done{background:#1d221e;color:#98a094}
+html[data-theme=dark] .pt-tag.pm-off{background:#371d1b;color:#eb958e}
+html[data-theme=dark] .pm-nums{color:#98a094}
+html[data-theme=dark] .pm-nums b{color:#f2f5ee}
+html[data-theme=dark] .pm-sw{color:#f2f5ee!important}
+html[data-theme=dark] .pm-rt{border:1.5px solid rgba(255,255,255,.11);background:#141815;color:#f2f5ee}
+html[data-theme=dark] .pm-rt span{color:#98a094}
+html[data-theme=dark] .pm-rt code{color:#8eebb2}
+html[data-theme=dark] .pm-rt[aria-pressed=true]{border-color:rgba(183,242,60,.5);background:#2e371b}
+html[data-theme=dark] .pm-scr{border:8px solid rgba(183,242,60,.5);background:#1d221e}
+html[data-theme=dark] .pm-bg{background:rgba(255,255,255,.07)}
+html[data-theme=dark] .pm-pop img,html[data-theme=dark] .pm-noimg{background:#141815}
+html[data-theme=dark] .pm-noimg{color:#98a094}
+html[data-theme=dark] .pm-x{background:#141815}
+html[data-theme=dark] .pm-bar i{background:#2e352f}
+html[data-theme=dark] .pm-bar span{color:#98a094}
+html[data-theme=dark] #dk{background:#1d221e;color:#f2f5ee}
+html[data-theme=dark] .dk-tb th{color:#98a094;border-bottom:1px solid rgba(255,255,255,.11)}
+html[data-theme=dark] .dk-tb td{border-bottom:1px solid rgba(255,255,255,.11)}
+html[data-theme=dark] .dk-s{color:#98a094}
+html[data-theme=dark] .dk-pv{background:#1d221e}
+html[data-theme=dark] .dk-bi{background:#1d221e;color:#98a094}
+html[data-theme=dark] .dk-ad{background:#141815;border:1px solid rgba(255,255,255,.11)}
+html[data-theme=dark] .dk-ad em{color:#98a094}
+html[data-theme=dark] .dk-ad small{color:#98a094}
+html[data-theme=dark] .dk-ad i{background:#f2f5ee;color:#0c0f0d}
+html[data-theme=dark] .dk-lg{background:#2e352f}
+html[data-theme=dark] .app.desk.hastop #top{background:#1d221e}
+html[data-theme=dark] .tp1{color:#f2f5ee}
+html[data-theme=dark] .tp1 .d{color:#98a094}
+html[data-theme=dark] .tp1 input{border:1px solid rgba(255,255,255,.11);background:#141815;color:#f2f5ee}
+html[data-theme=dark] .tkp{background:#141815;border:1px solid rgba(255,255,255,.11);color:#f2f5ee}
+html[data-theme=dark] .tkp small{color:#98a094}
+html[data-theme=dark] .tkp em{color:#98a094}
+html[data-theme=dark] .app.desk.hastop #top .bell{color:#f2f5ee;border-color:rgba(255,255,255,.11);background:#141815}
+html[data-theme=dark] .app.desk .list.compact .card:not(.wait){background:#141815}
+html[data-theme=dark] .app.desk .list.compact .ring{background:conic-gradient(var(--rc) var(--rp),#1d221e 0)}
+html[data-theme=dark] .app.desk .list.compact .ring b{background:#141815;color:#f2f5ee}
+html[data-theme=dark] .app.desk .list.compact .card.sel{background:#2e371b}
+html[data-theme=dark] .app.desk.hastop #top{background:radial-gradient(600px 220px at 92% -20%,#ff8a2b33,transparent 70%),#101311}
+html[data-theme=dark] :is(.src,.chip-src){background:color-mix(in srgb,var(--c) 30%,#141815);color:#f2f5ee}
+html[data-theme=dark] .app.desk .thread{background:#141815}
+html[data-theme=dark] .db svg.sk{fill:#f2f5ee}
+html[data-theme=dark] .app.desk.hastop #top .bell{color:#f2f5ee;background:#141815;border-color:#ffffff1c}
+html[data-theme=dark] body,html[data-theme=dark] .app,html[data-theme=dark] .app.desk{background:#070908}
+html[data-theme=dark] .app.desk .list.compact .ring{background:conic-gradient(var(--rc) var(--rp),#ffffff1c 0)}
 </style>
 </head>
 <body>
@@ -1109,17 +1565,21 @@ body:has(#dk.show) .rsz{display:none!important}
     <button class="rb" data-nav="list" title="Inbox" aria-label="Inbox"><svg class="i" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/></svg><span>Inbox</span></button>
     <button class="rb" data-nav="dash" title="Dashboard" aria-label="Dashboard"><svg class="i" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 16v-5M12 16V8M17 16v-3"/></svg><span>Dashboard</span></button>
     <button class="rb" data-nav="qa" title="Audit QA" aria-label="Audit QA"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><span>Audit QA</span></button>
+    <small>Jualan</small>
     <button class="rb" data-nav="pros" title="Prospek" aria-label="Prospek"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg><span>Prospek</span></button>
     <button class="rb" data-nav="kon" title="Konten" aria-label="Konten"><svg class="i" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><span>Konten</span></button>
-    <button class="rb" data-nav="toko" title="Portal Branch" aria-label="Portal Branch"><svg class="i" viewBox="0 0 24 24"><path d="M4 9l1-5h14l1 5M4 9v11h16V9M4 9h16M9 20v-6h6v6"/></svg><span>Branch</span></button>
     <button class="rb" data-nav="promo" title="Pop-up Promo Duta Kasir" aria-label="Pop-up Promo"><svg class="i" viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a3 3 0 0 1 0 6M18 6a7 7 0 0 1 0 12"/></svg><span>Promo</span></button>
+    <small>Sistem</small>
+    <button class="rb" data-nav="toko" title="Portal Branch" aria-label="Portal Branch"><svg class="i" viewBox="0 0 24 24"><path d="M4 9l1-5h14l1 5M4 9v11h16V9M4 9h16M9 20v-6h6v6"/></svg><span>Branch</span></button>
     <button class="rb" data-nav="dk" title="Duta Kasir: harga paket, banner, statistik" aria-label="Duta Kasir: harga paket, banner, statistik"><svg class="i" viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span>Paket</span></button>
     <button class="rb" data-nav="mon" title="Monitor" aria-label="Monitor"><svg class="i" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span>Monitor</span></button>
     <button class="rb" data-act="soon" data-what="Pengaturan" title="Pengaturan" aria-label="Pengaturan"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><span>Pengaturan</span></button>
     <div class="sp"></div>
+    <div class="thm" role="group" aria-label="Tema tampilan"><button type="button" data-theme-set="dark">Gelap</button><button type="button" data-theme-set="light">Terang</button></div>
     <button class="rb out" data-act="logout" title="Keluar" aria-label="Keluar"><svg class="i" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span>Keluar</span></button>
     <div class="ava" id="rail-ava" aria-hidden="true" style="display:none"></div>
   </aside>
+  <header id="top"></header>
   <aside id="brail" aria-label="Pilih branch"></aside>
   <div class="left">
   <div id="view"></div>
@@ -1269,7 +1729,7 @@ function save() { if (MODE !== 'demo') return; try { localStorage.setItem(KEY, J
 /* ======================= STATE & UTIL ======================= */
 let S = { next: 1, tickets: [] };
 let view = 'list', tab = 'open', src = 'all', per = '7', current = null, CH = 'all';
-let LAYOUT = (() => { try { return localStorage.getItem('comet-layout') === 'list' ? 'list' : 'card'; } catch (e) { return 'card'; } })();
+let LAYOUT = (() => { try { return localStorage.getItem('comet-layout') === 'card' ? 'card' : 'list'; } catch (e) { return 'list'; } })();
 const $ = s => document.querySelector(s);
 const COMET = '<span class="cmt" aria-hidden="true"><i class="tl t1"></i><i class="tl t2"></i><i class="tl t3"></i><i class="sp s1"></i><i class="sp s2"></i><i class="sp s3"></i><img src="comet.png" alt=""></span>';
 const isWide = () => $('#app').classList.contains('wide');
@@ -1980,6 +2440,53 @@ function renderBoot(msg, retry) {
   </div>`;
 }
 
+/* ======================= TEMA, CARI, ANGKA RINGKAS (desain v5) ======================= */
+let Q = '';
+const qOk = t => !Q || [t.cust, t.id, t.snip, ...t.msgs.map(m => m.t)].some(x => String(x || '').toLowerCase().includes(Q));
+const themeNow = () => { try { return localStorage.getItem('comet-theme') === 'light' ? 'light' : 'dark'; } catch (e) { return 'dark'; } };
+function setTheme(v) {
+  document.documentElement.dataset.theme = v;
+  try { localStorage.setItem('comet-theme', v); } catch (e) {}
+  document.querySelectorAll('[data-theme-set]').forEach(b => b.setAttribute('aria-pressed', b.dataset.themeSet === v));
+}
+const ringHtml = t => {
+  const since = t.status === 'open' ? t.createdAt : (waiting(t) ? pend(t).since : null), r = since == null ? 0 : Math.min(1, (Date.now() - since) / SLA_CRIT);
+  const c = t.status === 'resolved' ? '#4d8a00' : r >= 1 ? '#e5484d' : r >= SLA_WARN / SLA_CRIT ? '#e08a00' : '#6aa800';
+  const ini = String(t.cust).replace(/[^\p{L}\p{N} ]/gu, '').split(/\s+/).filter(Boolean).map(w => w[0]).join('').slice(0, 2).toUpperCase() || '?';
+  return `<span class="ring" aria-hidden="true" style="--rc:${c};--rp:${t.status === 'resolved' ? 100 : Math.round(r * 100)}%"><b>${esc(ini)}</b></span>`;
+};
+const spark = (a, c) => { const hi = Math.max(1, ...a); return `<svg viewBox="0 0 70 26" aria-hidden="true" stroke="${c}"><polyline points="${a.map((v, i) => (2 + i * 11) + ',' + (23 - v / hi * 20).toFixed(1)).join(' ')}"/></svg>`; };
+function drawTop() {
+  const el = $('#top'), app = $('#app'); if (!el) return;
+  const on = app.classList.contains('desk') && (view === 'list' || view === 'detail');
+  app.classList.toggle('hastop', on);
+  if (!on) return;
+  if (!el.firstChild) el.innerHTML = '<div class="tp1"><h1>Inbox</h1><span class="d"></span><input id="q" type="search" placeholder="Cari tiket, pelanggan, pesan  (Ctrl K)" aria-label="Cari tiket" autocomplete="off"><span class="tpx"></span></div><div class="tkps"></div>';
+  const all = TK(), day0 = new Date().setHours(0, 0, 0, 0), D = 864e5;
+  const per = (key, f) => [6, 5, 4, 3, 2, 1, 0].map(i => f(all.filter(t => t[key] >= day0 - i * D && t[key] < day0 - (i - 1) * D)));
+  const avg = l => l.length ? l.reduce((n, t) => n + t.resolvedAt - t.createdAt, 0) / l.length : 0;
+  const open = all.filter(t => t.status === 'open'), prog = all.filter(t => t.status === 'progress');
+  const done = all.filter(t => t.resolvedAt >= day0).length, inc = all.filter(t => t.createdAt >= day0).length;
+  const week = all.filter(t => t.status === 'resolved' && t.resolvedAt >= day0 - 6 * D);
+  const k = (l, v, s, a, c) => `<div class="tkp"><small>${l}</small><b>${v}</b><em>${s}</em>${spark(a, c)}</div>`;
+  el.querySelector('.tkps').innerHTML =
+    k('Menunggu', open.length, open.filter(t => Date.now() - t.createdAt > SLA_CRIT).length + ' lewat SLA', per('createdAt', l => l.length), '#e5484d') +
+    k('Ditangani', prog.length, prog.filter(waiting).length + ' perlu dibalas', per('inProgressAt', l => l.length), '#e08a00') +
+    k('Selesai hari ini', done, inc + ' masuk hari ini', per('resolvedAt', l => l.length), '#6aa800') +
+    k('Rata resolusi', week.length ? Math.round(avg(week) / 6e4) + 'm' : '—', '7 hari', per('resolvedAt', avg), '#6aa800');
+  el.querySelector('.d').textContent = new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long' }) + (curBr() === 'all' ? '' : ' · ' + brName(curBr()));
+  el.querySelector('.tpx').innerHTML = connPill() + `<button class="bell${upd ? ' has' : ''}" data-act="bell" aria-label="Notifikasi"><svg class="i" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><i class="dot"></i></button>`;
+}
+function brRow() {
+  if (!PT.stores.length) return '';
+  const s = curBr();
+  return `<div class="brrow" role="group" aria-label="Pilih branch">${brList().map(k => { const x = PT.stores.find(y => y.id === k), n = brWait(k); return `<button type="button" data-br="${esc(k)}" aria-pressed="${s === k}" aria-label="${esc(brName(k))}"${x ? ` style="background:${esc(x.color)}"` : ''}>${brImg(x) || esc(k === 'all' ? 'All' : k === 'none' ? '?' : x.code)}${n ? `<i>${n > 99 ? '99+' : n}</i>` : ''}</button>`; }).join('')}</div>`;
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-theme-set]'); if (b) { setTheme(b.dataset.themeSet); closeSheet(); } });
+document.addEventListener('input', e => { if (e.target.id === 'q') { Q = e.target.value.trim().toLowerCase(); renderListKeep(); } });
+document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k' && $('#q') && $('#app').classList.contains('hastop')) { e.preventDefault(); $('#q').focus(); } });
+setTheme(themeNow());
+
 /* ======================= KOMPONEN ======================= */
 const FLAG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4m0 0h11l-2 4 2 4H5"/></svg>';
 /* ---- Sumber pesan: sosmed (source_app = <platform>_<dm|comment>), web, app ---- */
@@ -2008,7 +2515,7 @@ function card(t) {
   const lbl = t.status === 'open' ? 'menunggu' : t.status === 'progress' ? 'ditangani' : 'total';
   const w = waiting(t), pd = w ? pend(t) : null, un = w && unread(t);
   const ribbon = w ? `<div class="ribbon" data-w="${t.id}"><span class="l"><svg class="i" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Menunggu balasan Anda</span><span class="v" data-t="${t.id}:wait">${fmt(Date.now() - pd.since)}</span></div>` : '';
-  return `<button class="card${w ? ' wait' : ''}${isWide() && view !== 'dash' && t.id === current ? ' sel' : ''}" data-open="${t.id}" aria-label="Tiket ${t.id} dari ${esc(t.cust)}, sumber ${esc(appOf(t.app).name)}, ${STATUS[t.status]}${w ? ', customer membalas' + (un ? ', ' + pd.n + ' pesan baru' : '') : ''}">
+  return `<button class="card${w ? ' wait' : ''}${isWide() && view !== 'dash' && t.id === current ? ' sel' : ''}" data-open="${t.id}" aria-label="Tiket ${t.id} dari ${esc(t.cust)}, sumber ${esc(appOf(t.app).name)}, ${STATUS[t.status]}${w ? ', customer membalas' + (un ? ', ' + pd.n + ' pesan baru' : '') : ''}">${ringHtml(t)}
     <div class="r1"><span style="display:flex;align-items:center">${srcPill(t.app)}${brTag(t)}</span><span style="display:flex;align-items:center">${isAiT(t) ? `<span class="aichip">${AI_LOGO}Nebula AI</span>` : ''}${un ? `<span class="cnt">${pd.n > 99 ? '99+' : pd.n}</span>` : ''}${badge(t.status)}</span></div>
     <div class="name">${esc(t.cust)}</div><div class="meta">${t.id} · masuk ${when(t.createdAt)}</div>
     <p class="snip">${esc(last ? last.t : (t.snip || ''))}</p>${socMeta(t)}
@@ -2019,7 +2526,7 @@ function card(t) {
 /* ======================= LAYAR ======================= */
 function renderList() {
   updLock();
-  const pool = TK().filter(t => (src === 'all' || t.app === src) && inCh(t));
+  const pool = TK().filter(t => (src === 'all' || t.app === src) && inCh(t) && qOk(t));
   const cnt = k => pool.filter(t => t.status === k).length;
   let items = pool.filter(t => t.status === tab && (!LATE || slaInfo(t).cls === 'bad') && (!AIF || isAiT(t)) && picOk(t));
   items.sort((a, b) => tab === 'resolved' ? b.resolvedAt - a.resolvedAt : (tab === 'progress' ? (lastInfo(b).at || 0) - (lastInfo(a).at || 0) : a.createdAt - b.createdAt));
@@ -2035,7 +2542,7 @@ function renderList() {
   }
   const emptyTxt = { open: 'Tidak ada tiket baru.<br>Chat masuk dari semua aplikasi akan muncul di sini.', progress: 'Belum ada tiket yang sedang ditangani.', resolved: 'Belum ada tiket yang selesai.' }[tab];
   $('#view').innerHTML = `<div class="screen">
-    <header class="mh">${brPill()}<div class="mh1">${COMET}<h1>Inbox</h1>${connPill()}<button class="bell${upd ? ' has' : ''}" data-act="bell" aria-label="${upd ? 'Notifikasi: versi baru tersedia' : 'Notifikasi: tidak ada pembaruan'}"><svg class="i" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><i class="dot"></i></button></div>${isDesk() && detailVisible() ? '<button class="alltk" data-act="all">← Semua tiket</button>' : ''}<p class="mh2">${cnt('open')} menunggu · ${cnt('progress')} ditangani${src === 'all' ? '' : ' · ' + esc(appOf(src).name)}</p></header>
+    <header class="mh">${brPill()}${isWide() ? '' : brRow()}<div class="mh1">${COMET}<h1>Inbox</h1>${connPill()}<button class="bell${upd ? ' has' : ''}" data-act="bell" aria-label="${upd ? 'Notifikasi: versi baru tersedia' : 'Notifikasi: tidak ada pembaruan'}"><svg class="i" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><i class="dot"></i></button></div>${isDesk() && detailVisible() ? '<button class="alltk" data-act="all">← Semua tiket</button>' : ''}<p class="mh2">${cnt('open')} menunggu · ${cnt('progress')} ditangani${src === 'all' ? '' : ' · ' + esc(appOf(src).name)}</p></header>
     <div class="pull"><div class="tabs" role="tablist">${['open', 'progress', 'resolved'].map(k => `<button class="tab" role="tab" data-tab="${k}" aria-selected="${tab === k}">${STATUS[k]}<span class="n">${cnt(k)}</span>${k === 'progress' ? `<i class="wd${pool.some(waiting) ? ' on' : ''}" aria-hidden="true"></i>` : ''}</button>`).join('')}</div></div>
     <div class="chips" aria-label="Filter aplikasi sumber">${srcChips()}</div>
     ${bridgeBanner() ? `<div style="padding:12px 16px 0">${bridgeBanner()}</div>` : ''}
@@ -2136,7 +2643,7 @@ function kcard(t) {
     <div class="kp">${(sl => `<span class="ktag sl-${sl.cls}" data-sl="${t.id}">${sl.txt}</span>`)(slaInfo(t))}${un ? `<span class="kun">${pd.n > 99 ? '99+' : pd.n}</span>` : ''}<div class="km"><span class="kav">${ini}</span><div class="kb">${esc(last ? last.t : (t.snip || ''))}</div></div></div>
     <div class="kn"><b>${esc(t.cust)}${brTag(t)}</b><small>${srcIcon(t.app)}${socOf(t.app) ? '' : esc(a.name) + ' · '}${esc(catN(t.cat))}</small>${typePill(t.app)}${socMeta(t)}${ppHtml(t)}</div>${tm}<span class="kbtn">Buka chat</span></button>`;
 }
-const gridMode = () => isDesk() && view !== 'dash' && !detailVisible();
+const gridMode = () => isDesk() && view !== 'dash' && !detailVisible() && LAYOUT === 'card';
 const isShp = t => t.app === 'shopee' || t.app === 'dk' || isSB(t.id);
 function bridgeBanner() {
   let m = '';
@@ -2155,7 +2662,7 @@ function trow(t) {
   return `<button class="trow${w ? ' wait' : ''}${isWide() && t.id === current ? ' sel' : ''}" data-open="${t.id}"><span class="tc1"><b>${esc(t.cust)}</b><small>${t.id}</small>${ppHtml(t)}</span><span>${srcPill(t.app)}${brTag(t)}</span><span class="tsn">${esc(last ? last.t : (t.snip || ''))}${socMeta(t)}</span><span>${badge(t.status)}</span>${timerOf(t)}</button>`;
 }
 function renderGrid() {
-  const pool = TK().filter(t => (src === 'all' || t.app === src) && inCh(t));
+  const pool = TK().filter(t => (src === 'all' || t.app === src) && inCh(t) && qOk(t));
   const cnt = k => pool.filter(t => t.status === k).length;
   let items = pool.filter(t => t.status === tab && (!LATE || slaInfo(t).cls === 'bad') && (!AIF || isAiT(t)) && picOk(t));
   items.sort((x, y) => tab === 'resolved' ? y.resolvedAt - x.resolvedAt : (tab === 'progress' ? (lastInfo(y).at || 0) - (lastInfo(x).at || 0) : x.createdAt - y.createdAt));
@@ -2337,11 +2844,11 @@ document.addEventListener('pointerdown', e => {
 document.addEventListener('contextmenu', e => { if (SELM && e.target.closest('.kc,.card,.trow')) e.preventDefault(); });
 
 function openMenu() {
-  $('#sheet').innerHTML = `<h3 id="sh-t">Pengaturan</h3><p>Masuk sebagai <b>${esc((CFG && CFG.email) || '')}</b>${CFG && CFG.agent ? ' · ' + esc(CFG.agent) : ''}.</p><button class="btn pri" data-nav="toko">Portal Branch (pintu masuk dan bot)</button><button class="btn sec" data-nav="promo">Pop-up promo Duta Kasir</button><button class="btn sec" data-nav="dk">Duta Kasir: harga paket, banner, statistik</button><button class="btn sec" data-nav="mon">Monitor AI dan n8n</button><button class="btn sec" data-act="bell">Cek pembaruan aplikasi</button><button class="btn sec" data-act="logout" style="color:#B42318">Keluar</button><button class="btn sec" data-act="upd-close">Tutup</button>`;
-  $('#ovl').classList.add('show');
+  $('#sheet').innerHTML = `<h3 id="sh-t">Pengaturan</h3><p>Masuk sebagai <b>${esc((CFG && CFG.email) || '')}</b>${CFG && CFG.agent ? ' · ' + esc(CFG.agent) : ''}.</p><div class="thm" style="display:flex;background:#111;border-radius:12px;padding:4px;margin-bottom:10px"><button type="button" data-theme-set="dark">Gelap</button><button type="button" data-theme-set="light">Terang</button></div><button class="btn pri" data-nav="toko">Portal Branch (pintu masuk dan bot)</button><button class="btn sec" data-nav="promo">Pop-up promo Duta Kasir</button><button class="btn sec" data-nav="dk">Duta Kasir: harga paket, banner, statistik</button><button class="btn sec" data-nav="mon">Monitor AI dan n8n</button><button class="btn sec" data-act="bell">Cek pembaruan aplikasi</button><button class="btn sec" data-act="logout" style="color:#B42318">Keluar</button><button class="btn sec" data-act="upd-close">Tutup</button>`;
+  $('#ovl').classList.add('show'); setTheme(themeNow());
 }
 function renderListKeep() {
-  brailDraw();
+  brailDraw(); drawTop();
   if (gridMode()) { renderGrid(); return; }
   const sc = $('#view .screen'), y = sc ? sc.scrollTop : 0;
   renderList();
@@ -2350,6 +2857,7 @@ function renderListKeep() {
 function detailVisible() { return isWide() ? (view !== 'dash' && !!current && !!find(current)) : view === 'detail'; }
 function render() {
   const full = view === 'login' || view === 'boot';
+  document.documentElement.dataset.theme = full ? 'light' : themeNow();
   $('#pros').classList.toggle('show', view === 'pros');
   $('#kon').classList.toggle('show', view === 'kon');
   $('#qa').classList.toggle('show', view === 'qa');
@@ -2361,7 +2869,7 @@ function render() {
   $('#app').classList.toggle('wide', w);
   $('#app').classList.toggle('lgm', full);
   $('#app').classList.toggle('desk', w && window.matchMedia('(min-width:1100px)').matches);
-  $('#app').classList.toggle('gm', w && window.matchMedia('(min-width:1100px)').matches && (view === 'dash' || view === 'pros' || view === 'kon' || view === 'qa' || view === 'mon' || view === 'toko' || view === 'promo' || view === 'dk' || !detailVisible()));
+  $('#app').classList.toggle('gm', w && window.matchMedia('(min-width:1100px)').matches && (view === 'dash' || view === 'pros' || view === 'kon' || view === 'qa' || view === 'mon' || view === 'toko' || view === 'promo' || view === 'dk' || (!detailVisible() && (view !== 'list' || LAYOUT === 'card'))));
   $('#nav').style.display = (full || (!w && view === 'detail')) ? 'none' : 'flex';
   document.querySelectorAll('#nav button,#rail [data-nav]').forEach(b => b.removeAttribute('aria-current'));
   if (!full) document.querySelectorAll(`#nav [data-nav="${['dash', 'pros', 'kon', 'qa', 'mon', 'toko', 'promo', 'dk'].includes(view) ? view : 'list'}"],#rail [data-nav="${['dash', 'pros', 'kon', 'qa', 'mon', 'toko', 'promo', 'dk'].includes(view) ? view : 'list'}"]`).forEach(b => b.setAttribute('aria-current', 'page'));
@@ -2369,7 +2877,7 @@ function render() {
   $('#rail-ava').textContent = initials(); refreshBell();
   $('#app').classList.toggle('dt', !full && !w && view === 'detail');
   $('#app').classList.toggle('dv', !full && w && view !== 'dash' && !!current && !!find(current));
-  applyLW(); setTitle(); brailDraw();
+  applyLW(); setTitle(); brailDraw(); drawTop();
   if (view !== 'list') $('#selbar').classList.remove('show');
   if (view === 'login') return renderLogin();
   if (view === 'boot') return renderBoot('Menyambung ke server…', false);
