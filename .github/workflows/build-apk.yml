@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: build-apk
@@ -83,3 +84,13 @@ jobs:
             tiket-dutakasir.apk
             version.txt
           make_latest: true
+
+      - name: Bersihkan artifact lama (simpan 3 terbaru)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/artifacts" \
+            -q '.artifacts[] | "\(.created_at) \(.id)"' |
+            sort -r | tail -n +4 | cut -d' ' -f2 |
+            xargs -r -I{} gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/{}"
