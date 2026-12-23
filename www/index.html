@@ -4135,9 +4135,9 @@ const PM_KNOWN = new Set(PM_ROUTES.map(r => r[0]).concat(['beranda', 'atur', 'ba
 const PM_CTA = [['none', 'Hanya tutup'], ['activate', 'Buka aktivasi'], ['shopee', 'Buka Shopee'], ['deep', 'Deep link app'], ['url', 'Link web']];
 const PM_FREQ = [['once', 'Sekali per HP'], ['session', 'Tiap buka app'], ['daily', 'Sehari sekali'], ['weekly', 'Seminggu sekali']];
 const PM_TIER = [['trial', 'Masa coba'], ['pro', 'Pro'], ['none', 'Belum aktif']];
-const PM_ENV = [['production', 'Produksi'], ['staging', 'Staging']];
+const PM_ENV = [['production', 'Produksi'], ['staging', 'Staging'], ['dutapos', 'Duta POS']];
 const PM_PLAN = [['off', 'Offline'], ['on', 'Online']];
-const PM_ERR = { name: 'Isi nama promo.', img: 'Pasang gambar banner dulu.', cta_url: 'Link web harus diawali https://', deep: 'Pilih rute deep link (huruf kecil dan tanda minus saja).', envs: 'Pilih minimal satu lingkungan.', tiers: 'Pilih minimal satu status pengguna.', plans: 'Pilih minimal satu paket.', date: 'Tanggal selesai harus setelah tanggal mulai.', build: 'Rentang versi APK tidak valid.', max_shows: 'Batas tampil 1 sampai 1000.', priority: 'Prioritas -1000 sampai 1000.', type: 'Format gambar harus WebP, PNG, atau JPG.', size: 'Gambar maksimal 1 MB.', key: 'Kunci agent tidak berlaku. Masuk ulang.', notfound: 'Promo sudah tidak ada. Muat ulang.' };
+const PM_ERR = { cta_pos: 'Duta POS tidak punya aktivasi kode atau Shopee. Pilih Deep link (misalnya paket), Link web, atau Hanya tutup.', name: 'Isi nama promo.', img: 'Pasang gambar banner dulu.', cta_url: 'Link web harus diawali https://', deep: 'Pilih rute deep link (huruf kecil dan tanda minus saja).', envs: 'Pilih minimal satu lingkungan.', tiers: 'Pilih minimal satu status pengguna.', plans: 'Pilih minimal satu paket.', date: 'Tanggal selesai harus setelah tanggal mulai.', build: 'Rentang versi APK tidak valid.', max_shows: 'Batas tampil 1 sampai 1000.', priority: 'Prioritas -1000 sampai 1000.', type: 'Format gambar harus WebP, PNG, atau JPG.', size: 'Gambar maksimal 1 MB.', key: 'Kunci agent tidak berlaku. Masuk ulang.', notfound: 'Promo sudah tidak ada. Muat ulang.' };
 const PM = { items: [], loaded: false, err: '', busy: false, f: null, tab: 'all', stat: null, prev: null, upl: false };
 
 const pmLive = () => MODE === 'live' && CFG && CFG.key;
@@ -4222,7 +4222,8 @@ function pmCheck(p) {
   if (!p.name) return 'name';
   if (!/^https:\/\//.test(p.img_url) && !(MODE !== 'live' && p.img_url)) return 'img';
   if (p.cta === 'url' && !/^https:\/\/\S+$/.test(p.cta_url || '')) return 'cta_url';
-  if (p.cta === 'deep' && !/^dutakasir:\/\/[a-z-]{1,30}$/.test(p.cta_url || '')) return 'deep';
+  if (p.cta === 'deep' && !/^(dutakasir|dutapos):\/\/[a-z-]{1,30}$/.test(p.cta_url || '')) return 'deep';
+  if ((p.cta === 'activate' || p.cta === 'shopee') && p.envs.includes('dutapos')) return 'cta_pos';
   if (!p.envs.length) return 'envs'; if (!p.tiers.length) return 'tiers'; if (!p.plans.length) return 'plans';
   if (p.start_at && p.end_at && p.end_at <= p.start_at) return 'date';
   if (p.min_build !== null && p.max_build !== null && p.max_build < p.min_build) return 'build';
@@ -4231,7 +4232,7 @@ function pmCheck(p) {
 async function pmSave(sure) {
   pmRead(); const p = pmPayload(), bad = pmCheck(p);
   if (bad) { toast(PM_ERR[bad]); return; }
-  if (!sure && p.active && p.envs.includes('production')) return pmConfirm('Tayangkan ke pelanggan?', 'Promo ini aktif untuk lingkungan Produksi, jadi akan tampil di HP pelanggan Duta Kasir sesuai target dan jadwal (paling lambat 6 jam karena cache di HP).', 'Ya, simpan dan tayangkan', 'save');
+  if (!sure && p.active && (p.envs.includes('production') || p.envs.includes('dutapos'))) return pmConfirm('Tayangkan ke pelanggan?', 'Promo ini aktif untuk ' + (p.envs.includes('dutapos') ? (p.envs.includes('production') ? 'Produksi dan Duta POS' : 'Duta POS') : 'lingkungan Produksi') + ', jadi akan tampil di HP pelanggan sesuai target dan jadwal (paling lambat 6 jam karena cache di HP).', 'Ya, simpan dan tayangkan', 'save');
   if (PM.busy) return; PM.busy = true; pmDraw();
   const j = await pmApi('save', { promo: p }).catch(() => null);
   PM.busy = false;
@@ -4244,7 +4245,7 @@ function pmConfirm(t, msg, yes, act, id) {
 }
 async function pmToggle(id, sure) {
   const p = PM.items.find(x => x.id === id); if (!p || PM.busy) return;
-  if (!p.active && !sure && p.envs.includes('production')) return pmConfirm('Aktifkan promo ini?', '"' + p.name + '" akan tampil di HP pelanggan produksi sesuai target dan jadwal.', 'Ya, aktifkan', 'on', id);
+  if (!p.active && !sure && (p.envs.includes('production') || p.envs.includes('dutapos'))) return pmConfirm('Aktifkan promo ini?', '"' + p.name + '" akan tampil di HP pelanggan produksi sesuai target dan jadwal.', 'Ya, aktifkan', 'on', id);
   PM.busy = true; pmDraw();
   const j = await pmApi('toggle', { id, active: !p.active }).catch(() => null);
   PM.busy = false;
@@ -4298,7 +4299,7 @@ function pmPhone(f) {
 }
 function pmForm() {
   const f = PM.f, deep = f.cta === 'deep', link = deep ? 'dutakasir://' + (f.route || '') : '';
-  const routes = PM_ROUTES.map(([k, l, d]) => `<button type="button" class="pm-rt" data-pm="route" data-v="${k}" aria-pressed="${!f.custom && f.route === k}"><b>${l}</b><span>${d}</span><code>dutakasir://${k}</code></button>`).join('');
+  const routes = PM_ROUTES.map(([k, l, d]) => `<button type="button" class="pm-rt" data-pm="route" data-v="${k}" aria-pressed="${!f.custom && f.route === k}"><b>${l}</b><span>${d}</span><code>${(f.envs || []).length && f.envs.every(x => x === 'dutapos') ? 'dutapos' : 'dutakasir'}://${k}</code></button>`).join('');
   return `<div class="pm-ed"><form class="pm-form" id="pm-form" onsubmit="return false">
     <div class="pt-r"><button type="button" class="pt-btn" data-pm="back">‹ Daftar promo</button><h2 style="flex:1">${f.id ? 'Ubah promo' : 'Promo baru'}</h2></div>
     <div class="pt-c"><h2>1. Isi banner</h2>
@@ -4368,7 +4369,7 @@ function pmDraw() {
   const all = PM.items, cnt = k => all.filter(p => k === 'all' || pmState(p)[0] === k).length;
   const L = all.filter(p => PM.tab === 'all' || pmState(p)[0] === PM.tab);
   const err = PM.err ? `<p class="pt-warn">${esc(PM.err)} <button class="pt-btn" data-pm="reload">Coba lagi</button></p>` : '';
-  el.innerHTML = `<div class="pt"><div class="pt-r"><div style="flex:1;min-width:220px"><h1>Pop-up Promo</h1><p class="pt-m">Banner yang muncul di Beranda aplikasi Duta Kasir, lengkap dengan deep link ke layar di dalam app.</p></div><button class="pt-btn" data-pm="prev">Cek tampilan HP</button><button class="pt-btn p" data-pm="new">+ Promo baru</button></div>${demo}${err}
+  el.innerHTML = `<div class="pt"><div class="pt-r"><div style="flex:1;min-width:220px"><h1>Pop-up Promo</h1><p class="pt-m">Banner yang muncul di Beranda aplikasi Duta Kasir dan Duta POS (pilih lingkungannya di tiap promo), lengkap dengan deep link ke layar di dalam app.</p></div><button class="pt-btn" data-pm="prev">Cek tampilan HP</button><button class="pt-btn p" data-pm="new">+ Promo baru</button></div>${demo}${err}
     <div class="pt-tabs">${[['all', 'Semua'], ['on', 'Tayang'], ['soon', 'Terjadwal'], ['done', 'Selesai'], ['off', 'Mati']].map(([k, l]) => `<button class="pt-chip" data-pm="tab" data-v="${k}" aria-pressed="${PM.tab === k}">${l} ${cnt(k)}</button>`).join('')}</div>
     ${!PM.loaded ? (PM.err ? '' : '<p class="pt-m">Memuat daftar promo…</p>') : L.length ? `<div class="pm-list">${L.map(pmCard).join('')}</div>` : '<p class="pt-m">Belum ada promo di sini.</p>'}</div>`;
 }
@@ -4431,12 +4432,12 @@ function dkDemo(action) {
   return { ok: true };
 }
 async function dkLoad(what) {
-  const k = what || DK.tab, act = k === 'harga' ? 'prices' : k === 'banner' ? 'banners' : k === 'set' ? 'settings' : 'stats', env = DK.env;
+  const k = what || DK.tab, act = k === 'harga' ? (DK.env === 'dutapos' ? 'settings' : 'prices') : k === 'banner' ? 'banners' : k === 'set' ? 'settings' : 'stats', env = DK.env;
   DK.err = ''; dkDraw();
   const j = await dkApi(act);
   if (env !== DK.env) return;
   if (!j || !j.ok) DK.err = DK_ERR[j && j.code] || 'Data gagal dimuat. Periksa internet, lalu coba lagi.';
-  else if (k === 'harga') DK.P = j; else if (k === 'banner') DK.B = j; else if (k === 'set') DK.T = j; else DK.S = j;
+  else if (k === 'harga') { if (DK.env === 'dutapos') DK.T = j; else DK.P = j; } else if (k === 'banner') DK.B = j; else if (k === 'set') DK.T = j; else DK.S = j;
   dkDraw();
 }
 function dkPromoState(r) {
@@ -4456,10 +4457,11 @@ function dkBanState(b) {
 function dkHead() {
   const sub = { harga: 'Harga dan promo paket Duta Kasir. Aplikasi menyimpan harga terakhir supaya tetap tampil saat HP offline.', banner: 'Banner iklan internal untuk pengguna Gratis (atau Pro gratis). Diunduh saat HP online, tetap tampil saat offline.', stats: 'Dari sinyal HP saat online: ID perangkat, paket, versi, dan waktu terakhir online. Tanpa data penjualan.', set: 'Alamat yang dibuka carousel di Profil aplikasi, dan saklar iklan AdMob. Aplikasi mengambilnya saat online dan menyimpannya untuk offline.' }[DK.tab];
   const demo = !pmLive() ? '<p class="pt-warn">Mode demo: data contoh, perubahan tidak dikirim ke server.</p>' : '';
-  const prod = DK.env === 'production' ? '<p class="pt-warn">Kamu sedang melihat Produksi. Perubahan di sini sampai ke HP pelanggan.</p>' : '';
-  return `<div class="pt-r"><div style="flex:1;min-width:220px"><h1>Duta Kasir</h1><p class="pt-m">${sub}</p></div>
-    <div class="pt-tabs" role="group" aria-label="Lingkungan">${[['staging', 'Staging'], ['production', 'Produksi']].map(([k, l]) => `<button class="pt-chip" data-dk="env" data-v="${k}" aria-pressed="${DK.env === k}">${l}</button>`).join('')}</div></div>
-    <div class="pt-tabs" role="group" aria-label="Menu Duta Kasir">${[['harga', 'Harga paket'], ['banner', 'Banner'], ['set', 'Tautan dan iklan'], ['stats', 'Statistik']].map(([k, l]) => `<button class="pt-chip" data-dk="tab" data-v="${k}" aria-pressed="${DK.tab === k}">${l}</button>`).join('')}</div>${demo}${prod}
+  const prod = DK.env !== 'staging' ? `<p class="pt-warn">Kamu sedang melihat ${DK.env === 'dutapos' ? 'Duta POS' : 'Produksi'}. Perubahan di sini sampai ke HP pelanggan.</p>` : '';
+  const pos = DK.env === 'dutapos';
+  return `<div class="pt-r"><div style="flex:1;min-width:220px"><h1>${pos ? 'Duta POS' : 'Duta Kasir'}</h1><p class="pt-m">${pos && DK.tab === 'harga' ? 'Harga Duta POS selalu dari Google Play. Di sini kamu memilih penawaran Play yang ditonjolkan di layar paket, lengkap dengan badge dan hitung mundur.' : pos && DK.tab === 'set' ? 'Alamat web di Profil Duta POS dan saklar iklan AdMob. Aplikasi mengambilnya saat online dan menyimpannya untuk offline.' : sub}</p></div>
+    <div class="pt-tabs" role="group" aria-label="Lingkungan">${[['staging', 'Staging'], ['production', 'Produksi'], ['dutapos', 'Duta POS']].map(([k, l]) => `<button class="pt-chip" data-dk="env" data-v="${k}" aria-pressed="${DK.env === k}">${l}</button>`).join('')}</div></div>
+    <div class="pt-tabs" role="group" aria-label="Menu Duta Kasir">${[['harga', pos ? 'Penawaran Play' : 'Harga paket'], ['banner', 'Banner'], ['set', 'Tautan dan iklan'], ['stats', 'Statistik']].map(([k, l]) => `<button class="pt-chip" data-dk="tab" data-v="${k}" aria-pressed="${DK.tab === k}">${l}</button>`).join('')}</div>${demo}${prod}
     ${DK.err ? `<p class="pt-warn">${esc(DK.err)} <button class="pt-btn" data-dk="reload">Coba lagi</button></p>` : ''}`;
 }
 // ----- Harga paket -----
@@ -4550,7 +4552,7 @@ async function dkBanSave(sure) {
   if (b.cta === 'url' && !/^https:\/\/\S+$/.test(b.cta_url)) return toast(DK_ERR.cta_url);
   if (!b.tiers.length) return toast(DK_ERR.tiers);
   if (b.start_at && b.end_at && b.end_at <= b.start_at) return toast(DK_ERR.date);
-  if (!sure && DK.env === 'production' && b.active) { DK.pend = () => dkBanSave(true); return dkConfirm('Tayangkan ke pelanggan?', 'Banner ini aktif untuk Produksi, jadi akan tampil di HP pelanggan sesuai jadwal setelah HP mereka online.', 'Ya, simpan dan tayangkan'); }
+  if (!sure && DK.env !== 'staging' && b.active) { DK.pend = () => dkBanSave(true); return dkConfirm('Tayangkan ke pelanggan?', 'Banner ini aktif untuk Produksi, jadi akan tampil di HP pelanggan sesuai jadwal setelah HP mereka online.', 'Ya, simpan dan tayangkan'); }
   if (DK.busy) return; DK.busy = true; dkDraw();
   const j = await dkApi('banner_save', { banner: b }); DK.busy = false;
   if (!j || !j.ok) { toast(DK_ERR[j && j.code] || 'Gagal disimpan, coba lagi'); return dkDraw(); }
@@ -4559,7 +4561,7 @@ async function dkBanSave(sure) {
 async function dkBanAct(act, id, sure) {
   const b = (DK.B && DK.B.rows || []).find(x => x.id === id); if (!b || DK.busy) return;
   if (!sure && act === 'banner_delete') { DK.pend = () => dkBanAct(act, id, true); return dkConfirm('Hapus banner?', '"' + b.title + '" dan hitungan tayang serta kliknya akan dihapus permanen. Pilih Matikan bila hanya ingin berhenti menayangkan.', 'Ya, hapus'); }
-  if (!sure && act === 'banner_toggle' && !b.active && DK.env === 'production') { DK.pend = () => dkBanAct(act, id, true); return dkConfirm('Aktifkan banner ini?', '"' + b.title + '" akan tampil di HP pelanggan produksi setelah HP mereka online.', 'Ya, aktifkan'); }
+  if (!sure && act === 'banner_toggle' && !b.active && DK.env !== 'staging') { DK.pend = () => dkBanAct(act, id, true); return dkConfirm('Aktifkan banner ini?', '"' + b.title + '" akan tampil di HP pelanggan produksi setelah HP mereka online.', 'Ya, aktifkan'); }
   DK.busy = true;
   const j = await dkApi(act, { id }); DK.busy = false;
   if (!j || !j.ok) { toast(DK_ERR[j && j.code] || 'Gagal, coba lagi'); return dkDraw(); }
@@ -4588,6 +4590,7 @@ async function dkImage(file) {
 // ----- Statistik -----
 function dkStatView() {
   const S = DK.S; if (!S) return DK.err ? '' : '<p class="pt-m">Memuat statistik…</p>';
+  if (DK.env === 'dutapos') return dkPosStatView(S);
   const tile = (n, l, s) => `<div class="pt-c dk-k"><span class="pt-m">${l}</span><b>${Number(n || 0).toLocaleString('id-ID')}</b><span class="pt-m">${s}</span></div>`;
   const tp = S.trial_paid_plan || {}, D = S.daily || [], mx = Math.max(1, ...D.map(d => Math.max(d.reg, d.paid)));
   const bars = D.map((d, i) => `<div class="pm-bar" title="${esc(d.d)}: ${d.reg} daftar, ${d.paid} bayar"><i style="height:${d.reg / mx * 100}%"></i><i class="c" style="height:${d.paid / mx * 100}%"></i>${i % 5 === 4 ? `<span>${Number(d.d.slice(8))}</span>` : ''}</div>`).join('');
@@ -4599,17 +4602,51 @@ function dkStatView() {
     <div class="pt-c"><h2>Per hari, 30 hari terakhir</h2><div class="pm-nums"><span><i class="dk-lg"></i> Daftar baru</span><span><i class="dk-lg c"></i> Pembayaran</span></div><div class="pm-bars">${bars}</div></div>
     <div class="pt-c"><h2>HP terakhir online</h2>${rec ? `<div class="dk-tw"><table class="dk-tb"><tr><th>ID perangkat</th><th>Paket</th><th>Versi</th><th>Terakhir online</th><th>Mulai pakai</th></tr>${rec}</table></div>` : '<p class="pt-m">Belum ada HP yang mengirim sinyal. HP mulai mengirim setelah update ke versi terbaru dan online.</p>'}</div>`;
 }
+// ----- Duta POS: penawaran Google Play (harga selalu dari Play) -----
+function dkPlayView() {
+  const T = DK.T; if (!T) return DK.err ? '' : '<p class="pt-m">Memuat penawaran…</p>';
+  const r = T.row || {}, o = r.play || {}, lo = v => { if (!v) return ''; const d = new Date(v); return isNaN(d) ? '' : new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 16); };
+  return `<form class="pt-c" onsubmit="return false"><h2>Penawaran yang ditonjolkan</h2>
+    <p class="pt-m">Buat penawarannya dulu di Play Console (Langganan dutapos_pro → paket dasar → Penawaran), lalu isi ID-nya di sini. Harga dan syaratnya diatur Google Play, bukan dari Comet. Kosongkan ID untuk kembali ke harga biasa. Diskon 20% pembelian pertama (hemat20) tetap jalan otomatis.</p>
+    <label>ID penawaran di Play Console<input id="dkOf" maxlength="40" value="${esc(o.offer || '')}" placeholder="contoh: promo-akhir-tahun" autocapitalize="off"></label>
+    <label>Badge di layar paket<input id="dkOb" maxlength="30" value="${esc(o.badge || '')}" placeholder="contoh: Hemat 30%"></label>
+    <label>Selesai ditonjolkan (opsional)<input id="dkOe" type="datetime-local" value="${lo(o.end)}"></label>
+    <label class="pm-sw"><input id="dkOc" type="checkbox" ${o.cd !== false ? 'checked' : ''}> Tampilkan hitung mundur sampai tanggal selesai</label>
+    ${r.updated_at ? `<p class="pt-m">Terakhir diubah ${dkTime(r.updated_at)}${r.updated_by ? ' oleh ' + esc(r.updated_by) : ''}.</p>` : ''}
+    <div class="pt-r pt-save"><button type="button" class="pt-btn p" data-dk="osave" ${DK.busy ? 'disabled' : ''}>${DK.busy ? 'Menyimpan…' : 'Simpan'}</button></div></form>`;
+}
+async function dkPlaySave(sure, b) {
+  if (!b) {
+    const r = (DK.T && DK.T.row) || {}, e = ($('#dkOe') || {}).value || '';
+    b = { links: { web: (r.links && r.links.web) || 'https://dutaapps.id' }, ads: r.ads || { on: false, banner: '' },
+      play: { offer: (($('#dkOf') || {}).value || '').trim().toLowerCase(), badge: (($('#dkOb') || {}).value || '').trim(), end: e ? new Date(e).toISOString() : '', cd: !!($('#dkOc') || {}).checked } };
+  }
+  if (b.play.offer && !/^[a-z0-9][a-z0-9-]{0,39}$/.test(b.play.offer)) return toast('ID penawaran hanya huruf kecil, angka, dan tanda minus, sama persis dengan di Play Console.');
+  if (b.play.end && Date.parse(b.play.end) <= Date.now()) return toast('Tanggal selesai harus di masa depan.');
+  if (!sure) { DK.pend = () => dkPlaySave(true, b); return dkConfirm('Simpan penawaran Duta POS?', b.play.offer ? 'Layar paket di HP pelanggan Duta POS akan menonjolkan penawaran "' + b.play.offer + '" saat HP online. Pastikan penawaran ini sudah aktif di Play Console.' : 'Layar paket kembali ke harga biasa dari Google Play.', 'Ya, simpan'); }
+  if (DK.busy) return; DK.busy = true; dkDraw();
+  const j = await dkApi('settings_save', b); DK.busy = false;
+  if (!j || !j.ok) { toast(j && j.code === 'offer' ? 'ID penawaran tidak valid.' : DK_ERR[j && j.code] || 'Gagal disimpan, coba lagi'); return dkDraw(); }
+  toast('Penawaran disimpan'); dkLoad('harga');
+}
+function dkPosStatView(S) {
+  const tile = (n, l, s) => `<div class="pt-c dk-k"><span class="pt-m">${l}</span><b>${Number(n || 0).toLocaleString('id-ID')}</b><span class="pt-m">${s}</span></div>`, P = S.plans_now || {};
+  const rec = (S.recent || []).map(r => `<tr><td><code class="dk-id">${esc(r.ref.slice(0, 4))}…${esc(r.ref.slice(-3))}</code></td><td>${esc(DK_APP_PLAN[r.plan] || r.plan || '')}</td><td>${r.v ? 'v' + esc(r.v) : ''}</td><td>${dkAgo(r.last)}</td><td>${dkTime(r.first)}</td></tr>`).join('');
+  return `<div class="dk-ks">${tile(S.registered, 'Terdaftar', 'HP Duta POS pernah online')}${tile(S.active7, 'Aktif 7 hari', 'online 7 hari terakhir')}${tile((P.trial || 0) + (P.ext || 0), 'Pro gratis', 'masa coba (online 30 hari)')}${tile(P.free, 'Gratis', 'online 30 hari')}${tile(P.bulan, 'Bulanan', 'langganan Play')}${tile(P.tahun, 'Tahunan', 'langganan Play')}${tile(P.lisensi, 'Seumur hidup', 'sekali beli di Play')}${tile(S.ack, 'Sudah centang "Saya paham"', 'pernyataan data offline')}</div>
+    <p class="pt-m">Pembayaran Duta POS lewat Google Play, jadi angka paket berasal dari laporan HP saat online. Angka pendapatan lihat di Play Console.</p>
+    <div class="pt-c"><h2>HP terakhir online</h2>${rec ? `<div class="dk-tw"><table class="dk-tb"><tr><th>ID perangkat</th><th>Paket</th><th>Versi</th><th>Terakhir online</th><th>Mulai pakai</th></tr>${rec}</table></div>` : '<p class="pt-m">Belum ada HP Duta POS yang mengirim sinyal.</p>'}</div>`;
+}
 // ----- Tautan dan iklan -----
 function dkSetView() {
   const T = DK.T; if (!T) return DK.err ? '' : '<p class="pt-m">Memuat pengaturan…</p>';
   const r = T.row || {}, l = r.links || {}, a = r.ads || {};
-  return `<form class="pt-c" onsubmit="return false"><h2>Carousel di Profil</h2>
-    <label>Alamat toko Shopee (slide 1, tombol "Lihat di Shopee")<input id="dkSh" type="url" maxlength="300" value="${esc(l.shopee || '')}" placeholder="https://shopee.co.id/..."></label>
-    <label>Alamat web (slide 2, tombol "Buka web")<input id="dkWb" type="url" maxlength="300" value="${esc(l.web || '')}" placeholder="https://dutaapps.id"></label>
+  return `<form class="pt-c" onsubmit="return false"><h2>${DK.env === 'dutapos' ? 'Tautan web' : 'Carousel di Profil'}</h2>
+    ${DK.env === 'dutapos' ? '' : `<label>Alamat toko Shopee (slide 1, tombol "Lihat di Shopee")<input id="dkSh" type="url" maxlength="300" value="${esc(l.shopee || '')}" placeholder="https://shopee.co.id/..."></label>`}
+    <label>Alamat web ${DK.env === 'dutapos' ? '(tombol "Buka web" di Profil Duta POS)' : '(slide 2, tombol "Buka web")'}<input id="dkWb" type="url" maxlength="300" value="${esc(l.web || '')}" placeholder="https://dutaapps.id"></label>
     <h2>Iklan AdMob</h2>
     <label class="pm-sw"><input id="dkAd" type="checkbox" ${a.on ? 'checked' : ''}> Tampilkan banner AdMob untuk pengguna Gratis (tidak pernah di layar Kasir dan saat bayar)</label>
     <label>ID unit iklan banner<input id="dkAu" maxlength="60" value="${esc(a.banner || '')}" placeholder="ca-app-pub-…/…"></label>
-    <p class="pt-m">${DK.env === 'production' ? 'Di produksi iklan hanya tampil kalau saklar menyala dan ID unit asli sudah diisi. App ID AdMob disimpan di Secrets GitHub (ADMOB_APP_ID) dan ikut APK berikutnya.' : 'Di staging, ID unit kosong memakai iklan uji dari Google.'}</p>
+    <p class="pt-m">${DK.env === 'dutapos' ? 'Di Duta POS iklan hanya tampil untuk paket Gratis. ID unit kosong memakai iklan uji Google. App ID AdMob Duta POS ikut di build (Secrets GitHub ADMOB_APP_ID_POS).' : DK.env === 'production' ? 'Di produksi iklan hanya tampil kalau saklar menyala dan ID unit asli sudah diisi. App ID AdMob disimpan di Secrets GitHub (ADMOB_APP_ID) dan ikut APK berikutnya.' : 'Di staging, ID unit kosong memakai iklan uji dari Google.'}</p>
     ${r.updated_at ? `<p class="pt-m">Terakhir diubah ${dkTime(r.updated_at)}${r.updated_by ? ' oleh ' + esc(r.updated_by) : ''}.</p>` : ''}
     <div class="pt-r pt-save"><button type="button" class="pt-btn p" data-dk="ssave" ${DK.busy ? 'disabled' : ''}>${DK.busy ? 'Menyimpan…' : 'Simpan'}</button></div></form>`;
 }
@@ -4618,10 +4655,11 @@ async function dkSetSave(sure, b) {
     b = { links: { shopee: ($('#dkSh') || {}).value || '', web: ($('#dkWb') || {}).value || '' }, ads: { on: !!($('#dkAd') || {}).checked, banner: (($('#dkAu') || {}).value || '').trim() } };
     b.links.shopee = b.links.shopee.trim(); b.links.web = b.links.web.trim();
   }
-  if (!/^https:\/\/\S+$/.test(b.links.shopee)) return toast(DK_ERR.shopee);
+  if (DK.env === 'dutapos') { delete b.links.shopee; b.play = (DK.T && DK.T.row && DK.T.row.play) || {}; }
+  else if (!/^https:\/\/\S+$/.test(b.links.shopee)) return toast(DK_ERR.shopee);
   if (!/^https:\/\/\S+$/.test(b.links.web)) return toast(DK_ERR.web);
   if (b.ads.banner && !/^ca-app-pub-\d{10,20}\/\d{6,12}$/.test(b.ads.banner)) return toast(DK_ERR.banner);
-  if (!sure && DK.env === 'production') { DK.pend = () => dkSetSave(true, b); return dkConfirm('Simpan pengaturan produksi?', 'Alamat dan saklar iklan ini sampai ke HP pelanggan saat HP online.', 'Ya, simpan'); }
+  if (!sure && DK.env !== 'staging') { DK.pend = () => dkSetSave(true, b); return dkConfirm('Simpan pengaturan produksi?', 'Alamat dan saklar iklan ini sampai ke HP pelanggan saat HP online.', 'Ya, simpan'); }
   if (DK.busy) return; DK.busy = true; dkDraw();
   const j = await dkApi('settings_save', b); DK.busy = false;
   if (!j || !j.ok) { toast(DK_ERR[j && j.code] || 'Gagal disimpan, coba lagi'); return dkDraw(); }
@@ -4635,7 +4673,7 @@ function dkRead() {
 function dkDraw() {
   const el = $('#dk'); if (!el || view !== 'dk') return;
   const y = el.scrollTop;
-  const body = DK.f ? (DK.f.kind === 'price' ? dkPriceForm() : dkBanForm()) : DK.tab === 'harga' ? dkPriceView() : DK.tab === 'banner' ? dkBanView() : DK.tab === 'set' ? dkSetView() : dkStatView();
+  const body = DK.f ? (DK.f.kind === 'price' ? dkPriceForm() : dkBanForm()) : DK.tab === 'harga' ? (DK.env === 'dutapos' ? dkPlayView() : dkPriceView()) : DK.tab === 'banner' ? dkBanView() : DK.tab === 'set' ? dkSetView() : dkStatView();
   el.innerHTML = `<div class="pt">${DK.f ? '' : dkHead()}${body}</div>`;
   el.scrollTop = y;
 }
@@ -4653,6 +4691,7 @@ document.addEventListener('click', e => {
   if (a === 'psave') return dkPriceSave(false, false);
   if (a === 'pclear') { DK.pend = () => dkPriceSave(true, true); return dkConfirm('Hapus promo?', 'Harga ' + dkLbl(DK_PLAN, DK.f.plan) + ' kembali ke harga normal ' + dkRp(DK.f.normal) + (DK.env === 'production' ? ' untuk pelanggan produksi.' : ' di staging.'), 'Ya, hapus promo'); }
   if (a === 'ssave') return dkSetSave(false);
+  if (a === 'osave') return dkPlaySave(false);
   if (a === 'bnew') return dkBanEdit(null);
   if (a === 'bedit') return dkBanEdit((DK.B.rows || []).find(x => x.id === v));
   if (a === 'bsave') return dkBanSave(false);

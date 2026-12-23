@@ -55,6 +55,12 @@ Menu **Promo** (rail kiri, atau Pengaturan → Pop-up promo Duta Kasir) mengelol
 
 Server: Edge Function `dutakasir-promo-admin` (Supabase nusavera-pos, sumber di repo duta_kasir). Aksesnya memakai kunci agent dari `comet_access`, sama seperti Portal Branch. Mode demo memakai data contoh tanpa server.
 
+## Duta POS (versi Google Play)
+
+- Menu **Paket** dan **Promo** punya lingkungan ketiga **Duta POS** (env `dutapos` di Supabase). Banner, tautan web, iklan AdMob, statistik, dan pop-up promo diatur di sana.
+- Harga Duta POS selalu dari Google Play. Tab **Penawaran Play** hanya memilih ID penawaran Play yang ditonjolkan di layar paket, plus badge dan hitung mundur.
+- Tiket dari Duta POS bersumber `dp` dan masuk ke branch **Duta POS** (AI mode draf). Deep link promo Duta POS memakai `dutapos://<rute>`.
+
 ## Login
 
 Dua cara, keduanya hanya untuk email di tabel `comet_access` (Supabase):
