@@ -4406,8 +4406,8 @@ const DK_PLAN = [['bulan', 'Bulanan'], ['tahun', 'Tahunan'], ['lisensi', 'Lisens
 const DK_APP_PLAN = { free: 'Gratis', trial: 'Pro gratis', ext: 'Pro gratis (perpanjangan)', bulan: 'Bulanan', tahun: 'Tahunan', lisensi: 'Lisensi penuh', pro: 'Pro' };
 const DK_CTA = [['pro', 'Buka paket Pro'], ['wa', 'Chat WhatsApp'], ['guide', 'Buka Panduan'], ['url', 'Link web'], ['none', 'Tidak ada']];
 const DK_TIER = [['free', 'Gratis'], ['trial', 'Pro gratis']];
-const DK_ERR = { key: 'Kunci akses tidak dikenali. Masuk ulang ke Comet.', normal: 'Harga normal minimal Rp1.000.', promo: 'Harga promo harus lebih kecil dari harga normal.', date: 'Tanggal selesai harus setelah tanggal mulai.', title: 'Isi judul banner.', img: 'Link gambar harus diawali https://', cta_url: 'Link web harus diawali https://', tiers: 'Pilih minimal satu jenis pengguna.', type: 'Gambar harus PNG, JPG, atau WebP.', size: 'Gambar terlalu besar.', upload: 'Gambar gagal diunggah, coba lagi.' };
-const DK = { env: 'staging', tab: 'harga', P: null, B: null, S: null, err: '', busy: false, f: null, upl: false };
+const DK_ERR = { key: 'Kunci akses tidak dikenali. Masuk ulang ke Comet.', normal: 'Harga normal minimal Rp1.000.', promo: 'Harga promo harus lebih kecil dari harga normal.', date: 'Tanggal selesai harus setelah tanggal mulai.', title: 'Isi judul banner.', img: 'Link gambar harus diawali https://', cta_url: 'Link web harus diawali https://', tiers: 'Pilih minimal satu jenis pengguna.', type: 'Gambar harus PNG, JPG, atau WebP.', size: 'Gambar terlalu besar.', upload: 'Gambar gagal diunggah, coba lagi.', shopee: 'Alamat Shopee harus diawali https://', web: 'Alamat web harus diawali https://', banner: 'ID unit iklan tidak dikenali. Contoh: ca-app-pub-1234567890123456/1234567890' };
+const DK = { env: 'staging', tab: 'harga', P: null, B: null, S: null, T: null, err: '', busy: false, f: null, upl: false };
 const dkRp = n => 'Rp' + Number(n || 0).toLocaleString('id-ID');
 const dkLbl = (L, v) => (L.find(x => x[0] === v) || [v, v])[1];
 const dkTime = s => s ? new Date(s).toLocaleString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
@@ -4426,16 +4426,17 @@ function dkDemo(action) {
   const n = Date.now(), iso = t => new Date(t).toISOString();
   if (action === 'prices') return { ok: true, rows: [{ plan: 'bulan', normal: 19000, promo: 13000, badge: 'Hemat 30%', start_at: iso(n - 864e5), end_at: iso(n + 5 * 864e5), countdown: true }, { plan: 'tahun', normal: 190000, promo: null, badge: null, start_at: null, end_at: null, countdown: true }, { plan: 'lisensi', normal: 299000, promo: null, badge: null, start_at: null, end_at: null, countdown: true }], log: [{ plan: 'bulan', field: 'Harga promo', old_val: '-', new_val: '13000', by_name: 'Demo', at: iso(n - 36e5) }] };
   if (action === 'banners') return { ok: true, rows: [{ id: 'demo', title: 'Promo Akhir Tahun', body: 'Pro hemat 30% sampai 31 Des', btn: 'Lihat', cta: 'pro', tiers: ['free'], img_url: '', active: true, views: 1240, clicks: 86, start_at: null, end_at: null, priority: 0 }] };
+  if (action === 'settings') return { ok: true, row: { links: { shopee: 'https://shopee.co.id/dutakasir', web: 'https://dutaapps.id' }, ads: { on: false, banner: '' }, updated_at: iso(n - 864e5), updated_by: 'Demo' } };
   if (action === 'stats') return { ok: true, registered: 120, active7: 64, trial_now: 30, trial_total: 90, ack: 80, bulan: 7, tahun: 2, lisensi: 3, paid_dev: 12, trial_paid: 10, trial_paid_plan: { bulan: 6, tahun: 2, lisensi: 2 }, daily: Array.from({ length: 30 }, (_, i) => ({ d: iso(n - (29 - i) * 864e5).slice(0, 10), reg: (i * 7) % 6, paid: i % 5 === 0 ? 1 : 0 })), recent: [{ ref: 'a3f91be20c21', plan: 'bulan', v: '0.2.83', last: iso(n - 3e5), first: iso(n - 11 * 864e5) }] };
   return { ok: true };
 }
 async function dkLoad(what) {
-  const k = what || DK.tab, act = k === 'harga' ? 'prices' : k === 'banner' ? 'banners' : 'stats', env = DK.env;
+  const k = what || DK.tab, act = k === 'harga' ? 'prices' : k === 'banner' ? 'banners' : k === 'set' ? 'settings' : 'stats', env = DK.env;
   DK.err = ''; dkDraw();
   const j = await dkApi(act);
   if (env !== DK.env) return;
   if (!j || !j.ok) DK.err = DK_ERR[j && j.code] || 'Data gagal dimuat. Periksa internet, lalu coba lagi.';
-  else if (k === 'harga') DK.P = j; else if (k === 'banner') DK.B = j; else DK.S = j;
+  else if (k === 'harga') DK.P = j; else if (k === 'banner') DK.B = j; else if (k === 'set') DK.T = j; else DK.S = j;
   dkDraw();
 }
 function dkPromoState(r) {
@@ -4453,12 +4454,12 @@ function dkBanState(b) {
   return ['on', 'Tayang'];
 }
 function dkHead() {
-  const sub = { harga: 'Harga dan promo paket Duta Kasir. Aplikasi menyimpan harga terakhir supaya tetap tampil saat HP offline.', banner: 'Banner iklan internal untuk pengguna Gratis (atau Pro gratis). Diunduh saat HP online, tetap tampil saat offline.', stats: 'Dari sinyal HP saat online: ID perangkat, paket, versi, dan waktu terakhir online. Tanpa data penjualan.' }[DK.tab];
+  const sub = { harga: 'Harga dan promo paket Duta Kasir. Aplikasi menyimpan harga terakhir supaya tetap tampil saat HP offline.', banner: 'Banner iklan internal untuk pengguna Gratis (atau Pro gratis). Diunduh saat HP online, tetap tampil saat offline.', stats: 'Dari sinyal HP saat online: ID perangkat, paket, versi, dan waktu terakhir online. Tanpa data penjualan.', set: 'Alamat yang dibuka carousel di Profil aplikasi, dan saklar iklan AdMob. Aplikasi mengambilnya saat online dan menyimpannya untuk offline.' }[DK.tab];
   const demo = !pmLive() ? '<p class="pt-warn">Mode demo: data contoh, perubahan tidak dikirim ke server.</p>' : '';
   const prod = DK.env === 'production' ? '<p class="pt-warn">Kamu sedang melihat Produksi. Perubahan di sini sampai ke HP pelanggan.</p>' : '';
   return `<div class="pt-r"><div style="flex:1;min-width:220px"><h1>Duta Kasir</h1><p class="pt-m">${sub}</p></div>
     <div class="pt-tabs" role="group" aria-label="Lingkungan">${[['staging', 'Staging'], ['production', 'Produksi']].map(([k, l]) => `<button class="pt-chip" data-dk="env" data-v="${k}" aria-pressed="${DK.env === k}">${l}</button>`).join('')}</div></div>
-    <div class="pt-tabs" role="group" aria-label="Menu Duta Kasir">${[['harga', 'Harga paket'], ['banner', 'Banner'], ['stats', 'Statistik']].map(([k, l]) => `<button class="pt-chip" data-dk="tab" data-v="${k}" aria-pressed="${DK.tab === k}">${l}</button>`).join('')}</div>${demo}${prod}
+    <div class="pt-tabs" role="group" aria-label="Menu Duta Kasir">${[['harga', 'Harga paket'], ['banner', 'Banner'], ['set', 'Tautan dan iklan'], ['stats', 'Statistik']].map(([k, l]) => `<button class="pt-chip" data-dk="tab" data-v="${k}" aria-pressed="${DK.tab === k}">${l}</button>`).join('')}</div>${demo}${prod}
     ${DK.err ? `<p class="pt-warn">${esc(DK.err)} <button class="pt-btn" data-dk="reload">Coba lagi</button></p>` : ''}`;
 }
 // ----- Harga paket -----
@@ -4598,6 +4599,34 @@ function dkStatView() {
     <div class="pt-c"><h2>Per hari, 30 hari terakhir</h2><div class="pm-nums"><span><i class="dk-lg"></i> Daftar baru</span><span><i class="dk-lg c"></i> Pembayaran</span></div><div class="pm-bars">${bars}</div></div>
     <div class="pt-c"><h2>HP terakhir online</h2>${rec ? `<div class="dk-tw"><table class="dk-tb"><tr><th>ID perangkat</th><th>Paket</th><th>Versi</th><th>Terakhir online</th><th>Mulai pakai</th></tr>${rec}</table></div>` : '<p class="pt-m">Belum ada HP yang mengirim sinyal. HP mulai mengirim setelah update ke versi terbaru dan online.</p>'}</div>`;
 }
+// ----- Tautan dan iklan -----
+function dkSetView() {
+  const T = DK.T; if (!T) return DK.err ? '' : '<p class="pt-m">Memuat pengaturan…</p>';
+  const r = T.row || {}, l = r.links || {}, a = r.ads || {};
+  return `<form class="pt-c" onsubmit="return false"><h2>Carousel di Profil</h2>
+    <label>Alamat toko Shopee (slide 1, tombol "Lihat di Shopee")<input id="dkSh" type="url" maxlength="300" value="${esc(l.shopee || '')}" placeholder="https://shopee.co.id/..."></label>
+    <label>Alamat web (slide 2, tombol "Buka web")<input id="dkWb" type="url" maxlength="300" value="${esc(l.web || '')}" placeholder="https://dutaapps.id"></label>
+    <h2>Iklan AdMob</h2>
+    <label class="pm-sw"><input id="dkAd" type="checkbox" ${a.on ? 'checked' : ''}> Tampilkan banner AdMob untuk pengguna Gratis (tidak pernah di layar Kasir dan saat bayar)</label>
+    <label>ID unit iklan banner<input id="dkAu" maxlength="60" value="${esc(a.banner || '')}" placeholder="ca-app-pub-…/…"></label>
+    <p class="pt-m">${DK.env === 'production' ? 'Di produksi iklan hanya tampil kalau saklar menyala dan ID unit asli sudah diisi. App ID AdMob disimpan di Secrets GitHub (ADMOB_APP_ID) dan ikut APK berikutnya.' : 'Di staging, ID unit kosong memakai iklan uji dari Google.'}</p>
+    ${r.updated_at ? `<p class="pt-m">Terakhir diubah ${dkTime(r.updated_at)}${r.updated_by ? ' oleh ' + esc(r.updated_by) : ''}.</p>` : ''}
+    <div class="pt-r pt-save"><button type="button" class="pt-btn p" data-dk="ssave" ${DK.busy ? 'disabled' : ''}>${DK.busy ? 'Menyimpan…' : 'Simpan'}</button></div></form>`;
+}
+async function dkSetSave(sure, b) {
+  if (!b) {
+    b = { links: { shopee: ($('#dkSh') || {}).value || '', web: ($('#dkWb') || {}).value || '' }, ads: { on: !!($('#dkAd') || {}).checked, banner: (($('#dkAu') || {}).value || '').trim() } };
+    b.links.shopee = b.links.shopee.trim(); b.links.web = b.links.web.trim();
+  }
+  if (!/^https:\/\/\S+$/.test(b.links.shopee)) return toast(DK_ERR.shopee);
+  if (!/^https:\/\/\S+$/.test(b.links.web)) return toast(DK_ERR.web);
+  if (b.ads.banner && !/^ca-app-pub-\d{10,20}\/\d{6,12}$/.test(b.ads.banner)) return toast(DK_ERR.banner);
+  if (!sure && DK.env === 'production') { DK.pend = () => dkSetSave(true, b); return dkConfirm('Simpan pengaturan produksi?', 'Alamat dan saklar iklan ini sampai ke HP pelanggan saat HP online.', 'Ya, simpan'); }
+  if (DK.busy) return; DK.busy = true; dkDraw();
+  const j = await dkApi('settings_save', b); DK.busy = false;
+  if (!j || !j.ok) { toast(DK_ERR[j && j.code] || 'Gagal disimpan, coba lagi'); return dkDraw(); }
+  toast('Pengaturan disimpan'); dkLoad('set');
+}
 // ----- Gambar ulang dan aksi -----
 function dkRead() {
   const f = DK.f, el = $('#dk'); if (!f || !el) return;
@@ -4606,23 +4635,24 @@ function dkRead() {
 function dkDraw() {
   const el = $('#dk'); if (!el || view !== 'dk') return;
   const y = el.scrollTop;
-  const body = DK.f ? (DK.f.kind === 'price' ? dkPriceForm() : dkBanForm()) : DK.tab === 'harga' ? dkPriceView() : DK.tab === 'banner' ? dkBanView() : dkStatView();
+  const body = DK.f ? (DK.f.kind === 'price' ? dkPriceForm() : dkBanForm()) : DK.tab === 'harga' ? dkPriceView() : DK.tab === 'banner' ? dkBanView() : DK.tab === 'set' ? dkSetView() : dkStatView();
   el.innerHTML = `<div class="pt">${DK.f ? '' : dkHead()}${body}</div>`;
   el.scrollTop = y;
 }
-function dkOpen() { DK.f = null; DK.P = DK.B = DK.S = null; dkDraw(); dkLoad(); }
+function dkOpen() { DK.f = null; DK.P = DK.B = DK.S = DK.T = null; dkDraw(); dkLoad(); }
 document.addEventListener('click', e => {
   if (e.target.closest('[data-dkc]')) { closeSheet(); const f = DK.pend; DK.pend = null; if (f) f(); return; }
   const b = e.target.closest('#dk [data-dk]'); if (!b || b.dataset.dk === 'file') return;
   const a = b.dataset.dk, v = b.dataset.v;
   if (DK.f && a !== 'back') dkRead();
-  if (a === 'env') { if (DK.env === v) return; DK.env = v; DK.P = DK.B = DK.S = null; return dkLoad(); }
+  if (a === 'env') { if (DK.env === v) return; DK.env = v; DK.P = DK.B = DK.S = DK.T = null; return dkLoad(); }
   if (a === 'tab') { DK.tab = v; dkDraw(); return dkLoad(); }
   if (a === 'reload') return dkLoad();
   if (a === 'back') { DK.f = null; return dkDraw(); }
   if (a === 'pedit') return dkPriceEdit(v);
   if (a === 'psave') return dkPriceSave(false, false);
   if (a === 'pclear') { DK.pend = () => dkPriceSave(true, true); return dkConfirm('Hapus promo?', 'Harga ' + dkLbl(DK_PLAN, DK.f.plan) + ' kembali ke harga normal ' + dkRp(DK.f.normal) + (DK.env === 'production' ? ' untuk pelanggan produksi.' : ' di staging.'), 'Ya, hapus promo'); }
+  if (a === 'ssave') return dkSetSave(false);
   if (a === 'bnew') return dkBanEdit(null);
   if (a === 'bedit') return dkBanEdit((DK.B.rows || []).find(x => x.id === v));
   if (a === 'bsave') return dkBanSave(false);
