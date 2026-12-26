@@ -4407,7 +4407,7 @@ const DK_PLAN = [['bulan', 'Bulanan'], ['tahun', 'Tahunan'], ['lisensi', 'Lisens
 const DK_APP_PLAN = { free: 'Gratis', trial: 'Pro gratis', ext: 'Pro gratis (perpanjangan)', bulan: 'Bulanan', tahun: 'Tahunan', lisensi: 'Lisensi penuh', pro: 'Pro' };
 const DK_CTA = [['pro', 'Buka paket Pro'], ['wa', 'Chat WhatsApp'], ['guide', 'Buka Panduan'], ['url', 'Link web'], ['none', 'Tidak ada']];
 const DK_TIER = [['free', 'Gratis'], ['trial', 'Pro gratis']];
-const DK_ERR = { key: 'Kunci akses tidak dikenali. Masuk ulang ke Comet.', normal: 'Harga normal minimal Rp1.000.', promo: 'Harga promo harus lebih kecil dari harga normal.', date: 'Tanggal selesai harus setelah tanggal mulai.', title: 'Isi judul banner.', img: 'Link gambar harus diawali https://', cta_url: 'Link web harus diawali https://', tiers: 'Pilih minimal satu jenis pengguna.', type: 'Gambar harus PNG, JPG, atau WebP.', size: 'Gambar terlalu besar.', upload: 'Gambar gagal diunggah, coba lagi.', shopee: 'Alamat Shopee harus diawali https://', web: 'Alamat web harus diawali https://', banner: 'ID unit iklan tidak dikenali. Contoh: ca-app-pub-1234567890123456/1234567890' };
+const DK_ERR = { key: 'Kunci akses tidak dikenali. Masuk ulang ke Comet.', normal: 'Harga normal minimal Rp1.000.', promo: 'Harga promo harus lebih kecil dari harga normal.', date: 'Tanggal selesai harus setelah tanggal mulai.', title: 'Isi judul banner.', img: 'Link gambar harus diawali https://', cta_url: 'Link web harus diawali https://', tiers: 'Pilih minimal satu jenis pengguna.', type: 'Gambar harus PNG, JPG, atau WebP.', size: 'Gambar terlalu besar.', upload: 'Gambar gagal diunggah, coba lagi.', shopee: 'Alamat Shopee harus diawali https://', web: 'Alamat web harus diawali https://', banner: 'ID unit iklan tidak dikenali. Contoh: ca-app-pub-1234567890123456/1234567890', promo_judul: 'Isi judul slide.', promo_url: 'Link slide harus https ke shopee.co.id atau dutaapps.id.', promo_pro: 'Slide tidak boleh menyebut Pro, lisensi, atau langganan (aturan Google Play).' };
 const DK = { env: 'staging', tab: 'harga', P: null, B: null, S: null, T: null, err: '', busy: false, f: null, upl: false };
 const dkRp = n => 'Rp' + Number(n || 0).toLocaleString('id-ID');
 const dkLbl = (L, v) => (L.find(x => x[0] === v) || [v, v])[1];
@@ -4642,7 +4642,8 @@ function dkSetView() {
   const r = T.row || {}, l = r.links || {}, a = r.ads || {};
   return `<form class="pt-c" onsubmit="return false"><h2>${DK.env === 'dutapos' ? 'Tautan web' : 'Carousel di Profil'}</h2>
     ${DK.env === 'dutapos' ? '' : `<label>Alamat toko Shopee (slide 1, tombol "Lihat di Shopee")<input id="dkSh" type="url" maxlength="300" value="${esc(l.shopee || '')}" placeholder="https://shopee.co.id/..."></label>`}
-    <label>Alamat web ${DK.env === 'dutapos' ? '(tombol "Buka web" di Profil Duta POS)' : '(slide 2, tombol "Buka web")'}<input id="dkWb" type="url" maxlength="300" value="${esc(l.web || '')}" placeholder="https://dutaapps.id"></label>
+    <label>Alamat web ${DK.env === 'dutapos' ? '(slide web bawaan dan tombol "Buka web" di Profil Duta POS, harus dutaapps.id)' : '(slide 2, tombol "Buka web")'}<input id="dkWb" type="url" maxlength="300" value="${esc(l.web || '')}" placeholder="https://dutaapps.id"></label>
+    ${DK.env === 'dutapos' ? dkPosCar(l) : ''}
     <h2>Iklan AdMob</h2>
     <label class="pm-sw"><input id="dkAd" type="checkbox" ${a.on ? 'checked' : ''}> Tampilkan banner AdMob untuk pengguna Gratis (tidak pernah di layar Kasir dan saat bayar)</label>
     <label>ID unit iklan banner<input id="dkAu" maxlength="60" value="${esc(a.banner || '')}" placeholder="ca-app-pub-…/…"></label>
@@ -4650,12 +4651,43 @@ function dkSetView() {
     ${r.updated_at ? `<p class="pt-m">Terakhir diubah ${dkTime(r.updated_at)}${r.updated_by ? ' oleh ' + esc(r.updated_by) : ''}.</p>` : ''}
     <div class="pt-r pt-save"><button type="button" class="pt-btn p" data-dk="ssave" ${DK.busy ? 'disabled' : ''}>${DK.busy ? 'Menyimpan…' : 'Simpan'}</button></div></form>`;
 }
+// Duta POS: carousel promo di Profil (maks 3 slide). Kosong = 2 slide bawaan (Shopee dan web). Aturan Google Play: slide tidak boleh menjual Pro/lisensi.
+const DKPC_BAD = /\b(pro|premium|lisensi|langganan|upgrade|berlangganan|kode aktivasi)\b/i;
+const dkPcHost = u => { try { const h = new URL(u).hostname.toLowerCase(); return h === 'shopee.co.id' || h.endsWith('.shopee.co.id') || h === 'dutaapps.id' || h.endsWith('.dutaapps.id'); } catch (e) { return false; } };
+function dkPosCar(l) {
+  const P = Array.isArray(l.promo) ? l.promo : [], f = (i, k, ph, max, lb) => `<label>${lb}<input id="dkPc${k}${i}" maxlength="${max}" value="${esc((P[i] || {})[k] || '')}" placeholder="${ph}"></label>`;
+  return `<h2>Carousel promo di Profil Duta POS</h2>
+    <p class="pt-m">Maksimal 3 slide, digeser di atas menu Akun. Kosongkan semua slide untuk memakai 2 slide bawaan (toko Shopee dan web). Link hanya https ke shopee.co.id atau dutaapps.id. Jangan menawarkan Pro, lisensi, atau langganan Duta POS di sini, karena Google Play hanya mengizinkan pembelian itu lewat Play.</p>
+    <label>Alamat toko Shopee (slide Shopee bawaan, boleh kosong)<input id="dkSh" type="url" maxlength="300" value="${esc(l.shopee || '')}" placeholder="https://shopee.co.id/dutakasir"></label>
+    ${[0, 1, 2].map(i => `<fieldset class="pt-c" style="margin:10px 0;padding:10px 12px;border:1px solid var(--line,#ddd);border-radius:12px"><legend style="font-weight:600;padding:0 6px">Slide ${i + 1}</legend>
+      <label class="pm-sw"><input id="dkPcon${i}" type="checkbox" ${(P[i] || {}).on === false ? '' : 'checked'}> Tampilkan</label>
+      ${f(i, 'judul', 'Kerja lebih cepat, cuan lebih banyak!', 48, 'Judul (wajib)')}${f(i, 'teks', 'Produk lain buatan kami di toko Shopee.', 70, 'Teks pendek')}${f(i, 'kecil', '★ Tools lain biar makin produktif', 40, 'Teks kecil di atas judul')}
+      ${f(i, 'label', 'CUAN LEBIH', 14, 'Label pojok')}${f(i, 'tombol', 'Lihat di Shopee', 22, 'Tulisan tombol')}${f(i, 'url', 'https://shopee.co.id/...', 300, 'Link (https shopee.co.id atau dutaapps.id)')}</fieldset>`).join('')}
+    <label class="pm-sw"><input id="dkCc" type="checkbox" ${l.cc247 === true ? 'checked' : ''}> Tampilkan lencana "AI 24/7" di Customer Care (nyalakan hanya kalau balasan AI Duta POS otomatis)</label>`;
+}
+function dkPosCarRead() {
+  const v = id => (($('#' + id) || {}).value || '').trim(), promo = [];
+  for (const i of [0, 1, 2]) {
+    const o = { on: !!($('#dkPcon' + i) || {}).checked, judul: v('dkPcjudul' + i), teks: v('dkPcteks' + i), kecil: v('dkPckecil' + i), label: v('dkPclabel' + i), tombol: v('dkPctombol' + i), url: v('dkPcurl' + i) };
+    if (!o.judul && !o.url) continue;
+    if (!o.judul) return { err: 'promo_judul' };
+    if (!/^https:\/\/\S+$/.test(o.url) || !dkPcHost(o.url)) return { err: 'promo_url' };
+    if (DKPC_BAD.test([o.label, o.kecil, o.judul, o.teks, o.tombol].join(' '))) return { err: 'promo_pro' };
+    promo.push(o);
+  }
+  return { promo, cc247: !!($('#dkCc') || {}).checked };
+}
 async function dkSetSave(sure, b) {
   if (!b) {
     b = { links: { shopee: ($('#dkSh') || {}).value || '', web: ($('#dkWb') || {}).value || '' }, ads: { on: !!($('#dkAd') || {}).checked, banner: (($('#dkAu') || {}).value || '').trim() } };
     b.links.shopee = b.links.shopee.trim(); b.links.web = b.links.web.trim();
   }
-  if (DK.env === 'dutapos') { delete b.links.shopee; b.play = (DK.T && DK.T.row && DK.T.row.play) || {}; }
+  if (DK.env === 'dutapos') {
+    b.play = (DK.T && DK.T.row && DK.T.row.play) || {};
+    if (!b.links.promo) { const c = dkPosCarRead(); if (c.err) return toast(DK_ERR[c.err]); b.links.promo = c.promo; b.links.cc247 = c.cc247; }
+    if (b.links.shopee && (!/^https:\/\/\S+$/.test(b.links.shopee) || !/(^|\.)shopee\.co\.id$/i.test((() => { try { return new URL(b.links.shopee).hostname; } catch (e) { return ''; } })()))) return toast(DK_ERR.shopee);
+    if (!b.links.shopee) delete b.links.shopee;
+  }
   else if (!/^https:\/\/\S+$/.test(b.links.shopee)) return toast(DK_ERR.shopee);
   if (!/^https:\/\/\S+$/.test(b.links.web)) return toast(DK_ERR.web);
   if (b.ads.banner && !/^ca-app-pub-\d{10,20}\/\d{6,12}$/.test(b.ads.banner)) return toast(DK_ERR.banner);
