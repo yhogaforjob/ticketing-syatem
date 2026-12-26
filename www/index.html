@@ -4124,6 +4124,12 @@ document.addEventListener('keydown', e => {
    Kelola banner pop-up di aplikasi Duta Kasir: daftar, buat/ubah + unggah gambar, jadwal, target, CTA (termasuk deep link
    dutakasir://<rute>), aktif/nonaktif, statistik, dan cek promo yang diterima satu HP. Akses memakai kunci agent Comet. */
 const PM_API = SB_URL + '/functions/v1/dutakasir-promo-admin';
+/* Duta POS pindah ke project Supabase "Duta labs SG" (26 Des): promo dan setelan Duta POS lewat Edge Function di sana.
+   Kunci yang sama dengan login Comet dicek di sana sebagai hash. DL_ANON = kunci anon publik project itu (bukan rahasia). */
+const DL_URL = 'https://erszsrhcfyizqgshznrw.supabase.co';
+const DL_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVyc3pzcmhjZnlpenFnc2h6bnJ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyOTMyMTUsImV4cCI6MjExMzg2OTIxNX0.VauLQhHPECLP743MzmiL5S7s-IY8I_N6HqNhMnwWuS0';
+const PM_API_POS = DL_URL + '/functions/v1/dutapos-promo';
+const pmPosOnly = envs => Array.isArray(envs) && envs.length === 1 && envs[0] === 'dutapos';
 const PM_ROUTES = [
   ['home', 'Beranda', 'Layar utama'], ['kasir', 'Kasir', 'Mulai transaksi'], ['produk', 'Produk', 'Daftar dan stok produk'],
   ['laporan', 'Laporan', 'Staff dialihkan ke Riwayat'], ['riwayat', 'Riwayat', 'Riwayat transaksi'], ['kasbon', 'Kasbon', 'Utang pelanggan'],
@@ -4137,15 +4143,24 @@ const PM_FREQ = [['once', 'Sekali per HP'], ['session', 'Tiap buka app'], ['dail
 const PM_TIER = [['trial', 'Masa coba'], ['pro', 'Pro'], ['none', 'Belum aktif']];
 const PM_ENV = [['production', 'Produksi'], ['staging', 'Staging'], ['dutapos', 'Duta POS']];
 const PM_PLAN = [['off', 'Offline'], ['on', 'Online']];
-const PM_ERR = { cta_pos: 'Duta POS tidak punya aktivasi kode atau Shopee. Pilih Deep link (misalnya paket), Link web, atau Hanya tutup.', name: 'Isi nama promo.', img: 'Pasang gambar banner dulu.', cta_url: 'Link web harus diawali https://', deep: 'Pilih rute deep link (huruf kecil dan tanda minus saja).', envs: 'Pilih minimal satu lingkungan.', tiers: 'Pilih minimal satu status pengguna.', plans: 'Pilih minimal satu paket.', date: 'Tanggal selesai harus setelah tanggal mulai.', build: 'Rentang versi APK tidak valid.', max_shows: 'Batas tampil 1 sampai 1000.', priority: 'Prioritas -1000 sampai 1000.', type: 'Format gambar harus WebP, PNG, atau JPG.', size: 'Gambar maksimal 1 MB.', key: 'Kunci agent tidak berlaku. Masuk ulang.', notfound: 'Promo sudah tidak ada. Muat ulang.' };
+const PM_ERR = { pos_only: 'Promo Duta POS sekarang disimpan terpisah dari Duta Kasir. Pilih Duta POS saja, atau buat promo lain untuk Duta Kasir.', pos_move: 'Promo ini tidak bisa dipindah antara Duta POS dan Duta Kasir. Salin promo, lalu ubah targetnya.', cta_pos: 'Duta POS tidak punya aktivasi kode atau Shopee. Pilih Deep link (misalnya paket), Link web, atau Hanya tutup.', name: 'Isi nama promo.', img: 'Pasang gambar banner dulu.', cta_url: 'Link web harus diawali https://', deep: 'Pilih rute deep link (huruf kecil dan tanda minus saja).', envs: 'Pilih minimal satu lingkungan.', tiers: 'Pilih minimal satu status pengguna.', plans: 'Pilih minimal satu paket.', date: 'Tanggal selesai harus setelah tanggal mulai.', build: 'Rentang versi APK tidak valid.', max_shows: 'Batas tampil 1 sampai 1000.', priority: 'Prioritas -1000 sampai 1000.', type: 'Format gambar harus WebP, PNG, atau JPG.', size: 'Gambar maksimal 1 MB.', key: 'Kunci agent tidak berlaku. Masuk ulang.', notfound: 'Promo sudah tidak ada. Muat ulang.' };
 const PM = { items: [], loaded: false, err: '', busy: false, f: null, tab: 'all', stat: null, prev: null, upl: false };
 
 const pmLive = () => MODE === 'live' && CFG && CFG.key;
-async function pmApi(action, body) {
+async function pmApi(action, body, pos) {
   if (!pmLive()) return pmDemo(action, body || {});
-  const r = await fetch(PM_API, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SB_ANON, Authorization: 'Bearer ' + SB_ANON }, body: JSON.stringify(Object.assign({ key: CFG.key, action }, body || {})) });
-  let j = null; try { j = await r.json(); } catch (e) {}
-  return j || { ok: false, code: 'http' };
+  if (action === 'list' && pos === undefined) { // gabungan Duta Kasir (nusavera-pos) dan Duta POS (Duta labs SG)
+    const [a, b] = await Promise.all([pmApi('list', body, false), pmApi('list', body, true)]);
+    if (!a.ok) return a;
+    const pi = b.ok ? (b.items || []).map(x => Object.assign(x, { _pos: 1 })) : [];
+    return { ok: true, items: (a.items || []).concat(pi).sort((x, y) => (y.priority || 0) - (x.priority || 0) || String(y.created_at).localeCompare(String(x.created_at))), posErr: !b.ok };
+  }
+  const u = pos ? PM_API_POS : PM_API, k = pos ? DL_ANON : SB_ANON;
+  try {
+    const r = await fetch(u, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: k, Authorization: 'Bearer ' + k }, body: JSON.stringify(Object.assign({ key: CFG.key, action }, body || {})) });
+    let j = null; try { j = await r.json(); } catch (e) {}
+    return j || { ok: false, code: 'http' };
+  } catch (e) { return { ok: false, code: 'http' }; }
 }
 // Mode demo: data contoh di memori, tidak menyentuh server.
 let PM_DEMO = null;
@@ -4187,7 +4202,7 @@ const pmDate = s => s ? new Date(s).toLocaleString('id-ID', { day: 'numeric', mo
 const pmLocal = s => { if (!s) return ''; const d = new Date(s); return isNaN(d) ? '' : new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 16); };
 const pmLbl = (list, v) => (list.find(x => x[0] === v) || [v, v])[1];
 function pmCtaTxt(p) {
-  if (p.cta === 'deep') { const r = String(p.cta_url || '').replace('dutakasir://', ''); const k = PM_ROUTES.find(x => x[0] === r); return 'Deep link: ' + (k ? k[1] : r) + ' (' + (p.cta_url || '') + ')'; }
+  if (p.cta === 'deep') { const r = String(p.cta_url || '').replace(/^(dutakasir|dutapos):\/\//, ''); const k = PM_ROUTES.find(x => x[0] === r); return 'Deep link: ' + (k ? k[1] : r) + ' (' + (p.cta_url || '') + ')'; }
   if (p.cta === 'url') return 'Link web: ' + (p.cta_url || '');
   return pmLbl(PM_CTA, p.cta);
 }
@@ -4198,7 +4213,7 @@ function pmEdit(p, copy) {
   ['min_build', 'max_build', 'max_shows'].forEach(k => { if (f[k] === null) f[k] = ''; });
   f.cta_url = f.cta_url || ''; f.label = f.label || '';
   if (copy) { f.id = ''; f.name = f.name + ' (salinan)'; f.active = false; }
-  f.route = f.cta === 'deep' ? String(f.cta_url).replace('dutakasir://', '') : 'kasir';
+  f.route = f.cta === 'deep' ? String(f.cta_url).replace(/^(dutakasir|dutapos):\/\//, '') : 'kasir';
   f.custom = f.cta === 'deep' && !PM_KNOWN.has(f.route);
   PM.f = f; PM.stat = null; PM.prev = null; pmDraw(); const el = $('#promo'); if (el) el.scrollTop = 0;
 }
@@ -4206,7 +4221,7 @@ function pmEdit(p, copy) {
 function pmRead() {
   const f = PM.f, el = $('#promo'); if (!f || !el) return;
   el.querySelectorAll('[data-pmf]').forEach(i => { if (i.dataset.pmf === 'img_url' && !i.value && f.img_url && !/^https:/.test(f.img_url)) return; f[i.dataset.pmf] = i.type === 'checkbox' ? i.checked : i.value; });
-  if (f.cta === 'deep') { f.route = String(f.route || '').trim().toLowerCase(); f.cta_url = f.route ? 'dutakasir://' + f.route : ''; }
+  if (f.cta === 'deep') { f.route = String(f.route || '').trim().toLowerCase(); f.cta_url = f.route ? (pmPosOnly(f.envs) ? 'dutapos://' : 'dutakasir://') + f.route : ''; }
 }
 function pmPayload() {
   const f = PM.f, num = v => v === '' || v === null || v === undefined ? null : Number(v);
@@ -4224,6 +4239,8 @@ function pmCheck(p) {
   if (p.cta === 'url' && !/^https:\/\/\S+$/.test(p.cta_url || '')) return 'cta_url';
   if (p.cta === 'deep' && !/^(dutakasir|dutapos):\/\/[a-z-]{1,30}$/.test(p.cta_url || '')) return 'deep';
   if ((p.cta === 'activate' || p.cta === 'shopee') && p.envs.includes('dutapos')) return 'cta_pos';
+  if (p.envs.includes('dutapos') && p.envs.length > 1) return 'pos_only';
+  if (p.id) { const o = PM.items.find(x => x.id === p.id); if (o && !!o._pos !== pmPosOnly(p.envs)) return 'pos_move'; }
   if (!p.envs.length) return 'envs'; if (!p.tiers.length) return 'tiers'; if (!p.plans.length) return 'plans';
   if (p.start_at && p.end_at && p.end_at <= p.start_at) return 'date';
   if (p.min_build !== null && p.max_build !== null && p.max_build < p.min_build) return 'build';
@@ -4234,7 +4251,7 @@ async function pmSave(sure) {
   if (bad) { toast(PM_ERR[bad]); return; }
   if (!sure && p.active && (p.envs.includes('production') || p.envs.includes('dutapos'))) return pmConfirm('Tayangkan ke pelanggan?', 'Promo ini aktif untuk ' + (p.envs.includes('dutapos') ? (p.envs.includes('production') ? 'Produksi dan Duta POS' : 'Duta POS') : 'lingkungan Produksi') + ', jadi akan tampil di HP pelanggan sesuai target dan jadwal (paling lambat 6 jam karena cache di HP).', 'Ya, simpan dan tayangkan', 'save');
   if (PM.busy) return; PM.busy = true; pmDraw();
-  const j = await pmApi('save', { promo: p }).catch(() => null);
+  const j = await pmApi('save', { promo: p }, pmPosOnly(p.envs)).catch(() => null);
   PM.busy = false;
   if (!j || !j.ok) { toast(PM_ERR[j && j.code] || 'Gagal disimpan, coba lagi'); pmDraw(); return; }
   toast(p.id ? 'Promo diperbarui' : 'Promo dibuat'); PM.f = null; await pmLoad();
@@ -4247,28 +4264,30 @@ async function pmToggle(id, sure) {
   const p = PM.items.find(x => x.id === id); if (!p || PM.busy) return;
   if (!p.active && !sure && (p.envs.includes('production') || p.envs.includes('dutapos'))) return pmConfirm('Aktifkan promo ini?', '"' + p.name + '" akan tampil di HP pelanggan produksi sesuai target dan jadwal.', 'Ya, aktifkan', 'on', id);
   PM.busy = true; pmDraw();
-  const j = await pmApi('toggle', { id, active: !p.active }).catch(() => null);
+  const j = await pmApi('toggle', { id, active: !p.active }, !!p._pos).catch(() => null);
   PM.busy = false;
   if (!j || !j.ok) { toast(PM_ERR[j && j.code] || 'Gagal diubah, coba lagi'); pmDraw(); return; }
   p.active = !p.active; toast(p.active ? 'Promo diaktifkan' : 'Promo dimatikan. HP berhenti menampilkan paling lambat 6 jam.'); pmDraw();
 }
 async function pmDelete(id) {
   PM.busy = true; pmDraw();
-  const j = await pmApi('delete', { id }).catch(() => null);
+  const it = PM.items.find(x => x.id === id);
+  const j = await pmApi('delete', { id }, !!(it && it._pos)).catch(() => null);
   PM.busy = false;
   if (!j || !j.ok) { toast(PM_ERR[j && j.code] || 'Gagal dihapus, coba lagi'); pmDraw(); return; }
   PM.items = PM.items.filter(x => x.id !== id); if (PM.stat && PM.stat.id === id) PM.stat = null; toast('Promo dihapus'); pmDraw();
 }
 async function pmStats(id) {
   PM.stat = { id, loading: true }; PM.f = null; PM.prev = null; pmDraw();
-  const j = await pmApi('events', { id }).catch(() => null);
+  const it = PM.items.find(x => x.id === id);
+  const j = await pmApi('events', { id }, !!(it && it._pos)).catch(() => null);
   PM.stat = j && j.ok ? Object.assign({ id }, j) : { id, err: 'Statistik gagal dimuat.' }; pmDraw();
 }
 async function pmPreview(run) {
   if (!run) { PM.prev = { env: 'production', tier: 'trial', plan: 'off', build: '', items: null }; PM.f = null; PM.stat = null; return pmDraw(); }
   const el = $('#promo'); const q = PM.prev; ['env', 'tier', 'plan', 'build'].forEach(k => { const i = el.querySelector('[data-pmq="' + k + '"]'); if (i) q[k] = i.value; });
   q.items = 'loading'; pmDraw();
-  const j = await pmApi('preview', { env: q.env, tier: q.tier, plan: q.plan, build: q.build === '' ? 0 : Number(q.build) }).catch(() => null);
+  const j = await pmApi('preview', { env: q.env, tier: q.tier, plan: q.plan, build: q.build === '' ? 0 : Number(q.build) }, q.env === 'dutapos').catch(() => null);
   q.items = j && j.ok ? j.items : 'err'; pmDraw();
 }
 // Gambar: perkecil ke maks 560x840 lalu WebP (< 300 KB bila bisa), kemudian unggah ke bucket dutakasir-promo.
@@ -4285,7 +4304,7 @@ async function pmImage(file) {
     if (!blob || blob.type !== 'image/webp') blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.85));
     if (!blob || blob.size > 1048576) throw new Error('size');
     const data = await new Promise((ok, no) => { const fr = new FileReader(); fr.onload = () => ok(String(fr.result)); fr.onerror = no; fr.readAsDataURL(blob); });
-    const j = await pmApi('upload', pmLive() ? { type: blob.type, data: data.split(',')[1] } : { type: blob.type, data: data.split(',')[1], preview: data });
+    const j = await pmApi('upload', pmLive() ? { type: blob.type, data: data.split(',')[1] } : { type: blob.type, data: data.split(',')[1], preview: data }, pmPosOnly(PM.f.envs));
     if (!j || !j.ok) throw new Error(j && j.code);
     PM.f.img_url = j.url; PM.f.imgInfo = c.width + '×' + c.height + ' · ' + Math.round(blob.size / 1024) + ' KB' + (Math.abs(c.width / c.height - 2 / 3) > 0.04 ? ' · rasio bukan 2:3, sebagian bisa terpotong' : '');
     toast('Gambar terunggah');
@@ -4418,7 +4437,8 @@ const dkPct = (a, b) => b ? (Math.round(a / b * 1000) / 10).toLocaleString('id-I
 async function dkApi(action, body) {
   if (!pmLive()) return dkDemo(action, body || {});
   try {
-    const r = await fetch(DK_API, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SB_ANON, Authorization: 'Bearer ' + SB_ANON }, body: JSON.stringify(Object.assign({ key: CFG.key, env: DK.env, action }, body || {})) });
+    const pos = DK.env === 'dutapos', k = pos ? DL_ANON : SB_ANON; // Duta POS: Edge Function dutapos-admin di Duta labs SG
+    const r = await fetch(pos ? DL_URL + '/functions/v1/dutapos-admin' : DK_API, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: k, Authorization: 'Bearer ' + k }, body: JSON.stringify(Object.assign({ key: CFG.key, env: DK.env, action }, body || {})) });
     return (await r.json()) || { ok: false, code: 'http' };
   } catch (e) { return { ok: false, code: 'http' }; }
 }
