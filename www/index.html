@@ -731,7 +731,7 @@ body.rszing,body.rszing *{cursor:col-resize!important;user-select:none!important
 .gwrap .gsi{width:100%;display:flex;justify-content:center}
 .gwrap .gsi:empty{display:none}
 .gwrap .gsi:not(:empty)+.gbtn{display:none}
-/* Comet: kartu chat baru lebih lembut dan penanda Nebula AI */
+/* Comet: kartu chat baru lebih lembut dan penanda Mesh AI */
 .card.wait,.list .card.wait,.app.desk .card.wait,.app.wide .card.wait,.app.desk .list.compact .card.wait{background:#F6FBE8;color:#1F2A1A;border:0;box-shadow:inset 0 0 0 1px #DCEBB4}
 .app.desk .card.wait:hover{background:#EEF7D6}
 .card.wait .name,.card.wait .timer{color:#1F2A1A}
@@ -2228,11 +2228,11 @@ async function refreshList(force) {
   } catch (e) { /* koneksi ditangani setConn */ } finally { listBusy = false; }
 }
 
-/* Penanda Nebula AI: balasan AI diakhiri paragraf terpisah berisi tiga titik (...) */
+/* Penanda Mesh AI: balasan AI diakhiri paragraf terpisah berisi tiga titik (...) */
 const AI_END = /(?:\r?\n[ \t]*)+\.{3}\s*$/;
 const aiMark = s => AI_END.test(String(s || ''));
 const aiClean = s => String(s || '').replace(AI_END, '').replace(/\s+$/, '');
-const AI_LOGO = '<img src="nebula.png" alt="">';
+const AI_LOGO = '<img src="mesh.png" alt="">';
 /* Daftar bernomor yang tergabung satu baris dipecah per langkah (hanya untuk balasan AI) */
 function aiFmt(t) {
   if (/\n\s*2\.\s/.test(t) || !/(?:^|\s)1\.\s/.test(t) || !/\s2\.\s/.test(t)) return t;
@@ -2246,16 +2246,16 @@ function aiFmt(t) {
   }
   return out;
 }
-function msgHtml(m) { return `<div class="msg ${m.f}${m.ai ? ' ai' : ''}">${m.ai ? `<div class="aib">${AI_LOGO}Dibalas Nebula AI · otomatis</div>` : ''}${esc(m.t)}<time>${hhmm(m.at)}${m.pending ? ' · mengirim…' : ''}${m.fail ? ' · GAGAL terkirim' : ''}</time></div>`; }
+function msgHtml(m) { return `<div class="msg ${m.f}${m.ai ? ' ai' : ''}">${m.ai ? `<div class="aib">${AI_LOGO}Dibalas Mesh AI · otomatis</div>` : ''}${esc(m.t)}<time>${hhmm(m.at)}${m.pending ? ' · mengirim…' : ''}${m.fail ? ' · GAGAL terkirim' : ''}</time></div>`; }
 const isAiLast = t => { const m = t.msgs[t.msgs.length - 1]; return m ? !!m.ai : !!t.lastAi; };
-/* Tiket yang masih ditangani Nebula AI (assigned_to = Duta Agent di n8n): manusia hanya melihat sampai menekan Ambil alih */
+/* Tiket yang masih ditangani Mesh AI (assigned_to = Duta Agent di n8n): manusia hanya melihat sampai menekan Ambil alih */
 const aiOwned = t => (['nv', 'web', 'ig_dm', 'fb_dm'].includes(t.app) || /_comment$/.test(t.app) || /^s[0-9a-f]{6}$/.test(t.app)) && t.status !== 'resolved' && t.assigned === 'Duta Agent';
 const isAiT = t => aiOwned(t) || isAiLast(t);
-/* Tiket nv/web yang dipegang manusia boleh dikembalikan ke Nebula AI */
+/* Tiket nv/web yang dipegang manusia boleh dikembalikan ke Mesh AI */
 const canHand = t => MODE === 'live' && ['nv', 'web', 'ig_dm', 'fb_dm'].includes(t.app) && t.status === 'progress' && !aiOwned(t);
 function aiStripHtml(t) {
-  if (aiOwned(t)) return `<div class="aistrip" role="status">${AI_LOGO}<span>Ditangani Nebula AI. Kamu hanya melihat.</span><button class="aitake" type="button" data-act="takeover">Ambil alih</button></div>`;
-  if (canHand(t)) { const who = t.assigned && t.assigned !== 'BUTUH HUMAN' ? esc(t.assigned) : 'tim'; return `<div class="aistrip hand" role="status"><span>Ditangani ${who}.</span><button class="aitake alt" type="button" data-act="handback">${AI_LOGO}Kembalikan ke Nebula AI</button></div>`; }
+  if (aiOwned(t)) return `<div class="aistrip" role="status">${AI_LOGO}<span>Ditangani Mesh AI. Kamu hanya melihat.</span><button class="aitake" type="button" data-act="takeover">Ambil alih</button></div>`;
+  if (canHand(t)) { const who = t.assigned && t.assigned !== 'BUTUH HUMAN' ? esc(t.assigned) : 'tim'; return `<div class="aistrip hand" role="status"><span>Ditangani ${who}.</span><button class="aitake alt" type="button" data-act="handback">${AI_LOGO}Kembalikan ke Mesh AI</button></div>`; }
   return '';
 }
 function syncLock(t) {
@@ -2271,7 +2271,7 @@ async function handbackLive(t) {
     const j = await api('handback', { ticket: t.id });
     if (!j.ok) throw new Error(j.code);
     applyRow(t, j.ticket); syncLock(t); renderListKeep();
-    toast('Chat dikembalikan ke Nebula AI. Balasan otomatis lanjut di pesan customer berikutnya');
+    toast('Chat dikembalikan ke Mesh AI. Balasan otomatis lanjut di pesan customer berikutnya');
   } catch (e) {
     toast(e && e.message === 'action' ? 'Server belum mendukung Kembalikan ke AI, perbarui flow n8n dulu' : e && e.message === 'resolved' ? 'Tiket ini sudah selesai' : 'Gagal mengembalikan ke AI, periksa koneksi');
     syncLock(t);
@@ -2284,18 +2284,18 @@ async function takeoverLive(t) {
     const j = await api('takeover', { ticket: t.id });
     if (!j.ok) throw new Error(j.code);
     applyRow(t, j.ticket); syncLock(t); renderListKeep();
-    toast('Kamu mengambil alih chat ini. Nebula AI berhenti membalas');
+    toast('Kamu mengambil alih chat ini. Mesh AI berhenti membalas');
     const rp = $('#reply'); if (rp) rp.focus();
   } catch (e) {
     toast(e && e.message === 'action' ? 'Server belum mendukung Ambil alih, perbarui flow n8n dulu' : 'Gagal mengambil alih, periksa koneksi');
     syncLock(t);
   } finally { busy.delete(t.id); }
 }
-/* Siapa saja yang pernah menangani tiket: Nebula AI dan agen manusia, tampil sebagai lingkaran kecil.
+/* Siapa saja yang pernah menangani tiket: Mesh AI dan agen manusia, tampil sebagai lingkaran kecil.
    Disimpan di perangkat ini (localStorage), diperbarui dari penanggung jawab tiket, pesan yang terbaca, dan balasan sendiri. */
-const AI_NAME = 'Nebula AI', PPL_KEY = 'comet_ppl';
+const AI_NAME = 'Mesh AI', PPL_KEY = 'comet_ppl';
 let PPL = (() => { try { return JSON.parse(localStorage.getItem(PPL_KEY)) || {}; } catch (e) { return {}; } })(), pplT = 0;
-function pplNorm(n) { n = String(n || '').trim(); if (!n || n === 'BUTUH HUMAN') return ''; return /^duta agent$|^nebula/i.test(n) ? AI_NAME : n; }
+function pplNorm(n) { n = String(n || '').trim(); if (!n || n === 'BUTUH HUMAN') return ''; return /^duta agent$|^nebula|^mesh/i.test(n) ? AI_NAME : n; }
 function pplAdd(id, name) {
   name = pplNorm(name); if (!name) return;
   const a = PPL[id] || (PPL[id] = []);
@@ -2323,19 +2323,19 @@ function ppHtml(t) {
     return `<span class="pa" title="${esc(n)}" style="background:${c[0]};color:${c[1]}">${esc(n.charAt(0).toUpperCase())}</span>`;
   }).join('')}${more > 0 ? `<span class="pa mo" title="${esc(a.slice(4).join(', '))}">+${more}</span>` : ''}</span>`;
 }
-// Kunci kotak balas mengikuti siapa yang memegang tiket (Nebula AI atau tim).
+// Kunci kotak balas mengikuti siapa yang memegang tiket (Mesh AI atau tim).
 function updLock() {
   const ct = current && find(current); if (ct && $('#reply')) syncLock(ct);
 }
 setInterval(updLock, 15000);
-// Draf Nebula AI (komentar sosmed dan chat Shopee): diisikan ke kotak balas, manusia yang mengirim.
+// Draf Mesh AI (komentar sosmed dan chat Shopee): diisikan ke kotak balas, manusia yang mengirim.
 function flatDraft(s) { return String(s || '').replace(/\s*\n\s*/g, ' ').trim(); }
 function fillDraft(t) {
   const i = $('#reply'); if (!i || i.disabled) return;
   // draf lama yang belum diubah dibuang kalau ada pesan baru atau draf pengganti
   if (t.draftUsed && i.value === flatDraft(t.draftUsed) && t.draft !== t.draftUsed) { i.value = ''; t.draftUsed = ''; }
   if (!t.draft || i.value || t.draftUsed === t.draft) return;
-  i.value = flatDraft(t.draft); t.draftUsed = t.draft; toast('Draf Nebula AI siap dicek, belum terkirim');
+  i.value = flatDraft(t.draft); t.draftUsed = t.draft; toast('Draf Mesh AI siap dicek, belum terkirim');
 }
 function drawThread(force) {
   const t = find(current), th = $('#thread'); if (!t || !th) return;
@@ -2577,7 +2577,7 @@ function card(t) {
   const w = waiting(t), pd = w ? pend(t) : null, un = w && unread(t);
   const ribbon = w ? `<div class="ribbon" data-w="${t.id}"><span class="l"><svg class="i" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Menunggu balasan Anda</span><span class="v" data-t="${t.id}:wait">${fmt(Date.now() - pd.since)}</span></div>` : '';
   return `<button class="card${w ? ' wait' : ''}${isWide() && view !== 'dash' && t.id === current ? ' sel' : ''}" data-open="${t.id}" aria-label="Tiket ${t.id} dari ${esc(t.cust)}, sumber ${esc(appOf(t.app).name)}, ${STATUS[t.status]}${w ? ', customer membalas' + (un ? ', ' + pd.n + ' pesan baru' : '') : ''}">${ringHtml(t)}
-    <div class="r1"><span style="display:flex;align-items:center">${srcPill(t.app)}${brTag(t)}</span><span style="display:flex;align-items:center">${isAiT(t) ? `<span class="aichip">${AI_LOGO}Nebula AI</span>` : ''}${un ? `<span class="cnt">${pd.n > 99 ? '99+' : pd.n}</span>` : ''}${badge(t.status)}</span></div>
+    <div class="r1"><span style="display:flex;align-items:center">${srcPill(t.app)}${brTag(t)}</span><span style="display:flex;align-items:center">${isAiT(t) ? `<span class="aichip">${AI_LOGO}Mesh AI</span>` : ''}${un ? `<span class="cnt">${pd.n > 99 ? '99+' : pd.n}</span>` : ''}${badge(t.status)}</span></div>
     <div class="name">${esc(t.cust)}</div><div class="meta">${t.id} · masuk ${when(t.createdAt)}</div>
     <p class="snip">${esc(last ? last.t : (t.snip || ''))}</p>${socMeta(t)}
     <div class="r3"><span class="r3l">${flags(t)}${ppHtml(t)}</span><span class="timer" data-t="${t.id}:${kind}" data-sla="${t.status === 'open' ? t.id : ''}"><small>${lbl}</small><span class="v">${fmt(d[kind])}</span></span></div>${ribbon}
@@ -2678,7 +2678,7 @@ function srcChips() {
   const list = SRC_OPEN ? `<div class="srcrow" role="group" aria-label="Pilih sumber"><button class="fc" data-src="all" aria-pressed="${src === 'all'}">Semua <span class="cn">${n('all')}</span></button>${keys.map(k => `<button class="fc" data-src="${k}" aria-pressed="${src === k}">${esc(appOf(k).name)} <span class="cn">${n(k)}</span></button>`).join('')}</div>` : '';
   return chSeg() + menu
     + (tab !== 'resolved' ? `<button class="fc fl" data-late="1" aria-pressed="${LATE}">Lewat SLA <span class="cn">${late}</span></button>` : '')
-    + `<button class="fc fa" data-ai="1" aria-pressed="${AIF}">${AI_LOGO}Nebula AI <span class="cn">${ai}</span></button>` + pic + age + list;
+    + `<button class="fc fa" data-ai="1" aria-pressed="${AIF}">${AI_LOGO}Mesh AI <span class="cn">${ai}</span></button>` + pic + age + list;
 }
 function connPill() {
   if (MODE !== 'live' || !SB_OK || !BRIDGES.length) return '';
@@ -2764,7 +2764,7 @@ const DB_EXTRA = ['#0f9d9a', '#b0743a', '#6b7fd7', '#8a9a2b'], DB_AG = ['#9acd32
 const dbChan = t => isShp(t) ? 'shopee' : t.app || '?';
 const dbName = k => { const so = socOf(k); return so ? so.n + (so.dm ? ' DM' : ' komentar') : k === 'shopee' ? 'Shopee' : appOf(k).name; };
 // satu tiket dihitung ke satu penanggung jawab: yang terakhir memegang
-const dbAgent = t => { const a = t.assigned === 'BUTUH HUMAN' ? '' : (t.assigned || t.agent || ''); return a === 'Duta Agent' ? 'Nebula' : a.trim().split(/\s+/)[0] || 'Tanpa agen'; };
+const dbAgent = t => { const a = t.assigned === 'BUTUH HUMAN' ? '' : (t.assigned || t.agent || ''); return /^duta agent$|^nebula|^mesh/i.test(a.trim()) ? 'Mesh' : a.trim().split(/\s+/)[0] || 'Tanpa agen'; };
 const dbDur = ms => { if (ms == null) return '—'; const m = Math.round(ms / 6e4); return m < 1 ? '<1 mnt' : m < 60 ? m + ' mnt' : m < 1440 ? Math.floor(m / 60) + ' j ' + (m % 60) + ' m' : Math.floor(m / 1440) + ' hari ' + Math.floor(m % 1440 / 60) + ' j'; };
 const dbAvg = L => { const d = L.filter(t => t.status === 'resolved' && t.resolvedAt && t.resolvedAt >= t.createdAt).map(t => t.resolvedAt - t.createdAt); return d.length ? d.reduce((x, y) => x + y, 0) / d.length : null; };
 function dbRange() {
@@ -2799,8 +2799,8 @@ function renderDash() {
   const done = L.filter(t => t.status === 'resolved'), idle = L.filter(t => t.status !== 'resolved' && dbAgent(t) === 'Tanpa agen');
   const group = f => { const m = new Map(); L.forEach(t => m.set(f(t), (m.get(f(t)) || 0) + 1)); return [...m].sort((a, b) => b[1] - a[1]).map(x => x[0]); };
   const chans = group(dbChan), col = {}; let e = 0; chans.forEach(c => { col[c] = DB_COL[c] || DB_EXTRA[e++ % DB_EXTRA.length]; });
-  let agents = group(dbAgent); agents = [...agents.filter(a => a === 'Nebula'), ...agents.filter(a => a !== 'Nebula' && a !== 'Tanpa agen'), ...agents.filter(a => a === 'Tanpa agen')];
-  const agCol = {}; let h = 0; agents.forEach(a => { agCol[a] = a === 'Nebula' ? '#7c5cff' : a === 'Tanpa agen' ? '#b5b5b0' : DB_AG[h++ % DB_AG.length]; });
+  let agents = group(dbAgent); agents = [...agents.filter(a => a === 'Mesh'), ...agents.filter(a => a !== 'Mesh' && a !== 'Tanpa agen'), ...agents.filter(a => a === 'Tanpa agen')];
+  const agCol = {}; let h = 0; agents.forEach(a => { agCol[a] = a === 'Mesh' ? '#7c5cff' : a === 'Tanpa agen' ? '#b5b5b0' : DB_AG[h++ % DB_AG.length]; });
   DB_F = { L, chans, agents, idle };
   const nd = Math.round(len / 864e5), step = Math.ceil(nd / 31), days = [];
   for (let x = from; x < to; x += step * 864e5) days.push({ l: step > 1 || nd > 7 ? new Date(x).getDate() : new Date(x).toLocaleDateString('id-ID', { weekday: 'short' }), n: L.filter(t => t.createdAt >= x && t.createdAt < x + step * 864e5).length });
@@ -2856,7 +2856,7 @@ function selRedraw() { if (isWide()) renderListKeep(); else if (view === 'list')
 function selAsk() {
   const L = [...SEL].map(find).filter(Boolean), no = L.filter(t => !selReplied(t)), yes = L.length - no.length, ai = L.filter(aiOwned).length;
   $('#sheet').innerHTML = `<h3 id="sh-t">Selesaikan ${L.length} tiket?</h3>
-    ${no.length ? `<p>${no.length} tiket belum dibalas: ${esc(no.slice(0, 5).map(t => t.cust).join(', '))}${no.length > 5 ? ', …' : ''}.</p>` : ''}${ai ? `<p>${ai} di antaranya masih ditangani Nebula AI.</p>` : ''}
+    ${no.length ? `<p>${no.length} tiket belum dibalas: ${esc(no.slice(0, 5).map(t => t.cust).join(', '))}${no.length > 5 ? ', …' : ''}.</p>` : ''}${ai ? `<p>${ai} di antaranya masih ditangani Mesh AI.</p>` : ''}
     ${no.length && yes ? `<button class="btn pri" data-sel="doreplied">Selesaikan ${yes} yang sudah dibalas</button><button class="btn sec" data-sel="do">Selesaikan semua ${L.length}</button>` : `<button class="btn pri" data-sel="do">Ya, selesaikan ${L.length}</button>`}<button class="btn sec" data-act="upd-close">Batal</button>`;
   $('#ovl').classList.add('show');
 }
@@ -3162,7 +3162,7 @@ function prDetail(i) {
   ${i.reason ? `<div class="pr-why">AI: ${esc(i.reason)}</div>` : ''}
   ${prLinkOk(i) ? `<a class="pr-ext" href="${esc(i.permalink)}" target="_blank" rel="noopener noreferrer">Buka di Threads ↗</a>` : ''}
   ${i.warning && fresh ? `<div class="pr-warn">Perlu cek: ${esc(i.warning)}</div>` : ''}
-  <div class="pr-m" style="margin:14px 0 6px">${fresh ? 'Draf Nebula AI · bisa diedit' : i.status === 'sent' ? 'Terkirim' : 'Diabaikan' + (i.reason ? ': ' + esc(i.reason) : '')}</div>
+  <div class="pr-m" style="margin:14px 0 6px">${fresh ? 'Draf Mesh AI · bisa diedit' : i.status === 'sent' ? 'Terkirim' : 'Diabaikan' + (i.reason ? ': ' + esc(i.reason) : '')}</div>
   <textarea id="pr-text" rows="7" data-id="${esc(i.id)}" ${fresh ? '' : 'readonly'}>${esc(t)}</textarea>
   ${fresh ? `<div class="pr-m" style="text-align:right"><span id="pr-count">${prBytes(t)}</span> / 500</div>
   <div class="pr-row" style="margin:8px 0 14px">${[['ulang', 'Buat ulang'], ['singkat', 'Lebih singkat'], ['santai', 'Lebih santai'], ['tanpalink', 'Tanpa link']].map(([v, l]) => `<button class="pr-chip" data-pr="re" data-v="${v}">${l}</button>`).join('')}<button class="pr-chip" data-pr="compact">Compact</button></div>
@@ -3565,7 +3565,7 @@ function ptDoors() {
   [['ig', 'Instagram'], ['fb', 'Facebook'], ['threads', 'Threads'], ['yt', 'YouTube'], ['tiktok', 'TikTok']].forEach(([k, n]) => { const d = k === 'yt' ? ['yt_comment'] : [k + '_dm', k + '_comment']; if (d.some(has)) out.push({ n, s: k === 'yt' ? 'Komentar' : 'DM dan komentar', d }); });
   const shops = new Set(PT.shops);
   [...seen, ...mapped].forEach(d => { if (d.startsWith('shopee:')) shops.add(d.slice(7)); });
-  const shp = n => { const w = PT.doors['shopee:' + n], k = w && ptKbOf(w.kb); return !k ? 'Belum tersambung ke knowledge' : w.mode === 'off' ? 'Balasan AI mati' : !k.base && !String(k.knowledge || '').trim() ? 'Isi knowledge dulu agar Nebula bisa membalas' : w.mode === 'auto' ? 'Nebula membalas otomatis' : 'Nebula menyusun draf, kamu yang kirim'; };
+  const shp = n => { const w = PT.doors['shopee:' + n], k = w && ptKbOf(w.kb); return !k ? 'Belum tersambung ke knowledge' : w.mode === 'off' ? 'Balasan AI mati' : !k.base && !String(k.knowledge || '').trim() ? 'Isi knowledge dulu agar Mesh AI bisa membalas' : w.mode === 'auto' ? 'Mesh AI membalas otomatis' : 'Mesh AI menyusun draf, kamu yang kirim'; };
   [...shops].sort().forEach(n => out.push({ n: 'Shopee ' + n, s: shp(n), d: ['shopee:' + n] }));
   if (seen.has('dk')) out.push({ n: 'Shopee (jalur lama)', d: ['dk'] });
   PT.stores.filter(x => !x.builtin).forEach(x => out.push({ n: 'Website ' + x.name, s: 'Webhook, kunci ada di pengaturan branch', d: [x.id] }));
@@ -3814,7 +3814,7 @@ document.addEventListener('click', async e => {
 });
 
 
-/* ======================= AUDIT QA (agen QA Nebula AI, data dari Supabase comet_qa_*) ======================= */
+/* ======================= AUDIT QA (agen QA Mesh AI, data dari Supabase comet_qa_*) ======================= */
 let QA = { data: null, at: 0, busy: false, err: '' };
 function qaCls(sc) { return sc >= 4 ? 'qa-ok' : sc === 3 ? 'qa-mid' : 'qa-bad'; }
 function qaVerd(v) { return v === 'baik' ? 'Baik' : v === 'gagal' ? 'Gagal' : 'Perlu perbaikan'; }
@@ -3843,7 +3843,7 @@ const qaNum = n => (Math.round(n * 10) / 10).toString().replace('.', ',');
 function qaDraw() {
   const el = $('#qa'); if (!el) return;
   qaLoad(false);
-  const msg = t => { el.innerHTML = `<div class="qa-w"><div class="qa-h"><div><h1>Audit QA</h1><small>Nebula AI</small></div></div><div class="qa-c"><div class="hint">${t}</div></div></div>`; };
+  const msg = t => { el.innerHTML = `<div class="qa-w"><div class="qa-h"><div><h1>Audit QA</h1><small>Mesh AI</small></div></div><div class="qa-c"><div class="hint">${t}</div></div></div>`; };
   if (MODE !== 'live') return msg('Tersedia di mode live setelah masuk.');
   const d = QA.data;
   if (!d) return msg(esc(QA.err || 'Memuat hasil audit…') + (QA.err ? ' <button class="qa-btn o" type="button" data-qa="refresh">Coba lagi</button>' : ''));
@@ -3878,7 +3878,7 @@ function qaDraw() {
       ${sel.suggestion || sel.kb_gap ? `<div class="qa-btns"><button class="qa-btn" type="button" data-qa="tokb" data-id="${esc(sel.id)}">Tambahkan ke knowledge</button><button class="qa-btn o" type="button" data-qa="copy-one" data-id="${esc(sel.id)}">Salin saran</button></div>` : ''}`;
   }
   el.innerHTML = `<div class="qa-w">
-    <div class="qa-h"><div><h1>Audit QA</h1><small>Nebula AI · sampai ${esc(last)}</small></div><div class="pr-g"><div class="qa-tabs" role="group" aria-label="Rentang">${[[1, 'Terbaru'], [7, '7 hari'], [14, '14 hari']].map(([v, l]) => seg('range', v, l, range === v)).join('')}</div><button class="qa-btn o" type="button" data-qa="refresh">Muat ulang</button></div></div>
+    <div class="qa-h"><div><h1>Audit QA</h1><small>Mesh AI · sampai ${esc(last)}</small></div><div class="pr-g"><div class="qa-tabs" role="group" aria-label="Rentang">${[[1, 'Terbaru'], [7, '7 hari'], [14, '14 hari']].map(([v, l]) => seg('range', v, l, range === v)).join('')}</div><button class="qa-btn o" type="button" data-qa="refresh">Muat ulang</button></div></div>
     <div class="qa-k">
       <div class="qa-c"><small>Skor rata-rata per hari</small><div class="qa-bars">${bars.map(s => `<i style="height:${Math.max(4, Number(s.avg_score) * 20)}%" title="${esc(s.report_date)}: ${esc(s.avg_score)}"></i>`).join('') || '<span class="hint">Belum ada.</span>'}</div></div>
       <div class="qa-c"><small>Rata-rata</small><b>${avg === null ? '—' : qaNum(avg)}<small> / 5</small></b><small>${diff === null ? inR.length + ' hasil audit' : diff === 0 ? 'sama dengan periode sebelumnya' : (diff > 0 ? 'naik ' : 'turun ') + qaNum(Math.abs(diff)) + ' dari periode sebelumnya'}</small></div>
@@ -3902,7 +3902,7 @@ document.addEventListener('change', e => { if (e.target.dataset && e.target.data
 function qaInner(t) {
   const r = qaFor(t.id); if (!r) return '';
   const is = qaIssues(r).map(qaIssueTxt).filter(Boolean);
-  return `<span class="stt">Audit QA Nebula AI</span><div class="qa-c" style="box-shadow:none;border:1px solid var(--ln)"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="qa-pill ${qaCls(r.score)}">${r.score} / 5 · ${qaVerd(r.verdict)}</span>${r.needs_human ? '<span class="hint">Perlu tim manusia</span>' : ''}</div>${is.length ? `<ul class="qa-ul" style="margin-top:8px">${is.map(i => `<li>${esc(i)}</li>`).join('')}</ul>` : ''}${r.suggestion ? `<div class="qa-sg">${esc(r.suggestion)}</div><div style="margin-top:8px"><button class="qa-btn o" type="button" data-qa="copy-one" data-id="${esc(r.ticket_id)}">Salin saran</button></div>` : ''}</div>`;
+  return `<span class="stt">Audit QA Mesh AI</span><div class="qa-c" style="box-shadow:none;border:1px solid var(--ln)"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="qa-pill ${qaCls(r.score)}">${r.score} / 5 · ${qaVerd(r.verdict)}</span>${r.needs_human ? '<span class="hint">Perlu tim manusia</span>' : ''}</div>${is.length ? `<ul class="qa-ul" style="margin-top:8px">${is.map(i => `<li>${esc(i)}</li>`).join('')}</ul>` : ''}${r.suggestion ? `<div class="qa-sg">${esc(r.suggestion)}</div><div style="margin-top:8px"><button class="qa-btn o" type="button" data-qa="copy-one" data-id="${esc(r.ticket_id)}">Salin saran</button></div>` : ''}</div>`;
 }
 function qaCardHtml(t) { if (MODE === 'live') qaLoad(false); return `<div id="qacard">${qaInner(t)}</div>`; }
 document.addEventListener('click', async e => {
