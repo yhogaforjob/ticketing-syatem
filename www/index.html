@@ -4477,11 +4477,11 @@ function dkBanState(b) {
 function dkHead() {
   const sub = { harga: 'Harga dan promo paket Duta Kasir. Aplikasi menyimpan harga terakhir supaya tetap tampil saat HP offline.', banner: 'Banner iklan internal untuk pengguna Gratis (atau Pro gratis). Diunduh saat HP online, tetap tampil saat offline.', stats: 'Dari sinyal HP saat online: ID perangkat, paket, versi, dan waktu terakhir online. Tanpa data penjualan.', set: 'Alamat yang dibuka carousel di Profil aplikasi, dan saklar iklan AdMob. Aplikasi mengambilnya saat online dan menyimpannya untuk offline.' }[DK.tab];
   const demo = !pmLive() ? '<p class="pt-warn">Mode demo: data contoh, perubahan tidak dikirim ke server.</p>' : '';
-  const prod = DK.env !== 'staging' ? `<p class="pt-warn">Kamu sedang melihat ${DK.env === 'dutapos' ? 'Duta POS' : DK.env === 'dutamoney' ? 'Duta Money' : 'Produksi'}. Perubahan di sini sampai ke HP pelanggan.</p>` : '';
+  const prod = DK.env !== 'staging' ? `<p class="pt-warn">Kamu sedang melihat ${DK.env === 'dutapos' ? 'Duta POS' : DK.env === 'dutamoney' ? 'DutaFlow' : 'Produksi'}. Perubahan di sini sampai ke HP pelanggan.</p>` : '';
   const pos = DK.env === 'dutapos';
   const dmo = DK.env === 'dutamoney';
-  return `<div class="pt-r"><div style="flex:1;min-width:220px"><h1>${dmo ? 'Duta Money' : pos ? 'Duta POS' : 'Duta Kasir'}</h1><p class="pt-m">${dmo ? 'Carousel promo di Profil Duta Money dan lencana 24/7 Customer Care. Aplikasi mengambilnya saat online (paling sering tiap 6 jam) dan menyimpannya untuk offline.' : pos && DK.tab === 'harga' ? 'Harga Duta POS selalu dari Google Play. Di sini kamu memilih penawaran Play yang ditonjolkan di layar paket, lengkap dengan badge dan hitung mundur.' : pos && DK.tab === 'set' ? 'Alamat web di Profil Duta POS dan saklar iklan AdMob. Aplikasi mengambilnya saat online dan menyimpannya untuk offline.' : sub}</p></div>
-    <div class="pt-tabs" role="group" aria-label="Lingkungan">${[['staging', 'Staging'], ['production', 'Produksi'], ['dutapos', 'Duta POS'], ['dutamoney', 'Duta Money']].map(([k, l]) => `<button class="pt-chip" data-dk="env" data-v="${k}" aria-pressed="${DK.env === k}">${l}</button>`).join('')}</div></div>
+  return `<div class="pt-r"><div style="flex:1;min-width:220px"><h1>${dmo ? 'DutaFlow' : pos ? 'Duta POS' : 'Duta Kasir'}</h1><p class="pt-m">${dmo ? 'Carousel promo di Profil DutaFlow dan lencana 24/7 Customer Care. Aplikasi mengambilnya saat online (paling sering tiap 6 jam) dan menyimpannya untuk offline.' : pos && DK.tab === 'harga' ? 'Harga Duta POS selalu dari Google Play. Di sini kamu memilih penawaran Play yang ditonjolkan di layar paket, lengkap dengan badge dan hitung mundur.' : pos && DK.tab === 'set' ? 'Alamat web di Profil Duta POS dan saklar iklan AdMob. Aplikasi mengambilnya saat online dan menyimpannya untuk offline.' : sub}</p></div>
+    <div class="pt-tabs" role="group" aria-label="Lingkungan">${[['staging', 'Staging'], ['production', 'Produksi'], ['dutapos', 'Duta POS'], ['dutamoney', 'DutaFlow']].map(([k, l]) => `<button class="pt-chip" data-dk="env" data-v="${k}" aria-pressed="${DK.env === k}">${l}</button>`).join('')}</div></div>
     <div class="pt-tabs" role="group" aria-label="Menu Duta Kasir">${(dmo ? [['set', 'Carousel promo']] : [['harga', pos ? 'Penawaran Play' : 'Harga paket'], ['banner', 'Banner'], ['set', 'Tautan dan iklan'], ['stats', 'Statistik']]).map(([k, l]) => `<button class="pt-chip" data-dk="tab" data-v="${k}" aria-pressed="${DK.tab === k}">${l}</button>`).join('')}</div>${demo}${prod}
     ${DK.err ? `<p class="pt-warn">${esc(DK.err)} <button class="pt-btn" data-dk="reload">Coba lagi</button></p>` : ''}`;
 }
@@ -4688,11 +4688,11 @@ function dkPosCar(l, app) {
       ${f(i, 'label', 'CUAN LEBIH', 14, 'Label pojok')}${f(i, 'tombol', 'Lihat di Shopee', 22, 'Tulisan tombol')}${f(i, 'url', 'https://shopee.co.id/...', 300, 'Link (https shopee.co.id atau dutaapps.id)')}</fieldset>`).join('')}
     <label class="pm-sw"><input id="dkCc" type="checkbox" ${l.cc247 === true ? 'checked' : ''}> Tampilkan lencana "${app === 'Duta POS' ? 'AI 24/7' : '24/7'}" di Customer Care (nyalakan hanya kalau balasan AI ${app} otomatis)</label>`;
 }
-// Duta Money: hanya carousel promo dan lencana 24/7 (Edge Function dutamoney-admin, tabel private.dutamoney_settings).
+// DutaFlow: hanya carousel promo dan lencana 24/7 (Edge Function dutamoney-admin, tabel private.dutamoney_settings).
 function dkDmSetView(r, l) {
   return `<form class="pt-c" onsubmit="return false"><h2>Tautan web</h2>
     <label>Alamat web (slide web bawaan, harus dutaapps.id)<input id="dkWb" type="url" maxlength="300" value="${esc(l.web || '')}" placeholder="https://dutaapps.id"></label>
-    ${dkPosCar(l, 'Duta Money')}
+    ${dkPosCar(l, 'DutaFlow')}
     ${r.updated_at ? `<p class="pt-m">Terakhir diubah ${dkTime(r.updated_at)}${r.updated_by ? ' oleh ' + esc(r.updated_by) : ''}.</p>` : ''}
     <div class="pt-r pt-save"><button type="button" class="pt-btn p" data-dk="ssave" ${DK.busy ? 'disabled' : ''}>${DK.busy ? 'Menyimpan…' : 'Simpan'}</button></div></form>`;
 }
@@ -4704,7 +4704,7 @@ async function dkDmSetSave(sure, b) {
     if (!b.links.shopee) delete b.links.shopee;
     if (!/^https:\/\/\S+$/.test(b.links.web) || !dkPcHost(b.links.web)) return toast(DK_ERR.web);
   }
-  if (!sure) { DK.pend = () => dkDmSetSave(true, b); return dkConfirm('Simpan carousel Duta Money?', 'Slide dan lencana ini sampai ke HP pengguna Duta Money saat HP online.', 'Ya, simpan'); }
+  if (!sure) { DK.pend = () => dkDmSetSave(true, b); return dkConfirm('Simpan carousel DutaFlow?', 'Slide dan lencana ini sampai ke HP pengguna DutaFlow saat HP online.', 'Ya, simpan'); }
   if (DK.busy) return; DK.busy = true; dkDraw();
   const j = await dkApi('settings_save', b); DK.busy = false;
   if (!j || !j.ok) { toast(DK_ERR[j && j.code] || 'Gagal disimpan, coba lagi'); return dkDraw(); }
