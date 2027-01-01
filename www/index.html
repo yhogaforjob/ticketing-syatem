@@ -4481,7 +4481,7 @@ function dkHead() {
   const pos = DK.env === 'dutapos';
   const dmo = DK_SIMPLE[DK.env];
   return `<div class="pt-r"><div style="flex:1;min-width:220px"><h1>${dmo ? dmo[0] : pos ? 'Duta POS' : 'Duta Kasir'}</h1><p class="pt-m">${dmo ? 'Carousel promo di ' + dmo[2] + ' ' + dmo[0] + ' dan lencana 24/7 Customer Care. Aplikasi mengambilnya saat online (paling sering tiap 6 jam) dan menyimpannya untuk offline.' : pos && DK.tab === 'harga' ? 'Harga Duta POS selalu dari Google Play. Di sini kamu memilih penawaran Play yang ditonjolkan di layar paket, lengkap dengan badge dan hitung mundur.' : pos && DK.tab === 'set' ? 'Alamat web di Profil Duta POS dan saklar iklan AdMob. Aplikasi mengambilnya saat online dan menyimpannya untuk offline.' : sub}</p></div>
-    <div class="pt-tabs" role="group" aria-label="Lingkungan">${[['staging', 'Staging'], ['production', 'Produksi'], ['dutapos', 'Duta POS'], ['dutamoney', 'DutaFlow'], ['dutarent', 'DutaRent']].map(([k, l]) => `<button class="pt-chip" data-dk="env" data-v="${k}" aria-pressed="${DK.env === k}">${l}</button>`).join('')}</div></div>
+    <div class="pt-tabs" role="group" aria-label="Lingkungan">${[['staging', 'Staging'], ['production', 'Produksi'], ['dutapos', 'Duta POS'], ['dutamoney', 'DutaFlow'], ['dutarent', 'DutaRent'], ['dutakost', 'Duta Kost']].map(([k, l]) => `<button class="pt-chip" data-dk="env" data-v="${k}" aria-pressed="${DK.env === k}">${l}</button>`).join('')}</div></div>
     <div class="pt-tabs" role="group" aria-label="Menu Duta Kasir">${(dmo ? [['set', 'Carousel promo']] : [['harga', pos ? 'Penawaran Play' : 'Harga paket'], ['banner', 'Banner'], ['set', 'Tautan dan iklan'], ['stats', 'Statistik']]).map(([k, l]) => `<button class="pt-chip" data-dk="tab" data-v="${k}" aria-pressed="${DK.tab === k}">${l}</button>`).join('')}</div>${demo}${prod}
     ${DK.err ? `<p class="pt-warn">${esc(DK.err)} <button class="pt-btn" data-dk="reload">Coba lagi</button></p>` : ''}`;
 }
@@ -4688,8 +4688,8 @@ function dkPosCar(l, app) {
       ${f(i, 'label', 'CUAN LEBIH', 14, 'Label pojok')}${f(i, 'tombol', 'Lihat di Shopee', 22, 'Tulisan tombol')}${f(i, 'url', 'https://shopee.co.id/...', 300, 'Link (https shopee.co.id atau dutaapps.id)')}</fieldset>`).join('')}
     <label class="pm-sw"><input id="dkCc" type="checkbox" ${l.cc247 === true ? 'checked' : ''}> Tampilkan lencana "${app === 'Duta POS' ? 'AI 24/7' : '24/7'}" di Customer Care (nyalakan hanya kalau balasan AI ${app} otomatis)</label>`;
 }
-// DutaFlow dan DutaRent: hanya carousel promo dan lencana 24/7 (Edge Function dutamoney-admin / dutarent-admin, tabel private.dutamoney_settings / private.dutarent_settings).
-const DK_SIMPLE = { dutamoney: ['DutaFlow', 'dutamoney-admin', 'Profil'], dutarent: ['DutaRent', 'dutarent-admin', 'Lainnya'] };
+// DutaFlow, DutaRent, dan Duta Kost: hanya carousel promo dan lencana 24/7 (Edge Function dutamoney-admin / dutarent-admin / dutakost-admin, tabel private.dutamoney_settings / private.dutarent_settings / private.dutakost_settings).
+const DK_SIMPLE = { dutamoney: ['DutaFlow', 'dutamoney-admin', 'Profil'], dutarent: ['DutaRent', 'dutarent-admin', 'Lainnya'], dutakost: ['Duta Kost', 'dutakost-admin', 'Profil'] };
 function dkDmSetView(r, l) {
   return `<form class="pt-c" onsubmit="return false"><h2>Tautan web</h2>
     <label>Alamat web (slide web bawaan, harus dutaapps.id)<input id="dkWb" type="url" maxlength="300" value="${esc(l.web || '')}" placeholder="https://dutaapps.id"></label>
